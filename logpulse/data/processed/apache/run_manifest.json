@@ -1,0 +1,37 @@
+{
+  "dataset_name": "apache",
+  "stage": "parse_logs_full",
+  "git_commit": null,
+  "config_hash": "5fc4fabc4e65e4b4",
+  "random_seed": 42,
+  "start_time_utc": "2026-12-07T09:56:00.081575+00:00",
+  "end_time_utc": "2026-12-07T09:56:05.611399+00:00",
+  "duration_s": 5.53,
+  "library_versions": {
+    "python": "3.11.9",
+    "pandas": "3.0.5",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "pyarrow": "26.0.1",
+    "drain3": "0.9.11",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0",
+    "plotly": null,
+    "streamlit": null
+  },
+  "input_files": [
+    {
+      "name": "Apache.log",
+      "path": "E:\\Bosch\\logpulse\\data\\raw\\apache\\Apache.log",
+      "size_bytes": 5135876,
+      "sha256": "23e616a1ed529bab9b20b9bc345d37035061eee971d246102bcc4937e51a039b"
+    }
+  ],
+  "row_counts": {
+    "structured_logs": 56482,
+    "templates": 30,
+    "labels": 0
+  },
+  "parquet_parts_written": 0
+}

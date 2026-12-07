@@ -1,0 +1,199 @@
+{
+  "dataset_name": "linux",
+  "mode": "full",
+  "duration_s": 3.496,
+  "output_dir": "E:\\Bosch\\logpulse\\data\\processed\\linux",
+  "lines_total": 25567,
+  "lines_parsed": 25567,
+  "lines_continuation": 0,
+  "lines_failed": 0,
+  "parse_success_rate": 1.0,
+  "strict_header_parse_rate": 1.0,
+  "failed_examples": [],
+  "timestamp_quality_counts": {
+    "inferred_year": 25259,
+    "tz_adjusted": 308
+  },
+  "learn_split_mode": "all",
+  "lines_learned": 25567,
+  "lines_matched_only": 0,
+  "unseen_template_lines": 0,
+  "unseen_template_pct": 0.0,
+  "template_count": 324,
+  "reference_template_count": null,
+  "miner_name": "drain3",
+  "miner_version": "0.9.11",
+  "config_hash": "1119477d02a22ace",
+  "level_counts_norm": {
+    "NONE": 25567
+  },
+  "entity_coverage_fraction": 0.15387,
+  "numeric_value_coverage_fraction": 0.0,
+  "labels_loaded": 0,
+  "assumptions": [
+    "Raw syslog lacks year; start year inferred as 2005 with automatic Dec->Jan rollover.",
+    "Chrooted `named` lines (with PID) log in UTC while host logs in US Eastern local time (EDT=-4h Apr 3-Oct 30 2005, EST=-5h otherwise); shifted to host local time with timestamp_quality='tz_adjusted'."
+  ],
+  "top_20_templates": [
+    {
+      "rank": 1,
+      "template_id": 287,
+      "count": 10404,
+      "count_train": 10404,
+      "share": 0.40693,
+      "template": "Out of Memory: Killed process <NUM> <*>"
+    },
+    {
+      "rank": 2,
+      "template_id": 211,
+      "count": 3357,
+      "count_train": 3357,
+      "share": 0.1313,
+      "template": "connection from <IP> <*> at <*> <*> <NUM> <NUM>:<NUM>:<NUM> <NUM>"
+    },
+    {
+      "rank": 3,
+      "template_id": 212,
+      "count": 2879,
+      "count_train": 2879,
+      "share": 0.11261,
+      "template": "authentication failure; <*> <UID> <UID> <*> ruser= <*> <USER>"
+    },
+    {
+      "rank": 4,
+      "template_id": 291,
+      "count": 1094,
+      "count_train": 1094,
+      "share": 0.04279,
+      "template": "[<<HEX>>] <*>"
+    },
+    {
+      "rank": 5,
+      "template_id": 209,
+      "count": 1043,
+      "count_train": 1043,
+      "share": 0.04079,
+      "template": "check pass; user unknown"
+    },
+    {
+      "rank": 6,
+      "template_id": 210,
+      "count": 1043,
+      "count_train": 1043,
+      "share": 0.04079,
+      "template": "authentication failure; <*> <UID> <UID> <TTY> ruser= <*>"
+    },
+    {
+      "rank": 7,
+      "template_id": 182,
+      "count": 561,
+      "count_train": 561,
+      "share": 0.02194,
+      "template": "session opened for user <*> by <*>"
+    },
+    {
+      "rank": 8,
+      "template_id": 183,
+      "count": 561,
+      "count_train": 561,
+      "share": 0.02194,
+      "template": "session closed for user <*>"
+    },
+    {
+      "rank": 9,
+      "template_id": 2,
+      "count": 368,
+      "count_train": 368,
+      "share": 0.01439,
+      "template": "<SVC> <*> succeeded"
+    },
+    {
+      "rank": 10,
+      "template_id": 178,
+      "count": 268,
+      "count_train": 268,
+      "share": 0.01048,
+      "template": "creating device node '<PATH>'"
+    },
+    {
+      "rank": 11,
+      "template_id": 206,
+      "count": 231,
+      "count_train": 231,
+      "share": 0.00904,
+      "template": "ALERT exited abnormally with [<NUM>]"
+    },
+    {
+      "rank": 12,
+      "template_id": 202,
+      "count": 216,
+      "count_train": 216,
+      "share": 0.00845,
+      "template": "removing device node '<PATH>'"
+    },
+    {
+      "rank": 13,
+      "template_id": 190,
+      "count": 192,
+      "count_train": 192,
+      "share": 0.00751,
+      "template": "listening on IPv4 interface <*> <IP>"
+    },
+    {
+      "rank": 14,
+      "template_id": 313,
+      "count": 113,
+      "count_train": 113,
+      "share": 0.00442,
+      "template": "<*> syscall=<NUM> <*> <*> <*> <*> <*> items=<NUM> pid=<NUM> loginuid=<NUM> <UID> gid=<NUM> <UID> suid=<NUM> fsuid=<NUM> egid=<NUM> sgid=<NUM> fsgid=<NUM>"
+    },
+    {
+      "rank": 15,
+      "template_id": 227,
+      "count": 112,
+      "count_train": 112,
+      "share": 0.00438,
+      "template": "ttloop: peer died: Invalid or incomplete multibyte or wide character"
+    },
+    {
+      "rank": 16,
+      "template_id": 249,
+      "count": 93,
+      "count_train": 93,
+      "share": 0.00364,
+      "template": ""
+    },
+    {
+      "rank": 17,
+      "template_id": 290,
+      "count": 88,
+      "count_train": 88,
+      "share": 0.00344,
+      "template": "Call Trace:"
+    },
+    {
+      "rank": 18,
+      "template_id": 289,
+      "count": 77,
+      "count_train": 77,
+      "share": 0.00301,
+      "template": "httpd: page allocation failure. order:<NUM>, mode:<HEX>"
+    },
+    {
+      "rank": 19,
+      "template_id": 310,
+      "count": 76,
+      "count_train": 76,
+      "share": 0.00297,
+      "template": "<*> avc: denied { <*> } for pid=<NUM> exe=<PATH> <*> <*> <*> scontext=system_u:system_r:kernel_t <*> <*>"
+    },
+    {
+      "rank": 20,
+      "template_id": 293,
+      "count": 71,
+      "count_train": 71,
+      "share": 0.00278,
+      "template": "[<<HEX>>] <*> [ext3]"
+    }
+  ]
+}

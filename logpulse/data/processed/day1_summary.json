@@ -1,0 +1,441 @@
+{
+  "generated_at_utc": "2026-12-07T10:38:20.769701+00:00",
+  "project": "LogPulse: Domain-Adaptive Hybrid Anomaly Detection (DAHAD) \u2014 Day 1",
+  "principles": [
+    "Datasets are strictly isolated; scores are calibrated per dataset and never compared uncalibrated across datasets.",
+    "Labels live strictly in labels.parquet and are never merged into feature tables.",
+    "All outputs represent anomaly detection and early-warning indicators, not timestamped failure prediction."
+  ],
+  "datasets": {
+    "hdfs": {
+      "total_logs": 11175629,
+      "parse_success_rate": 1.0,
+      "strict_header_parse_rate": 1.0,
+      "time_range": {
+        "min": "2008-11-09T20:35:18",
+        "max": "2008-11-11T11:16:28"
+      },
+      "error_count": 0,
+      "warn_count": 362793,
+      "template_count": 37,
+      "top_5_templates": [
+        {
+          "rank": 1,
+          "template_id": 1,
+          "count": 1723232,
+          "count_train": 108131,
+          "share": 0.1542,
+          "template": "Receiving block <BLK> src: <IP_PORT> dest: <IP_PORT>"
+        },
+        {
+          "rank": 2,
+          "template_id": 5,
+          "count": 1719741,
+          "count_train": 107165,
+          "share": 0.15388,
+          "template": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP_PORT> is added to <BLK> size <NUM>"
+        },
+        {
+          "rank": 3,
+          "template_id": 3,
+          "count": 1706679,
+          "count_train": 106989,
+          "share": 0.15271,
+          "template": "PacketResponder <NUM> for block <BLK> terminating"
+        },
+        {
+          "rank": 4,
+          "template_id": 4,
+          "count": 1706514,
+          "count_train": 106981,
+          "share": 0.1527,
+          "template": "Received block <BLK> of size <NUM> from <IP>"
+        },
+        {
+          "rank": 5,
+          "template_id": 17,
+          "count": 1402047,
+          "count_train": 4117,
+          "share": 0.12546,
+          "template": "Deleting block <BLK> file <PATH>"
+        }
+      ],
+      "anomaly_counts_by_risk": {
+        "high": 7617,
+        "medium": 121929,
+        "critical": 10381,
+        "low": 435134
+      },
+      "flagged_anomalies_total": 17998,
+      "evidence_records_total": 51044,
+      "headline_evaluation": {
+        "fusion_mode": "validation_tuned_grid_search",
+        "metric_scope": "HDFS test block-level (strong labels)",
+        "precision": 0.8699,
+        "recall": 0.9518,
+        "f1": 0.909,
+        "pr_auc": 0.9333,
+        "fpr": 0.00211,
+        "n_positive_test": 1679
+      },
+      "early_warning_bursts": [
+        {
+          "bucket_start": "2008-11-10 10:30:00",
+          "n_logs": 379335,
+          "n_error": 0,
+          "n_warn": 0,
+          "ratio_vs_median": 45.51
+        },
+        {
+          "bucket_start": "2008-11-10 21:00:00",
+          "n_logs": 280632,
+          "n_error": 0,
+          "n_warn": 0,
+          "ratio_vs_median": 33.67
+        },
+        {
+          "bucket_start": "2008-11-10 10:35:00",
+          "n_logs": 265024,
+          "n_error": 0,
+          "n_warn": 1151,
+          "ratio_vs_median": 31.8
+        },
+        {
+          "bucket_start": "2008-11-11 04:40:00",
+          "n_logs": 237018,
+          "n_error": 0,
+          "n_warn": 1,
+          "ratio_vs_median": 28.44
+        },
+        {
+          "bucket_start": "2008-11-11 07:55:00",
+          "n_logs": 230930,
+          "n_error": 0,
+          "n_warn": 539,
+          "ratio_vs_median": 27.71
+        }
+      ],
+      "caveats": [
+        "Block-level labels provide anomaly detection evaluation, not timestamped failure prediction lead times.",
+        "Unsupervised baselines and Drain3 templates were fitted on early training blocks only (500k lines for Drain3, normal train blocks for ML/pattern)."
+      ]
+    },
+    "openstack": {
+      "total_logs": 207820,
+      "parse_success_rate": 1.0,
+      "strict_header_parse_rate": 1.0,
+      "time_range": {
+        "min": "2017-05-14 19:39:01.445",
+        "max": "2017-05-17 12:02:35.320"
+      },
+      "error_count": 196,
+      "warn_count": 3118,
+      "template_count": 74,
+      "top_5_templates": [
+        {
+          "rank": 1,
+          "template_id": 1,
+          "count": 90475,
+          "count_train": 75385,
+          "share": 0.43535,
+          "template": "<IP> \"GET <PATH> HTTP/<NUM>\" status: <NUM> len: <NUM> time: <NUM>"
+        },
+        {
+          "rank": 2,
+          "template_id": 5,
+          "count": 12043,
+          "count_train": 6662,
+          "share": 0.05795,
+          "template": "image <UUID> at (<PATH>): checking"
+        },
+        {
+          "rank": 3,
+          "template_id": 6,
+          "count": 12043,
+          "count_train": 6662,
+          "share": 0.05795,
+          "template": "image <UUID> at (<PATH>): in use: on this node <NUM> local, <NUM> on other nodes sharing this instance storage"
+        },
+        {
+          "rank": 4,
+          "template_id": 7,
+          "count": 12035,
+          "count_train": 6655,
+          "share": 0.05791,
+          "template": "Active base files: <PATH>"
+        },
+        {
+          "rank": 5,
+          "template_id": 9,
+          "count": 6194,
+          "count_train": 5169,
+          "share": 0.0298,
+          "template": "<IP> \"POST <PATH> HTTP/<NUM>\" status: <NUM> len: <NUM> time: <NUM>"
+        }
+      ],
+      "anomaly_counts_by_risk": {
+        "low": 2274,
+        "medium": 105,
+        "high": 36,
+        "critical": 11
+      },
+      "flagged_anomalies_total": 47,
+      "evidence_records_total": 141,
+      "headline_evaluation": {
+        "fusion_mode": "untuned_rank_average",
+        "metric_scope": "OpenStack test VM instances (n=4 injected positives, weak overall)",
+        "pr_auc": 0.2667,
+        "injected_ranks": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "coarse_file_separation": {
+          "val_normal2_holdout_mean_score": 0.3571,
+          "test_abnormal_file_mean_score": 0.3396,
+          "val_normal2_alert_rate": 0.0128,
+          "test_abnormal_alert_rate": 0.0176
+        }
+      },
+      "early_warning_bursts": [],
+      "caveats": [
+        "Only 4 positive labelled anomalous VM instances exist in anomaly_labels.txt; instance metrics have very wide statistical uncertainty and must be read alongside individual anomaly ranks and manual top-20 review.",
+        "Source filename, logrecord date, and absolute date were excluded from all models to prevent date leakage (abnormal=2017-05-14 vs normal=2017-05-16/17).",
+        "Fusion weights are untuned equal rank-average (no validation tuning on only 4 positives)."
+      ]
+    },
+    "apache": {
+      "total_logs": 56482,
+      "parse_success_rate": 1.0,
+      "strict_header_parse_rate": 0.920718,
+      "time_range": {
+        "min": "2005-06-09T06:07:04",
+        "max": "2006-02-28T03:49:01"
+      },
+      "error_count": 38081,
+      "warn_count": 168,
+      "template_count": 30,
+      "top_5_templates": [
+        {
+          "rank": 1,
+          "template_id": 15,
+          "count": 20861,
+          "count_train": 20861,
+          "share": 0.36934,
+          "template": "<CLIENT> File does not exist: <*>"
+        },
+        {
+          "rank": 2,
+          "template_id": 14,
+          "count": 6745,
+          "count_train": 6745,
+          "share": 0.11942,
+          "template": "<CLIENT> Directory index forbidden by rule: <PATH>"
+        },
+        {
+          "rank": 3,
+          "template_id": 11,
+          "count": 6335,
+          "count_train": 6335,
+          "share": 0.11216,
+          "template": "jk2_init() Found child <NUM> in scoreboard slot <NUM>"
+        },
+        {
+          "rank": 4,
+          "template_id": 12,
+          "count": 5708,
+          "count_train": 5708,
+          "share": 0.10106,
+          "template": "workerEnv.init() ok <PATH>"
+        },
+        {
+          "rank": 5,
+          "template_id": 24,
+          "count": 4478,
+          "count_train": 4478,
+          "share": 0.07928,
+          "template": "script not found or unable to stat"
+        }
+      ],
+      "anomaly_counts_by_risk": {
+        "high": 50,
+        "low": 2863,
+        "medium": 345,
+        "critical": 191
+      },
+      "flagged_anomalies_total": 241,
+      "evidence_records_total": 723,
+      "headline_evaluation": {
+        "fusion_mode": "untuned_rank_average",
+        "metric_scope": "Unlabelled proxy evaluation (no accuracy claims)",
+        "synthetic_injection": {
+          "label": "SYNTHETIC_SANITY_CHECK_NOT_REAL_GROUND_TRUTH",
+          "n_injected_units": 20,
+          "operating_threshold": 0.85,
+          "volume_burst_5x_p99_recovery_rate": 1.0,
+          "unseen_template_injection_recovery_rate": 1.0,
+          "caveat": "Synthetic injections verify detector sensitivity to planted bursts/unseen templates only; they do not measure real incident precision/recall."
+        }
+      },
+      "early_warning_bursts": [
+        {
+          "bucket_start": "2005-07-21 03:00:00",
+          "n_logs": 1359,
+          "n_error": 1131,
+          "n_warn": 0,
+          "ratio_vs_median": 679.5
+        },
+        {
+          "bucket_start": "2006-02-16 01:00:00",
+          "n_logs": 746,
+          "n_error": 557,
+          "n_warn": 0,
+          "ratio_vs_median": 373.0
+        },
+        {
+          "bucket_start": "2006-01-08 16:00:00",
+          "n_logs": 634,
+          "n_error": 510,
+          "n_warn": 0,
+          "ratio_vs_median": 317.0
+        },
+        {
+          "bucket_start": "2006-02-15 16:00:00",
+          "n_logs": 630,
+          "n_error": 478,
+          "n_warn": 0,
+          "ratio_vs_median": 315.0
+        },
+        {
+          "bucket_start": "2006-01-25 01:00:00",
+          "n_logs": 598,
+          "n_error": 483,
+          "n_warn": 0,
+          "ratio_vs_median": 299.0
+        }
+      ],
+      "caveats": [
+        "No ground-truth anomaly labels exist; cannot claim precision/recall or accuracy.",
+        "Fusion weights are untuned equal rank-average across available detector families.",
+        "Synthetic injection tests validate detector responsiveness to planted bursts/unseen templates only, not real incident accuracy."
+      ]
+    },
+    "linux": {
+      "total_logs": 25567,
+      "parse_success_rate": 1.0,
+      "strict_header_parse_rate": 1.0,
+      "time_range": {
+        "min": "2005-06-09T06:06:17",
+        "max": "2006-02-28T04:48:54"
+      },
+      "error_count": 0,
+      "warn_count": 0,
+      "template_count": 324,
+      "top_5_templates": [
+        {
+          "rank": 1,
+          "template_id": 287,
+          "count": 10404,
+          "count_train": 10404,
+          "share": 0.40693,
+          "template": "Out of Memory: Killed process <NUM> <*>"
+        },
+        {
+          "rank": 2,
+          "template_id": 211,
+          "count": 3357,
+          "count_train": 3357,
+          "share": 0.1313,
+          "template": "connection from <IP> <*> at <*> <*> <NUM> <NUM>:<NUM>:<NUM> <NUM>"
+        },
+        {
+          "rank": 3,
+          "template_id": 212,
+          "count": 2879,
+          "count_train": 2879,
+          "share": 0.11261,
+          "template": "authentication failure; <*> <UID> <UID> <*> ruser= <*> <USER>"
+        },
+        {
+          "rank": 4,
+          "template_id": 291,
+          "count": 1094,
+          "count_train": 1094,
+          "share": 0.04279,
+          "template": "[<<HEX>>] <*>"
+        },
+        {
+          "rank": 5,
+          "template_id": 209,
+          "count": 1043,
+          "count_train": 1043,
+          "share": 0.04079,
+          "template": "check pass; user unknown"
+        }
+      ],
+      "anomaly_counts_by_risk": {
+        "low": 1072,
+        "critical": 16,
+        "medium": 28,
+        "high": 2
+      },
+      "flagged_anomalies_total": 18,
+      "evidence_records_total": 51,
+      "headline_evaluation": {
+        "fusion_mode": "untuned_rank_average",
+        "metric_scope": "Unlabelled proxy evaluation (no accuracy claims)",
+        "synthetic_injection": {
+          "label": "SYNTHETIC_SANITY_CHECK_NOT_REAL_GROUND_TRUTH",
+          "n_injected_units": 20,
+          "operating_threshold": 0.85,
+          "volume_burst_5x_p99_recovery_rate": 1.0,
+          "unseen_template_injection_recovery_rate": 1.0,
+          "caveat": "Synthetic injections verify detector sensitivity to planted bursts/unseen templates only; they do not measure real incident precision/recall."
+        }
+      },
+      "early_warning_bursts": [
+        {
+          "bucket_start": "2006-01-26 12:00:00",
+          "n_logs": 744,
+          "n_error": 0,
+          "n_warn": 0,
+          "ratio_vs_median": 74.4
+        },
+        {
+          "bucket_start": "2005-10-25 10:00:00",
+          "n_logs": 426,
+          "n_error": 0,
+          "n_warn": 0,
+          "ratio_vs_median": 42.6
+        },
+        {
+          "bucket_start": "2005-09-28 09:00:00",
+          "n_logs": 425,
+          "n_error": 0,
+          "n_warn": 0,
+          "ratio_vs_median": 42.5
+        },
+        {
+          "bucket_start": "2005-12-06 12:00:00",
+          "n_logs": 419,
+          "n_error": 0,
+          "n_warn": 0,
+          "ratio_vs_median": 41.9
+        },
+        {
+          "bucket_start": "2005-06-09 06:00:00",
+          "n_logs": 338,
+          "n_error": 0,
+          "n_warn": 0,
+          "ratio_vs_median": 33.8
+        }
+      ],
+      "caveats": [
+        "No ground-truth anomaly labels exist; cannot claim precision/recall or accuracy.",
+        "Fusion weights are untuned equal rank-average across available detector families.",
+        "Synthetic injection tests validate detector responsiveness to planted bursts/unseen templates only, not real incident accuracy."
+      ]
+    }
+  }
+}

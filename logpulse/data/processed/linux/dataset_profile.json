@@ -1,0 +1,169 @@
+{
+  "dataset_name": "linux",
+  "profiled_at_utc": "2026-12-07T09:16:33.591795Z",
+  "profiling_duration_s": 0.75,
+  "files": [
+    {
+      "name": "Linux.log",
+      "relative_path": "linux\\Linux.log",
+      "role": "primary_log",
+      "size_bytes": 2349686,
+      "sha256": "b541078328bf5402c254e7e8971a95963c464858031889ff6e15b6d1a857d490",
+      "line_count": 25567
+    }
+  ],
+  "line_format_regex": "^(?P<month>[A-Z][a-z]{2})\\s+(?P<day>\\d{1,2}) (?P<time>\\d{2}:\\d{2}:\\d{2}) (?P<host>\\S+) (?:(?P<component>[^:\\[]+?)(?:\\[(?P<pid>\\d+)\\])?:\\s*)?(?P<content>.*)$",
+  "lines_total": 25567,
+  "lines_parsed": 25567,
+  "lines_failed": 0,
+  "parse_success_rate": 1.0,
+  "timestamp": {
+    "format": "%b %d %H:%M:%S (no year in raw log)",
+    "inferred_start_year": 2005,
+    "year_rollovers_detected": [
+      {
+        "line_no": 21907,
+        "from_month": 12,
+        "to_month": 1,
+        "new_year": 2006
+      }
+    ],
+    "min": "2005-06-09T06:06:17",
+    "max": "2006-02-28T04:48:54",
+    "span_seconds": 22804957.0,
+    "span_days": 263.95,
+    "resolution": "1s",
+    "tz_known": false,
+    "year_present": false,
+    "timestamp_quality": "inferred_year",
+    "file_order_is_time_order": false,
+    "out_of_order_count": 111,
+    "out_of_order_fraction": 0.004342,
+    "max_backward_jump_s": 18001.0,
+    "active_hours": 1124,
+    "events_per_active_hour": {
+      "min": 1,
+      "median": 10,
+      "p95": 78,
+      "max": 714
+    },
+    "active_days": 263,
+    "events_per_active_day": {
+      "min": 2,
+      "median": 38,
+      "p95": 434,
+      "max": 1791
+    }
+  },
+  "levels": {
+    "severity_source": "none (derived keyword preview below; stored as severity_source='keyword_rule' if enabled)",
+    "original_level_present": false,
+    "derived_keyword_preview_counts": {
+      "INFO": 10493,
+      "CRITICAL": 10404,
+      "ERROR": 4420,
+      "WARN": 250
+    }
+  },
+  "components": {
+    "cardinality": 73,
+    "top_15": {
+      "kernel": 13670,
+      "sshd(pam_unix)": 4996,
+      "ftpd": 3453,
+      "su(pam_unix)": 944,
+      "udev": 484,
+      "named": 320,
+      "logrotate": 231,
+      "telnetd": 179,
+      "unix_chkpwd": 153,
+      "smartd": 92,
+      "xinetd": 90,
+      "ntpd": 80,
+      "cups": 78,
+      "gpm": 64,
+      "klogind": 50
+    }
+  },
+  "entities": [
+    {
+      "type": "host",
+      "lines_with_entity": 25567,
+      "coverage_fraction": 1.0,
+      "cardinality": 1,
+      "values": {
+        "combo": 25567
+      }
+    },
+    {
+      "type": "pid",
+      "lines_with_entity": 11042,
+      "coverage_fraction": 0.431885,
+      "cardinality": 7718
+    },
+    {
+      "type": "rhost",
+      "regex": "\\brhost=(\\S+)",
+      "lines_with_entity": 3934,
+      "coverage_fraction": 0.15387,
+      "cardinality": 345
+    },
+    {
+      "type": "user",
+      "regex": "\\buser=(\\S+)",
+      "lines_with_entity": 2897,
+      "coverage_fraction": 0.11331,
+      "cardinality": 11
+    }
+  ],
+  "label_info": {
+    "present": false,
+    "granularity": "none",
+    "label_confidence": "none",
+    "source_file": null,
+    "class_balance": {}
+  },
+  "template_estimate": {
+    "method": "regex_masked_exact",
+    "lines_sampled": 25567,
+    "estimated_unique_templates": 1091
+  },
+  "missing_value_summary": {
+    "timestamp_missing": 0,
+    "level_original_missing": 25567,
+    "pid_missing": 14525,
+    "rhost_missing": 21633,
+    "value_missing": 25567
+  },
+  "malformed_line_examples": [],
+  "numeric_fields_found": [],
+  "recommended_unit_and_window": {
+    "primary_unit": "time_window (1h primary; compare 15m and 6h) plus component-level windows",
+    "security_vs_reliability": "Tag authentication/PAM/sshd/ftpd rhost bursts as security_pattern separately from kernel/service reliability faults."
+  },
+  "notes": [
+    "Syslog lines contain no year and no original severity field; making component optional achieves 100% parse success (capturing 18 syslogd 'last message repeated' / 'exiting on signal 15' control lines).",
+    "Out-of-order timestamps (4h/5h backward jumps: 14,400s in EDT / 18,000s in EST) are caused by chrooted `named` logging in UTC while the host logs in US Eastern local time.",
+    "10,404 lines (~40.7% of Linux.log) contain kernel 'Out of Memory: Killed process' storms on this 128 MB RAM host \u2014 proving raw keyword/severity rules without baseline comparison would flood alerts.",
+    "High-cardinality PIDs (7,718 unique) must be masked before template mining.",
+    "No CPU, memory, or latency telemetry exists in Linux.log (boot lines print static BIOS/RAM info only)."
+  ],
+  "assumptions": [
+    "Start year inferred as 2005 (kernel built May 2004; matches Jun 9 2005 timestamp in companion Apache.log from same host/collection); Dec->Jan rollover increments year automatically.",
+    "Chrooted `named` daemon lines (component=='named' with PID, 308 lines) log in UTC while host logs in US Eastern local time (EDT=-4h Apr 3-Oct 30 2005; EST=-5h otherwise). Shifted to host local time with timestamp_quality='tz_adjusted' (reduces backward jumps >60s from 84 to 0)."
+  ],
+  "limitations": [
+    "No ground-truth anomaly labels exist; evaluation must use proxy methods (Precision@K review rubric, synthetic injection tests, stability)."
+  ],
+  "unit_decision": {
+    "primary_unit_type": "time_window",
+    "window_size": "1h",
+    "sensitivity_windows": [
+      "15min",
+      "6h"
+    ],
+    "component_windows": true,
+    "fallback_unit_type": null,
+    "regex_confirmed": true
+  }
+}

@@ -1,0 +1,1171 @@
+{
+  "dataset_name": "hdfs",
+  "duration_s": 304.78,
+  "fusion_mode": "validation_tuned_grid_search",
+  "fusion_version": "v1_val_tuned",
+  "fusion_weights": {
+    "statistical": 0.2,
+    "ml": 0.4,
+    "pattern": 0.4,
+    "rule": 0.0
+  },
+  "operating_threshold": 0.683,
+  "risk_cutoffs": {
+    "medium": 0.563,
+    "high": 0.683,
+    "critical": 0.985
+  },
+  "documented_rules": [
+    {
+      "rule_name": "rule_hdfs_exception_templates",
+      "dataset": "hdfs",
+      "justification": "Observed HDFS_v1 exception templates (writeBlock IOException, Unexpected error trying to delete block, Receiving empty packet, PacketResponder Interrupted/Exception, PendingReplicationMonitor timeout, orphan addStoredBlock). Excludes routine 'Got exception while serving' (356k lines, frequent on normal blocks).",
+      "threshold_derivation": "count >= 1 (0 in >99% of normal baseline blocks).",
+      "is_critical_override": true,
+      "expected_false_alarm_behaviour": "Very low FPR (<0.5%); isolated transient write/delete exceptions can occasionally recover on normal blocks."
+    },
+    {
+      "rule_name": "rule_hdfs_replica_deviation",
+      "dataset": "hdfs",
+      "justification": "HDFS block replication baseline median is 3 addStoredBlock updates per block; under-replication (<3) or over-replication (>3) indicates write failure or re-replication.",
+      "threshold_derivation": "|addStoredBlock_count - 3| >= 1 (derived from training baseline median).",
+      "is_critical_override": false,
+      "expected_false_alarm_behaviour": "Moderate recall booster; some normal blocks undergo benign re-replication, so NOT a critical override."
+    }
+  ],
+  "anomaly_counts_by_risk": {
+    "high": 7617,
+    "medium": 121929,
+    "critical": 10381,
+    "low": 435134
+  },
+  "flagged_anomalies_total": 17998,
+  "evidence_records_total": 51044,
+  "temporal_stability": {
+    "train": {
+      "n_units": 345036,
+      "alert_count": 12176,
+      "alert_rate": 0.03529,
+      "p50": 0.3547,
+      "p90": 0.5703,
+      "p95": 0.6234,
+      "p99": 0.995
+    },
+    "val": {
+      "n_units": 115012,
+      "alert_count": 3985,
+      "alert_rate": 0.03465,
+      "p50": 0.0607,
+      "p90": 0.569,
+      "p95": 0.6048,
+      "p99": 0.995
+    },
+    "test": {
+      "n_units": 115013,
+      "alert_count": 1837,
+      "alert_rate": 0.01597,
+      "p50": 0.5681,
+      "p90": 0.5705,
+      "p95": 0.62,
+      "p99": 0.7142
+    }
+  },
+  "label_level": "entity (block session)",
+  "label_confidence": "strong",
+  "split_scheme": "time_ordered_by_block_first_seen_60_20_20_single_split_per_block",
+  "class_balance_per_split": {
+    "train": {
+      "total": 345036,
+      "normal": 333878,
+      "anomaly": 11158
+    },
+    "val": {
+      "total": 115012,
+      "normal": 111011,
+      "anomaly": 4001
+    },
+    "test": {
+      "total": 115013,
+      "normal": 113334,
+      "anomaly": 1679
+    }
+  },
+  "validation_metrics": {
+    "ensemble": {
+      "n_total": 115012,
+      "n_positive": 4001,
+      "n_negative": 111011,
+      "threshold": 0.683,
+      "tp": 3853,
+      "fp": 132,
+      "fn": 148,
+      "tn": 110879,
+      "precision": 0.9669,
+      "recall": 0.963,
+      "f1": 0.9649,
+      "pr_auc": 0.9639,
+      "fpr": 0.00119,
+      "ci_95": null,
+      "ci_note": "Bootstrap CI omitted due to small positive count (n_positive=4001); report counts honestly."
+    },
+    "single_detectors": {
+      "stat_zscore_unit_length": {
+        "n_total": 115012,
+        "n_positive": 4001,
+        "n_negative": 111011,
+        "threshold": 0.885,
+        "tp": 1051,
+        "fp": 85,
+        "fn": 2950,
+        "tn": 110926,
+        "precision": 0.9252,
+        "recall": 0.2627,
+        "f1": 0.4092,
+        "pr_auc": 0.3153,
+        "fpr": 0.00077,
+        "ci_95": null,
+        "ci_note": "Bootstrap CI omitted due to small positive count (n_positive=4001); report counts honestly."
+      },
+      "stat_iqr_duration": {
+        "n_total": 115012,
+        "n_positive": 4001,
+        "n_negative": 111011,
+        "threshold": 0.8,
+        "tp": 920,
+        "fp": 255,
+        "fn": 3081,
+        "tn": 110756,
+        "precision": 0.783,
+        "recall": 0.2299,
+        "f1": 0.3555,
+        "pr_auc": 0.2521,
+        "fpr": 0.0023,
+        "ci_95": null,
+        "ci_note": "Bootstrap CI omitted due to small positive count (n_positive=4001); report counts honestly."
+      },
+      "stat_zscore_value_max": {
+        "n_total": 115012,
+        "n_positive": 4001,
+        "n_negative": 111011,
+        "threshold": 0.975,
+        "tp": 302,
+        "fp": 3493,
+        "fn": 3699,
+        "tn": 107518,
+        "precision": 0.0796,
+        "recall": 0.0755,
+        "f1": 0.0775,
+        "pr_auc": 0.0347,
+        "fpr": 0.03147,
+        "ci_95": null,
+        "ci_note": "Bootstrap CI omitted due to small positive count (n_positive=4001); report counts honestly."
+      },
+      "stat_template_jsd": {
+        "n_total": 115012,
+        "n_positive": 4001,
+        "n_negative": 111011,
+        "threshold": 0.87,
+        "tp": 4001,
+        "fp": 12000,
+        "fn": 0,
+        "tn": 99011,
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4001,
+        "pr_auc": 0.3946,
+        "fpr": 0.1081,
+        "ci_95": null,
+        "ci_note": "Bootstrap CI omitted due to small positive count (n_positive=4001); report counts honestly."
+      },
+      "ml_iforest_counts": {
+        "n_total": 115012,
+        "n_positive": 4001,
+        "n_negative": 111011,
+        "threshold": 0.99,
+        "tp": 1375,
+        "fp": 397,
+        "fn": 2626,
+        "tn": 110614,
+        "precision": 0.776,
+        "recall": 0.3437,
+        "f1": 0.4764,
+        "pr_auc": 0.3533,
+        "fpr": 0.00358,
+        "ci_95": null,
+        "ci_note": "Bootstrap CI omitted due to small positive count (n_positive=4001); report counts honestly."
+      },
+      "ml_pca_recon": {
+        "n_total": 115012,
+        "n_positive": 4001,
+        "n_negative": 111011,
+        "threshold": 0.98,
+        "tp": 2491,
+        "fp": 110,
+        "fn": 1510,
+        "tn": 110901,
+        "precision": 0.9577,
+        "recall": 0.6226,
+        "f1": 0.7546,
+        "pr_auc": 0.806,
+        "fpr": 0.00099,
+        "ci_95": null,
+        "ci_note": "Bootstrap CI omitted due to small positive count (n_positive=4001); report counts honestly."
+      },
+      "pattern_unseen_template": {
+        "n_total": 115012,
+        "n_positive": 4001,
+        "n_negative": 111011,
+        "threshold": 0.5,
+        "tp": 46,
+        "fp": 0,
+        "fn": 3955,
+        "tn": 111011,
+        "precision": 1.0,
+        "recall": 0.0115,
+        "f1": 0.0227,
+        "pr_auc": 0.0459,
+        "fpr": 0.0,
+        "ci_95": null,
+        "ci_note": "Bootstrap CI omitted due to small positive count (n_positive=4001); report counts honestly."
+      },
+      "pattern_rare_transitions": {
+        "n_total": 115012,
+        "n_positive": 4001,
+        "n_negative": 111011,
+        "threshold": 0.995,
+        "tp": 3877,
+        "fp": 324,
+        "fn": 124,
+        "tn": 110687,
+        "precision": 0.9229,
+        "recall": 0.969,
+        "f1": 0.9454,
+        "pr_auc": 0.9388,
+        "fpr": 0.00292,
+        "ci_95": null,
+        "ci_note": "Bootstrap CI omitted due to small positive count (n_positive=4001); report counts honestly."
+      },
+      "rule_hdfs_exception_templates": {
+        "n_total": 115012,
+        "n_positive": 4001,
+        "n_negative": 111011,
+        "threshold": 0.5,
+        "tp": 2465,
+        "fp": 0,
+        "fn": 1536,
+        "tn": 111011,
+        "precision": 1.0,
+        "recall": 0.6161,
+        "f1": 0.7624,
+        "pr_auc": 0.6295,
+        "fpr": 0.0,
+        "ci_95": null,
+        "ci_note": "Bootstrap CI omitted due to small positive count (n_positive=4001); report counts honestly."
+      },
+      "rule_hdfs_replica_deviation": {
+        "n_total": 115012,
+        "n_positive": 4001,
+        "n_negative": 111011,
+        "threshold": 0.5,
+        "tp": 2313,
+        "fp": 373,
+        "fn": 1688,
+        "tn": 110638,
+        "precision": 0.8611,
+        "recall": 0.5781,
+        "f1": 0.6918,
+        "pr_auc": 0.521,
+        "fpr": 0.00336,
+        "ci_95": null,
+        "ci_note": "Bootstrap CI omitted due to small positive count (n_positive=4001); report counts honestly."
+      }
+    }
+  },
+  "test_metrics": {
+    "ensemble": {
+      "n_total": 115013,
+      "n_positive": 1679,
+      "n_negative": 113334,
+      "threshold": 0.683,
+      "tp": 1598,
+      "fp": 239,
+      "fn": 81,
+      "tn": 113095,
+      "precision": 0.8699,
+      "recall": 0.9518,
+      "f1": 0.909,
+      "pr_auc": 0.9333,
+      "fpr": 0.00211,
+      "ci_95": {
+        "precision": [
+          0.8562,
+          0.885
+        ],
+        "recall": [
+          0.9409,
+          0.9611
+        ],
+        "f1": [
+          0.8991,
+          0.9174
+        ],
+        "pr_auc": [
+          0.9228,
+          0.9421
+        ],
+        "n_bootstrap": 300
+      }
+    },
+    "single_detectors": {
+      "stat_zscore_unit_length": {
+        "n_total": 115013,
+        "n_positive": 1679,
+        "n_negative": 113334,
+        "threshold": 0.885,
+        "tp": 1039,
+        "fp": 5,
+        "fn": 640,
+        "tn": 113329,
+        "precision": 0.9952,
+        "recall": 0.6188,
+        "f1": 0.7631,
+        "pr_auc": 0.6203,
+        "fpr": 4e-05,
+        "ci_95": {
+          "precision": [
+            0.9908,
+            0.9991
+          ],
+          "recall": [
+            0.5942,
+            0.6418
+          ],
+          "f1": [
+            0.7438,
+            0.7804
+          ],
+          "pr_auc": [
+            0.5979,
+            0.6391
+          ],
+          "n_bootstrap": 200
+        }
+      },
+      "stat_iqr_duration": {
+        "n_total": 115013,
+        "n_positive": 1679,
+        "n_negative": 113334,
+        "threshold": 0.8,
+        "tp": 1120,
+        "fp": 3903,
+        "fn": 559,
+        "tn": 109431,
+        "precision": 0.223,
+        "recall": 0.6671,
+        "f1": 0.3342,
+        "pr_auc": 0.3179,
+        "fpr": 0.03444,
+        "ci_95": {
+          "precision": [
+            0.2115,
+            0.2353
+          ],
+          "recall": [
+            0.6403,
+            0.6872
+          ],
+          "f1": [
+            0.3197,
+            0.3487
+          ],
+          "pr_auc": [
+            0.2978,
+            0.3348
+          ],
+          "n_bootstrap": 200
+        }
+      },
+      "stat_zscore_value_max": {
+        "n_total": 115013,
+        "n_positive": 1679,
+        "n_negative": 113334,
+        "threshold": 0.975,
+        "tp": 216,
+        "fp": 6715,
+        "fn": 1463,
+        "tn": 106619,
+        "precision": 0.0312,
+        "recall": 0.1286,
+        "f1": 0.0502,
+        "pr_auc": 0.0202,
+        "fpr": 0.05925,
+        "ci_95": {
+          "precision": [
+            0.0268,
+            0.0353
+          ],
+          "recall": [
+            0.1118,
+            0.1443
+          ],
+          "f1": [
+            0.0432,
+            0.0567
+          ],
+          "pr_auc": [
+            0.018,
+            0.0227
+          ],
+          "n_bootstrap": 200
+        }
+      },
+      "stat_template_jsd": {
+        "n_total": 115013,
+        "n_positive": 1679,
+        "n_negative": 113334,
+        "threshold": 0.87,
+        "tp": 1679,
+        "fp": 68499,
+        "fn": 0,
+        "tn": 44835,
+        "precision": 0.0239,
+        "recall": 1.0,
+        "f1": 0.0467,
+        "pr_auc": 0.7278,
+        "fpr": 0.6044,
+        "ci_95": {
+          "precision": [
+            0.0229,
+            0.0251
+          ],
+          "recall": [
+            1.0,
+            1.0
+          ],
+          "f1": [
+            0.0448,
+            0.049
+          ],
+          "pr_auc": [
+            0.7045,
+            0.7455
+          ],
+          "n_bootstrap": 200
+        }
+      },
+      "ml_iforest_counts": {
+        "n_total": 115013,
+        "n_positive": 1679,
+        "n_negative": 113334,
+        "threshold": 0.99,
+        "tp": 148,
+        "fp": 506,
+        "fn": 1531,
+        "tn": 112828,
+        "precision": 0.2263,
+        "recall": 0.0881,
+        "f1": 0.1269,
+        "pr_auc": 0.0328,
+        "fpr": 0.00446,
+        "ci_95": {
+          "precision": [
+            0.1874,
+            0.2595
+          ],
+          "recall": [
+            0.0735,
+            0.1018
+          ],
+          "f1": [
+            0.1063,
+            0.1456
+          ],
+          "pr_auc": [
+            0.0289,
+            0.0387
+          ],
+          "n_bootstrap": 200
+        }
+      },
+      "ml_pca_recon": {
+        "n_total": 115013,
+        "n_positive": 1679,
+        "n_negative": 113334,
+        "threshold": 0.98,
+        "tp": 1351,
+        "fp": 140,
+        "fn": 328,
+        "tn": 113194,
+        "precision": 0.9061,
+        "recall": 0.8046,
+        "f1": 0.8524,
+        "pr_auc": 0.8966,
+        "fpr": 0.00124,
+        "ci_95": {
+          "precision": [
+            0.891,
+            0.9198
+          ],
+          "recall": [
+            0.7868,
+            0.8239
+          ],
+          "f1": [
+            0.8355,
+            0.8662
+          ],
+          "pr_auc": [
+            0.8848,
+            0.9044
+          ],
+          "n_bootstrap": 200
+        }
+      },
+      "pattern_unseen_template": {
+        "n_total": 115013,
+        "n_positive": 1679,
+        "n_negative": 113334,
+        "threshold": 0.5,
+        "tp": 4,
+        "fp": 0,
+        "fn": 1675,
+        "tn": 113334,
+        "precision": 1.0,
+        "recall": 0.0024,
+        "f1": 0.0048,
+        "pr_auc": 0.0169,
+        "fpr": 0.0,
+        "ci_95": {
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "recall": [
+            0.0006,
+            0.0047
+          ],
+          "f1": [
+            0.0012,
+            0.0094
+          ],
+          "pr_auc": [
+            0.0154,
+            0.0188
+          ],
+          "n_bootstrap": 200
+        }
+      },
+      "pattern_rare_transitions": {
+        "n_total": 115013,
+        "n_positive": 1679,
+        "n_negative": 113334,
+        "threshold": 0.995,
+        "tp": 1676,
+        "fp": 702,
+        "fn": 3,
+        "tn": 112632,
+        "precision": 0.7048,
+        "recall": 0.9982,
+        "f1": 0.8262,
+        "pr_auc": 0.9113,
+        "fpr": 0.00619,
+        "ci_95": {
+          "precision": [
+            0.6867,
+            0.7235
+          ],
+          "recall": [
+            0.9958,
+            1.0
+          ],
+          "f1": [
+            0.8138,
+            0.8384
+          ],
+          "pr_auc": [
+            0.8994,
+            0.9228
+          ],
+          "n_bootstrap": 200
+        }
+      },
+      "rule_hdfs_exception_templates": {
+        "n_total": 115013,
+        "n_positive": 1679,
+        "n_negative": 113334,
+        "threshold": 0.5,
+        "tp": 973,
+        "fp": 0,
+        "fn": 706,
+        "tn": 113334,
+        "precision": 1.0,
+        "recall": 0.5795,
+        "f1": 0.7338,
+        "pr_auc": 0.5857,
+        "fpr": 0.0,
+        "ci_95": {
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "recall": [
+            0.5573,
+            0.6013
+          ],
+          "f1": [
+            0.7157,
+            0.751
+          ],
+          "pr_auc": [
+            0.5655,
+            0.6058
+          ],
+          "n_bootstrap": 200
+        }
+      },
+      "rule_hdfs_replica_deviation": {
+        "n_total": 115013,
+        "n_positive": 1679,
+        "n_negative": 113334,
+        "threshold": 0.5,
+        "tp": 1186,
+        "fp": 488,
+        "fn": 493,
+        "tn": 112846,
+        "precision": 0.7085,
+        "recall": 0.7064,
+        "f1": 0.7074,
+        "pr_auc": 0.6861,
+        "fpr": 0.00431,
+        "ci_95": {
+          "precision": [
+            0.6853,
+            0.7284
+          ],
+          "recall": [
+            0.6837,
+            0.727
+          ],
+          "f1": [
+            0.6877,
+            0.7234
+          ],
+          "pr_auc": [
+            0.6643,
+            0.7038
+          ],
+          "n_bootstrap": 200
+        }
+      }
+    }
+  },
+  "ensemble_vs_best_single_test": {
+    "ensemble_f1": 0.909,
+    "ensemble_pr_auc": 0.9333,
+    "best_single_detector": "ml_pca_recon",
+    "best_single_f1": 0.8524,
+    "best_single_pr_auc": 0.8966,
+    "ensemble_beats_best_single_f1": true
+  },
+  "top_20_test_anomalies": [
+    {
+      "rank": 1,
+      "unit_id": "hdfs:entity:blk_-943528940528457817",
+      "split": "test",
+      "window_start": "2008-11-11 10:49:04",
+      "entity_id": "blk_-943528940528457817",
+      "service_or_component": "dfs.DataNode$DataXceiver",
+      "n_logs": 4,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.7001,
+      "s_ml": 0.9354,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "stat_zscore_unit_length",
+        "stat_template_jsd",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_-943528940528457817 flagged as repeated_failure (n_logs=4, n_error=0, n_new_templates=0). Lead signal: stat_template_jsd observed=0.814 vs training baseline=0.255. Fired detectors (6): stat_zscore_unit_length, stat_template_jsd, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    },
+    {
+      "rank": 2,
+      "unit_id": "hdfs:entity:blk_-949894797024274980",
+      "split": "test",
+      "window_start": "2008-11-11 10:48:50",
+      "entity_id": "blk_-949894797024274980",
+      "service_or_component": "dfs.FSNamesystem",
+      "n_logs": 22,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.654,
+      "s_ml": 0.4873,
+      "s_pattern": 0.5,
+      "s_rule": 1.0,
+      "detection_methods": [
+        "stat_zscore_value_max",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_-949894797024274980 flagged as repeated_failure (n_logs=22, n_error=0, n_new_templates=0). Lead signal: pattern_rare_transitions observed=26.241 vs training baseline=5.154. Fired detectors (3): stat_zscore_value_max, pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied."
+    },
+    {
+      "rank": 3,
+      "unit_id": "hdfs:entity:blk_-6945543500920668756",
+      "split": "test",
+      "window_start": "2008-11-11 08:53:22",
+      "entity_id": "blk_-6945543500920668756",
+      "service_or_component": "dfs.DataNode$PacketResponder",
+      "n_logs": 16,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.9048,
+      "s_ml": 0.9228,
+      "s_pattern": 0.5,
+      "s_rule": 1.0,
+      "detection_methods": [
+        "stat_zscore_value_max",
+        "stat_template_jsd",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_-6945543500920668756 flagged as repeated_failure (n_logs=16, n_error=0, n_new_templates=0). Lead signal: pattern_rare_transitions observed=26.241 vs training baseline=5.154. Fired detectors (4): stat_zscore_value_max, stat_template_jsd, pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied."
+    },
+    {
+      "rank": 4,
+      "unit_id": "hdfs:entity:blk_7757125406784890885",
+      "split": "test",
+      "window_start": "2008-11-11 08:53:24",
+      "entity_id": "blk_7757125406784890885",
+      "service_or_component": "dfs.FSNamesystem",
+      "n_logs": 23,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.6803,
+      "s_ml": 0.895,
+      "s_pattern": 0.5,
+      "s_rule": 1.0,
+      "detection_methods": [
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_7757125406784890885 flagged as repeated_failure (n_logs=23, n_error=0, n_new_templates=0). Lead signal: pattern_rare_transitions observed=26.241 vs training baseline=5.154. Fired detectors (2): pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied."
+    },
+    {
+      "rank": 5,
+      "unit_id": "hdfs:entity:blk_6760405656632090359",
+      "split": "test",
+      "window_start": "2008-11-11 08:53:29",
+      "entity_id": "blk_6760405656632090359",
+      "service_or_component": "dfs.DataNode$PacketResponder",
+      "n_logs": 16,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.9048,
+      "s_ml": 0.9228,
+      "s_pattern": 0.5,
+      "s_rule": 1.0,
+      "detection_methods": [
+        "stat_zscore_value_max",
+        "stat_template_jsd",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_6760405656632090359 flagged as repeated_failure (n_logs=16, n_error=0, n_new_templates=0). Lead signal: pattern_rare_transitions observed=25.933 vs training baseline=5.154. Fired detectors (4): stat_zscore_value_max, stat_template_jsd, pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied."
+    },
+    {
+      "rank": 6,
+      "unit_id": "hdfs:entity:blk_7274517123869708794",
+      "split": "test",
+      "window_start": "2008-11-11 08:53:32",
+      "entity_id": "blk_7274517123869708794",
+      "service_or_component": "dfs.FSNamesystem",
+      "n_logs": 20,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.6721,
+      "s_ml": 0.8099,
+      "s_pattern": 0.4977,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_7274517123869708794 flagged as repeated_failure (n_logs=20, n_error=0, n_new_templates=0). Lead signal: rule_hdfs_exception_templates observed=1.000 vs training baseline=0.000. Fired detectors (2): pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied."
+    },
+    {
+      "rank": 7,
+      "unit_id": "hdfs:entity:blk_-390194660933089340",
+      "split": "test",
+      "window_start": "2008-11-11 08:53:35",
+      "entity_id": "blk_-390194660933089340",
+      "service_or_component": "dfs.DataNode$DataXceiver",
+      "n_logs": 4,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.7001,
+      "s_ml": 0.9354,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "stat_zscore_unit_length",
+        "stat_template_jsd",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_-390194660933089340 flagged as repeated_failure (n_logs=4, n_error=0, n_new_templates=0). Lead signal: stat_template_jsd observed=0.814 vs training baseline=0.255. Fired detectors (6): stat_zscore_unit_length, stat_template_jsd, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    },
+    {
+      "rank": 8,
+      "unit_id": "hdfs:entity:blk_-3646645979948735024",
+      "split": "test",
+      "window_start": "2008-11-11 08:53:36",
+      "entity_id": "blk_-3646645979948735024",
+      "service_or_component": "dfs.DataNode$DataXceiver",
+      "n_logs": 4,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.7001,
+      "s_ml": 0.9354,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "stat_zscore_unit_length",
+        "stat_template_jsd",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_-3646645979948735024 flagged as repeated_failure (n_logs=4, n_error=0, n_new_templates=0). Lead signal: stat_template_jsd observed=0.814 vs training baseline=0.255. Fired detectors (6): stat_zscore_unit_length, stat_template_jsd, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    },
+    {
+      "rank": 9,
+      "unit_id": "hdfs:entity:blk_-7278258381326342834",
+      "split": "test",
+      "window_start": "2008-11-11 08:53:40",
+      "entity_id": "blk_-7278258381326342834",
+      "service_or_component": "dfs.DataNode$DataXceiver",
+      "n_logs": 4,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.7001,
+      "s_ml": 0.9354,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "stat_zscore_unit_length",
+        "stat_template_jsd",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_-7278258381326342834 flagged as repeated_failure (n_logs=4, n_error=0, n_new_templates=0). Lead signal: stat_template_jsd observed=0.814 vs training baseline=0.255. Fired detectors (6): stat_zscore_unit_length, stat_template_jsd, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    },
+    {
+      "rank": 10,
+      "unit_id": "hdfs:entity:blk_4775778808301028285",
+      "split": "test",
+      "window_start": "2008-11-11 08:53:43",
+      "entity_id": "blk_4775778808301028285",
+      "service_or_component": "dfs.FSNamesystem",
+      "n_logs": 28,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.8594,
+      "s_ml": 0.9986,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "ml_iforest_counts",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_4775778808301028285 flagged as repeated_failure (n_logs=28, n_error=0, n_new_templates=0). Lead signal: pattern_rare_transitions observed=23.735 vs training baseline=5.154. Fired detectors (5): ml_iforest_counts, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    },
+    {
+      "rank": 11,
+      "unit_id": "hdfs:entity:blk_6045369454695436374",
+      "split": "test",
+      "window_start": "2008-11-11 08:53:58",
+      "entity_id": "blk_6045369454695436374",
+      "service_or_component": "dfs.DataNode$DataXceiver",
+      "n_logs": 4,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.7001,
+      "s_ml": 0.9354,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "stat_zscore_unit_length",
+        "stat_template_jsd",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_6045369454695436374 flagged as repeated_failure (n_logs=4, n_error=0, n_new_templates=0). Lead signal: stat_template_jsd observed=0.814 vs training baseline=0.255. Fired detectors (6): stat_zscore_unit_length, stat_template_jsd, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    },
+    {
+      "rank": 12,
+      "unit_id": "hdfs:entity:blk_-8768057030497280775",
+      "split": "test",
+      "window_start": "2008-11-11 09:34:14",
+      "entity_id": "blk_-8768057030497280775",
+      "service_or_component": "dfs.DataNode$PacketResponder",
+      "n_logs": 16,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.9048,
+      "s_ml": 0.9228,
+      "s_pattern": 0.5,
+      "s_rule": 1.0,
+      "detection_methods": [
+        "stat_zscore_value_max",
+        "stat_template_jsd",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_-8768057030497280775 flagged as repeated_failure (n_logs=16, n_error=0, n_new_templates=0). Lead signal: pattern_rare_transitions observed=25.933 vs training baseline=5.154. Fired detectors (4): stat_zscore_value_max, stat_template_jsd, pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied."
+    },
+    {
+      "rank": 13,
+      "unit_id": "hdfs:entity:blk_6686387404880209121",
+      "split": "test",
+      "window_start": "2008-11-11 07:50:17",
+      "entity_id": "blk_6686387404880209121",
+      "service_or_component": "dfs.FSNamesystem",
+      "n_logs": 20,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.402,
+      "s_ml": 0.8099,
+      "s_pattern": 0.4977,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_6686387404880209121 flagged as repeated_failure (n_logs=20, n_error=0, n_new_templates=0). Lead signal: rule_hdfs_exception_templates observed=1.000 vs training baseline=0.000. Fired detectors (2): pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied."
+    },
+    {
+      "rank": 14,
+      "unit_id": "hdfs:entity:blk_-7548488374579665736",
+      "split": "test",
+      "window_start": "2008-11-11 10:49:06",
+      "entity_id": "blk_-7548488374579665736",
+      "service_or_component": "dfs.DataNode$DataXceiver",
+      "n_logs": 4,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.7001,
+      "s_ml": 0.9354,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "stat_zscore_unit_length",
+        "stat_template_jsd",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_-7548488374579665736 flagged as repeated_failure (n_logs=4, n_error=0, n_new_templates=0). Lead signal: stat_template_jsd observed=0.814 vs training baseline=0.255. Fired detectors (6): stat_zscore_unit_length, stat_template_jsd, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    },
+    {
+      "rank": 15,
+      "unit_id": "hdfs:entity:blk_475495692058918374",
+      "split": "test",
+      "window_start": "2008-11-11 10:49:56",
+      "entity_id": "blk_475495692058918374",
+      "service_or_component": "dfs.FSNamesystem",
+      "n_logs": 28,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.8614,
+      "s_ml": 0.9986,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "stat_zscore_value_max",
+        "ml_iforest_counts",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_475495692058918374 flagged as repeated_failure (n_logs=28, n_error=0, n_new_templates=0). Lead signal: pattern_rare_transitions observed=23.735 vs training baseline=5.154. Fired detectors (6): stat_zscore_value_max, ml_iforest_counts, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    },
+    {
+      "rank": 16,
+      "unit_id": "hdfs:entity:blk_2474585692540092768",
+      "split": "test",
+      "window_start": "2008-11-11 10:48:45",
+      "entity_id": "blk_2474585692540092768",
+      "service_or_component": "dfs.DataNode$DataXceiver",
+      "n_logs": 4,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.7001,
+      "s_ml": 0.9354,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "stat_zscore_unit_length",
+        "stat_template_jsd",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_2474585692540092768 flagged as repeated_failure (n_logs=4, n_error=0, n_new_templates=0). Lead signal: stat_template_jsd observed=0.814 vs training baseline=0.255. Fired detectors (6): stat_zscore_unit_length, stat_template_jsd, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    },
+    {
+      "rank": 17,
+      "unit_id": "hdfs:entity:blk_-6231565728756969316",
+      "split": "test",
+      "window_start": "2008-11-11 10:51:26",
+      "entity_id": "blk_-6231565728756969316",
+      "service_or_component": "dfs.DataNode$DataXceiver",
+      "n_logs": 4,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.7001,
+      "s_ml": 0.9354,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "stat_zscore_unit_length",
+        "stat_template_jsd",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_-6231565728756969316 flagged as repeated_failure (n_logs=4, n_error=0, n_new_templates=0). Lead signal: stat_template_jsd observed=0.814 vs training baseline=0.255. Fired detectors (6): stat_zscore_unit_length, stat_template_jsd, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    },
+    {
+      "rank": 18,
+      "unit_id": "hdfs:entity:blk_1986112558741936483",
+      "split": "test",
+      "window_start": "2008-11-11 11:02:32",
+      "entity_id": "blk_1986112558741936483",
+      "service_or_component": "dfs.FSNamesystem",
+      "n_logs": 22,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.6645,
+      "s_ml": 0.4873,
+      "s_pattern": 0.5,
+      "s_rule": 1.0,
+      "detection_methods": [
+        "stat_zscore_value_max",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_1986112558741936483 flagged as repeated_failure (n_logs=22, n_error=0, n_new_templates=0). Lead signal: pattern_rare_transitions observed=26.241 vs training baseline=5.154. Fired detectors (3): stat_zscore_value_max, pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied."
+    },
+    {
+      "rank": 19,
+      "unit_id": "hdfs:entity:blk_-3040685984322798512",
+      "split": "test",
+      "window_start": "2008-11-11 10:59:05",
+      "entity_id": "blk_-3040685984322798512",
+      "service_or_component": "dfs.DataNode$DataXceiver",
+      "n_logs": 4,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.7001,
+      "s_ml": 0.9354,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "stat_zscore_unit_length",
+        "stat_template_jsd",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_-3040685984322798512 flagged as repeated_failure (n_logs=4, n_error=0, n_new_templates=0). Lead signal: stat_template_jsd observed=0.814 vs training baseline=0.255. Fired detectors (6): stat_zscore_unit_length, stat_template_jsd, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    },
+    {
+      "rank": 20,
+      "unit_id": "hdfs:entity:blk_-758795417008172387",
+      "split": "test",
+      "window_start": "2008-11-11 10:57:16",
+      "entity_id": "blk_-758795417008172387",
+      "service_or_component": "dfs.DataNode$DataXceiver",
+      "n_logs": 4,
+      "n_error": 0,
+      "n_new_templates": 0,
+      "anomaly_score": 0.995,
+      "risk_level": "critical",
+      "s_statistical": 0.7001,
+      "s_ml": 0.9354,
+      "s_pattern": 0.5,
+      "s_rule": 0.9993,
+      "detection_methods": [
+        "stat_zscore_unit_length",
+        "stat_template_jsd",
+        "ml_pca_recon",
+        "pattern_rare_transitions",
+        "rule_hdfs_exception_templates",
+        "rule_hdfs_replica_deviation"
+      ],
+      "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_-758795417008172387 flagged as repeated_failure (n_logs=4, n_error=0, n_new_templates=0). Lead signal: stat_template_jsd observed=0.814 vs training baseline=0.255. Fired detectors (6): stat_zscore_unit_length, stat_template_jsd, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied."
+    }
+  ],
+  "limitations": [
+    "Block-level labels provide anomaly detection evaluation, not timestamped failure prediction lead times.",
+    "Unsupervised baselines and Drain3 templates were fitted on early training blocks only (500k lines for Drain3, normal train blocks for ML/pattern)."
+  ]
+}

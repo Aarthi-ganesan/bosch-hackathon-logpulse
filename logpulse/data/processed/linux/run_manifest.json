@@ -1,0 +1,37 @@
+{
+  "dataset_name": "linux",
+  "stage": "parse_logs_full",
+  "git_commit": null,
+  "config_hash": "3060a2d7c9e8e10f",
+  "random_seed": 42,
+  "start_time_utc": "2026-12-07T09:56:06.797897+00:00",
+  "end_time_utc": "2026-12-07T09:56:10.295022+00:00",
+  "duration_s": 3.497,
+  "library_versions": {
+    "python": "3.11.9",
+    "pandas": "3.0.5",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "pyarrow": "26.0.1",
+    "drain3": "0.9.11",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0",
+    "plotly": null,
+    "streamlit": null
+  },
+  "input_files": [
+    {
+      "name": "Linux.log",
+      "path": "E:\\Bosch\\logpulse\\data\\raw\\linux\\Linux.log",
+      "size_bytes": 2349686,
+      "sha256": "b541078328bf5402c254e7e8971a95963c464858031889ff6e15b6d1a857d490"
+    }
+  ],
+  "row_counts": {
+    "structured_logs": 25567,
+    "templates": 324,
+    "labels": 0
+  },
+  "parquet_parts_written": 0
+}

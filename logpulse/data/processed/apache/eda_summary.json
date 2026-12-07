@@ -1,0 +1,124 @@
+{
+  "dataset_name": "apache",
+  "duration_s": 2.4,
+  "bucket_seconds": 3600,
+  "n_buckets": 3449,
+  "total_logs": 56482,
+  "level_counts": {
+    "ERROR": 38081,
+    "INFO": 13755,
+    "NONE": 4478,
+    "WARN": 168
+  },
+  "service_distribution_top20": {
+    "httpd": 56482
+  },
+  "service_cardinality": 1,
+  "top5_templates": [
+    {
+      "slot": "top1_count",
+      "template_id": 15,
+      "template": "<CLIENT> File does not exist: <*>"
+    },
+    {
+      "slot": "top2_count",
+      "template_id": 14,
+      "template": "<CLIENT> Directory index forbidden by rule: <PATH>"
+    },
+    {
+      "slot": "top3_count",
+      "template_id": 11,
+      "template": "jk2_init() Found child <NUM> in scoreboard slot <NUM>"
+    },
+    {
+      "slot": "top4_count",
+      "template_id": 12,
+      "template": "workerEnv.init() ok <PATH>"
+    },
+    {
+      "slot": "top5_count",
+      "template_id": 24,
+      "template": "script not found or unable to stat"
+    }
+  ],
+  "volume_stats": {
+    "median": 2.0,
+    "q25": 1.0,
+    "q75": 4.0,
+    "p99": 290.52,
+    "max": 1359,
+    "burst_threshold": 290.52
+  },
+  "early_warning_burst_candidates": [
+    {
+      "bucket_start": "2005-07-21 03:00:00",
+      "n_logs": 1359,
+      "n_error": 1131,
+      "n_warn": 0,
+      "ratio_vs_median": 679.5
+    },
+    {
+      "bucket_start": "2006-02-16 01:00:00",
+      "n_logs": 746,
+      "n_error": 557,
+      "n_warn": 0,
+      "ratio_vs_median": 373.0
+    },
+    {
+      "bucket_start": "2006-01-08 16:00:00",
+      "n_logs": 634,
+      "n_error": 510,
+      "n_warn": 0,
+      "ratio_vs_median": 317.0
+    },
+    {
+      "bucket_start": "2006-02-15 16:00:00",
+      "n_logs": 630,
+      "n_error": 478,
+      "n_warn": 0,
+      "ratio_vs_median": 315.0
+    },
+    {
+      "bucket_start": "2006-01-25 01:00:00",
+      "n_logs": 598,
+      "n_error": 483,
+      "n_warn": 0,
+      "ratio_vs_median": 299.0
+    },
+    {
+      "bucket_start": "2006-01-14 12:00:00",
+      "n_logs": 577,
+      "n_error": 469,
+      "n_warn": 0,
+      "ratio_vs_median": 288.5
+    },
+    {
+      "bucket_start": "2006-01-22 21:00:00",
+      "n_logs": 558,
+      "n_error": 459,
+      "n_warn": 0,
+      "ratio_vs_median": 279.0
+    },
+    {
+      "bucket_start": "2005-11-29 06:00:00",
+      "n_logs": 537,
+      "n_error": 390,
+      "n_warn": 0,
+      "ratio_vs_median": 268.5
+    },
+    {
+      "bucket_start": "2005-12-04 04:00:00",
+      "n_logs": 519,
+      "n_error": 158,
+      "n_warn": 0,
+      "ratio_vs_median": 259.5
+    },
+    {
+      "bucket_start": "2006-02-20 10:00:00",
+      "n_logs": 492,
+      "n_error": 383,
+      "n_warn": 0,
+      "ratio_vs_median": 246.0
+    }
+  ]
+}

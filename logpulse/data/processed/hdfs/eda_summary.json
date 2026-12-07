@@ -1,0 +1,95 @@
+{
+  "dataset_name": "hdfs",
+  "duration_s": 17.14,
+  "bucket_seconds": 300,
+  "n_buckets": 465,
+  "total_logs": 11175629,
+  "level_counts": {
+    "INFO": 10812836,
+    "WARN": 362793
+  },
+  "service_distribution_top20": {
+    "dfs.FSNamesystem": 3700245,
+    "dfs.DataNode$PacketResponder": 3413350,
+    "dfs.DataNode$DataXceiver": 2518678,
+    "dfs.FSDataset": 1407597,
+    "dfs.DataBlockScanner": 120046,
+    "dfs.DataNode": 7002,
+    "dfs.DataNode$DataTransfer": 6946,
+    "dfs.DataNode$BlockReceiver": 1718,
+    "dfs.PendingReplicationBlocks$PendingReplicationMonitor": 47
+  },
+  "service_cardinality": 9,
+  "top5_templates": [
+    {
+      "slot": "top1_count",
+      "template_id": 1,
+      "template": "Receiving block <BLK> src: <IP_PORT> dest: <IP_PORT>"
+    },
+    {
+      "slot": "top2_count",
+      "template_id": 5,
+      "template": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP_PORT> is added to <BLK> size <NUM>"
+    },
+    {
+      "slot": "top3_count",
+      "template_id": 3,
+      "template": "PacketResponder <NUM> for block <BLK> terminating"
+    },
+    {
+      "slot": "top4_count",
+      "template_id": 4,
+      "template": "Received block <BLK> of size <NUM> from <IP>"
+    },
+    {
+      "slot": "top5_count",
+      "template_id": 17,
+      "template": "Deleting block <BLK> file <PATH>"
+    }
+  ],
+  "volume_stats": {
+    "median": 8335.0,
+    "q25": 2222.0,
+    "q75": 38449.0,
+    "p99": 223306.32,
+    "max": 379335,
+    "burst_threshold": 223306.32
+  },
+  "early_warning_burst_candidates": [
+    {
+      "bucket_start": "2008-11-10 10:30:00",
+      "n_logs": 379335,
+      "n_error": 0,
+      "n_warn": 0,
+      "ratio_vs_median": 45.51
+    },
+    {
+      "bucket_start": "2008-11-10 21:00:00",
+      "n_logs": 280632,
+      "n_error": 0,
+      "n_warn": 0,
+      "ratio_vs_median": 33.67
+    },
+    {
+      "bucket_start": "2008-11-10 10:35:00",
+      "n_logs": 265024,
+      "n_error": 0,
+      "n_warn": 1151,
+      "ratio_vs_median": 31.8
+    },
+    {
+      "bucket_start": "2008-11-11 04:40:00",
+      "n_logs": 237018,
+      "n_error": 0,
+      "n_warn": 1,
+      "ratio_vs_median": 28.44
+    },
+    {
+      "bucket_start": "2008-11-11 07:55:00",
+      "n_logs": 230930,
+      "n_error": 0,
+      "n_warn": 539,
+      "ratio_vs_median": 27.71
+    }
+  ]
+}

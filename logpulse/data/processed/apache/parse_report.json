@@ -1,0 +1,201 @@
+{
+  "dataset_name": "apache",
+  "mode": "full",
+  "duration_s": 5.528,
+  "output_dir": "E:\\Bosch\\logpulse\\data\\processed\\apache",
+  "lines_total": 56482,
+  "lines_parsed": 52004,
+  "lines_continuation": 4478,
+  "lines_failed": 0,
+  "parse_success_rate": 1.0,
+  "strict_header_parse_rate": 0.920718,
+  "failed_examples": [],
+  "timestamp_quality_counts": {
+    "parsed": 52004,
+    "inherited": 4478
+  },
+  "learn_split_mode": "all",
+  "lines_learned": 56482,
+  "lines_matched_only": 0,
+  "unseen_template_lines": 0,
+  "unseen_template_pct": 0.0,
+  "template_count": 30,
+  "reference_template_count": null,
+  "miner_name": "drain3",
+  "miner_version": "0.9.11",
+  "config_hash": "3b3d5f60cec7ed17",
+  "level_counts_norm": {
+    "ERROR": 38081,
+    "INFO": 13755,
+    "NONE": 4478,
+    "WARN": 168
+  },
+  "entity_coverage_fraction": 0.550883,
+  "numeric_value_coverage_fraction": 0.0,
+  "labels_loaded": 0,
+  "assumptions": [
+    "Headerless CGI stderr lines ('script not found or unable to stat') inherit nearest preceding parsed timestamp (timestamp_quality='inherited', parse_status='continuation') assuming file order ~ time order within ~7s jitter."
+  ],
+  "top_20_templates": [
+    {
+      "rank": 1,
+      "template_id": 15,
+      "count": 20861,
+      "count_train": 20861,
+      "share": 0.36934,
+      "template": "<CLIENT> File does not exist: <*>"
+    },
+    {
+      "rank": 2,
+      "template_id": 14,
+      "count": 6745,
+      "count_train": 6745,
+      "share": 0.11942,
+      "template": "<CLIENT> Directory index forbidden by rule: <PATH>"
+    },
+    {
+      "rank": 3,
+      "template_id": 11,
+      "count": 6335,
+      "count_train": 6335,
+      "share": 0.11216,
+      "template": "jk2_init() Found child <NUM> in scoreboard slot <NUM>"
+    },
+    {
+      "rank": 4,
+      "template_id": 12,
+      "count": 5708,
+      "count_train": 5708,
+      "share": 0.10106,
+      "template": "workerEnv.init() ok <PATH>"
+    },
+    {
+      "rank": 5,
+      "template_id": 24,
+      "count": 4478,
+      "count_train": 4478,
+      "share": 0.07928,
+      "template": "script not found or unable to stat"
+    },
+    {
+      "rank": 6,
+      "template_id": 22,
+      "count": 4349,
+      "count_train": 4349,
+      "share": 0.077,
+      "template": "mod_jk child workerEnv in error state <NUM>"
+    },
+    {
+      "rank": 7,
+      "template_id": 18,
+      "count": 3301,
+      "count_train": 3301,
+      "share": 0.05844,
+      "template": "<CLIENT> script not found or unable to stat: <PATH>"
+    },
+    {
+      "rank": 8,
+      "template_id": 19,
+      "count": 1336,
+      "count_train": 1336,
+      "share": 0.02365,
+      "template": "mod_jk2 Shutting down"
+    },
+    {
+      "rank": 9,
+      "template_id": 13,
+      "count": 1259,
+      "count_train": 1259,
+      "share": 0.02229,
+      "template": "mod_jk child init <NUM> <*>"
+    },
+    {
+      "rank": 10,
+      "template_id": 16,
+      "count": 971,
+      "count_train": 971,
+      "share": 0.01719,
+      "template": "jk2_init() Can't find child <NUM> in scoreboard"
+    },
+    {
+      "rank": 11,
+      "template_id": 6,
+      "count": 180,
+      "count_train": 180,
+      "share": 0.00319,
+      "template": "env.createBean2(): Factory error creating <*> ( <*> <*>"
+    },
+    {
+      "rank": 12,
+      "template_id": 7,
+      "count": 180,
+      "count_train": 180,
+      "share": 0.00319,
+      "template": "config.update(): Can't create <*>"
+    },
+    {
+      "rank": 13,
+      "template_id": 27,
+      "count": 168,
+      "count_train": 168,
+      "share": 0.00297,
+      "template": "child process <NUM> still did not exit, sending a SIGTERM"
+    },
+    {
+      "rank": 14,
+      "template_id": 25,
+      "count": 92,
+      "count_train": 92,
+      "share": 0.00163,
+      "template": "<CLIENT> attempt to invoke directory as script: <PATH>"
+    },
+    {
+      "rank": 15,
+      "template_id": 1,
+      "count": 53,
+      "count_train": 53,
+      "share": 0.00094,
+      "template": "LDAP: Built with OpenLDAP LDAP SDK"
+    },
+    {
+      "rank": 16,
+      "template_id": 2,
+      "count": 53,
+      "count_train": 53,
+      "share": 0.00094,
+      "template": "LDAP: SSL support unavailable"
+    },
+    {
+      "rank": 17,
+      "template_id": 17,
+      "count": 53,
+      "count_train": 53,
+      "share": 0.00094,
+      "template": "<CLIENT> Invalid <*> in request <*> <*>"
+    },
+    {
+      "rank": 18,
+      "template_id": 4,
+      "count": 45,
+      "count_train": 45,
+      "share": 0.0008,
+      "template": "Digest: generating secret for digest authentication ..."
+    },
+    {
+      "rank": 19,
+      "template_id": 5,
+      "count": 45,
+      "count_train": 45,
+      "share": 0.0008,
+      "template": "Digest: done"
+    },
+    {
+      "rank": 20,
+      "template_id": 8,
+      "count": 45,
+      "count_train": 45,
+      "share": 0.0008,
+      "template": "mod_python: Creating <NUM> session mutexes based on <NUM> max processes and <NUM> max threads."
+    }
+  ]
+}

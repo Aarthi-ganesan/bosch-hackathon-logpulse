@@ -1,0 +1,30 @@
+{
+  "dataset_name": "openstack",
+  "duration_s": 1.985,
+  "rows_consumed": 207820,
+  "rows_skipped_no_ts": 0,
+  "multi_entity_explosions": 0,
+  "total_units": 2426,
+  "unit_type_counts": {
+    "window": 357,
+    "entity": 2069
+  },
+  "split_counts": {
+    "train": 1965,
+    "val": 234,
+    "test": 227
+  },
+  "baseline_units": 1965,
+  "train_template_vocab_size": 74,
+  "units_with_new_templates": 0,
+  "unit_template_counts_rows": 59171,
+  "labels_rows": 2072,
+  "labels_breakdown": {
+    "entity:strong:label=0": 2065,
+    "entity:strong:label=1": 4,
+    "file:weak:label=0": 2,
+    "file:weak:label=1": 1
+  },
+  "window_size_used": "5min",
+  "split_strategy": "file_based (normal1 + first 80% normal2 -> train, tail 20% normal2 -> val, abnormal -> test)"
+}

@@ -1,0 +1,199 @@
+{
+  "dataset_name": "hdfs",
+  "mode": "full",
+  "duration_s": 856.084,
+  "output_dir": "E:\\Bosch\\logpulse\\data\\processed\\hdfs",
+  "lines_total": 11175629,
+  "lines_parsed": 11175629,
+  "lines_continuation": 0,
+  "lines_failed": 0,
+  "parse_success_rate": 1.0,
+  "strict_header_parse_rate": 1.0,
+  "failed_examples": [],
+  "timestamp_quality_counts": {
+    "parsed": 11175629
+  },
+  "learn_split_mode": "first_n_lines",
+  "lines_learned": 500000,
+  "lines_matched_only": 10675629,
+  "unseen_template_lines": 149,
+  "unseen_template_pct": 0.0014,
+  "template_count": 37,
+  "reference_template_count": 29,
+  "miner_name": "drain3",
+  "miner_version": "0.9.11",
+  "config_hash": "a924d79b8a4d8ab2",
+  "level_counts_norm": {
+    "INFO": 10812836,
+    "WARN": 362793
+  },
+  "entity_coverage_fraction": 1.0,
+  "numeric_value_coverage_fraction": 0.30742,
+  "labels_loaded": 575061,
+  "assumptions": [
+    "2-digit year '08' interpreted as 2008; timezone-naive cluster local time.",
+    "Drain3 learns on first 500000 lines only and matches remaining lines (unseen=-1)."
+  ],
+  "top_20_templates": [
+    {
+      "rank": 1,
+      "template_id": 1,
+      "count": 1723232,
+      "count_train": 108131,
+      "share": 0.1542,
+      "template": "Receiving block <BLK> src: <IP_PORT> dest: <IP_PORT>"
+    },
+    {
+      "rank": 2,
+      "template_id": 5,
+      "count": 1719741,
+      "count_train": 107165,
+      "share": 0.15388,
+      "template": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP_PORT> is added to <BLK> size <NUM>"
+    },
+    {
+      "rank": 3,
+      "template_id": 3,
+      "count": 1706679,
+      "count_train": 106989,
+      "share": 0.15271,
+      "template": "PacketResponder <NUM> for block <BLK> terminating"
+    },
+    {
+      "rank": 4,
+      "template_id": 4,
+      "count": 1706514,
+      "count_train": 106981,
+      "share": 0.1527,
+      "template": "Received block <BLK> of size <NUM> from <IP>"
+    },
+    {
+      "rank": 5,
+      "template_id": 17,
+      "count": 1402047,
+      "count_train": 4117,
+      "share": 0.12546,
+      "template": "Deleting block <BLK> file <PATH>"
+    },
+    {
+      "rank": 6,
+      "template_id": 34,
+      "count": 1396174,
+      "count_train": 3967,
+      "share": 0.12493,
+      "template": "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP_PORT>"
+    },
+    {
+      "rank": 7,
+      "template_id": 2,
+      "count": 575061,
+      "count_train": 36305,
+      "share": 0.05146,
+      "template": "BLOCK* NameSystem.allocateBlock: <PATH> <BLK>"
+    },
+    {
+      "rank": 8,
+      "template_id": 10,
+      "count": 428726,
+      "count_train": 7296,
+      "share": 0.03836,
+      "template": "<IP_PORT> Served block <BLK> to <IP>"
+    },
+    {
+      "rank": 9,
+      "template_id": 37,
+      "count": 356207,
+      "count_train": 11493,
+      "share": 0.03187,
+      "template": "<IP_PORT>:Got exception while serving <BLK> to <IP>:"
+    },
+    {
+      "rank": 10,
+      "template_id": 13,
+      "count": 120036,
+      "count_train": 6239,
+      "share": 0.01074,
+      "template": "Verification succeeded for <BLK>"
+    },
+    {
+      "rank": 11,
+      "template_id": 6,
+      "count": 7097,
+      "count_train": 184,
+      "share": 0.00064,
+      "template": "Received block <BLK> src: <IP_PORT> dest: <IP_PORT> of size <NUM>"
+    },
+    {
+      "rank": 12,
+      "template_id": 7,
+      "count": 6937,
+      "count_train": 170,
+      "share": 0.00062,
+      "template": "<IP_PORT>:Transmitted block <BLK> to <IP_PORT>"
+    },
+    {
+      "rank": 13,
+      "template_id": 11,
+      "count": 6837,
+      "count_train": 158,
+      "share": 0.00061,
+      "template": "BLOCK* ask <IP_PORT> to replicate <BLK> to datanode(s) <IP_PORT>"
+    },
+    {
+      "rank": 14,
+      "template_id": 12,
+      "count": 6837,
+      "count_train": 158,
+      "share": 0.00061,
+      "template": "<IP_PORT> Starting thread to transfer block <BLK> to <IP_PORT>"
+    },
+    {
+      "rank": 15,
+      "template_id": 35,
+      "count": 5545,
+      "count_train": 82,
+      "share": 0.0005,
+      "template": "Unexpected error trying to delete block <BLK>. BlockInfo not found in volumeMap."
+    },
+    {
+      "rank": 16,
+      "template_id": 16,
+      "count": 3226,
+      "count_train": 310,
+      "share": 0.00029,
+      "template": "writeBlock <BLK> received exception java.io.IOException: Could not read from stream"
+    },
+    {
+      "rank": 17,
+      "template_id": 18,
+      "count": 1464,
+      "count_train": 159,
+      "share": 0.00013,
+      "template": "Receiving empty packet for block <BLK>"
+    },
+    {
+      "rank": 18,
+      "template_id": 36,
+      "count": 1288,
+      "count_train": 3,
+      "share": 0.00012,
+      "template": "BLOCK* NameSystem.addStoredBlock: addStoredBlock request received for <BLK> on <IP_PORT> size <NUM> But it does not belong to any file."
+    },
+    {
+      "rank": 19,
+      "template_id": 21,
+      "count": 975,
+      "count_train": 30,
+      "share": 9e-05,
+      "template": "BLOCK* NameSystem.addStoredBlock: Redundant addStoredBlock request received for <BLK> on <IP_PORT> size <NUM>"
+    },
+    {
+      "rank": 20,
+      "template_id": 8,
+      "count": 165,
+      "count_train": 14,
+      "share": 1e-05,
+      "template": "<IP_PORT> Starting thread to transfer block <BLK> to <IP_PORT>, <IP_PORT>"
+    }
+  ]
+}

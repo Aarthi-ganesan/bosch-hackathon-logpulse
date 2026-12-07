@@ -1,0 +1,48 @@
+{
+  "dataset_name": "openstack",
+  "stage": "detection_fusion_evidence",
+  "git_commit": null,
+  "config_hash": "3a42763155f46f13",
+  "random_seed": 42,
+  "start_time_utc": "2026-12-07T10:38:09.517667+00:00",
+  "end_time_utc": "2026-12-07T10:38:15.747115+00:00",
+  "duration_s": 6.229,
+  "library_versions": {
+    "python": "3.11.9",
+    "pandas": "3.0.5",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "pyarrow": "26.0.1",
+    "drain3": "0.9.11",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0",
+    "plotly": "7.2.0",
+    "streamlit": "1.68.0"
+  },
+  "input_files": [
+    {
+      "name": "event_windows.parquet",
+      "path": "E:\\Bosch\\logpulse\\data\\processed\\openstack\\event_windows.parquet",
+      "size_bytes": 270721,
+      "sha256": "45922045dd8a4de5728ad6c107fb2b1a699ee49a725729c003dc213e643c5974"
+    },
+    {
+      "name": "unit_template_counts.parquet",
+      "path": "E:\\Bosch\\logpulse\\data\\processed\\openstack\\unit_template_counts.parquet",
+      "size_bytes": 99686,
+      "sha256": "489d9fceed96ee67230a6bddc894bf43e72c0853ed77684351567fb3c2e58d4b"
+    },
+    {
+      "name": "templates.parquet",
+      "path": "E:\\Bosch\\logpulse\\data\\processed\\openstack\\templates.parquet",
+      "size_bytes": 7415,
+      "sha256": "df8ed64e2d97d62bb85e734aa5f76b169f7e4071b41d6babea75e6dcdfb4c7d9"
+    }
+  ],
+  "row_counts": {
+    "detector_scores": 24260,
+    "anomaly_results": 47,
+    "evidence_records": 141
+  }
+}

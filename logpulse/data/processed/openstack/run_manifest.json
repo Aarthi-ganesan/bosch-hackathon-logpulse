@@ -1,0 +1,55 @@
+{
+  "dataset_name": "openstack",
+  "stage": "parse_logs_full",
+  "git_commit": null,
+  "config_hash": "3a42763155f46f13",
+  "random_seed": 42,
+  "start_time_utc": "2026-12-07T09:56:11.549587+00:00",
+  "end_time_utc": "2026-12-07T09:56:36.758376+00:00",
+  "duration_s": 25.209,
+  "library_versions": {
+    "python": "3.11.9",
+    "pandas": "3.0.5",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "pyarrow": "26.0.1",
+    "drain3": "0.9.11",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0",
+    "plotly": null,
+    "streamlit": null
+  },
+  "input_files": [
+    {
+      "name": "openstack_normal1.log",
+      "path": "E:\\Bosch\\logpulse\\data\\raw\\openstack\\openstack_normal1.log",
+      "size_bytes": 15499595,
+      "sha256": "4e4d47347bdae198056bb3b0a8a755e1cb0100d6c6a30bbd4058684234769199"
+    },
+    {
+      "name": "openstack_normal2.log",
+      "path": "E:\\Bosch\\logpulse\\data\\raw\\openstack\\openstack_normal2.log",
+      "size_bytes": 40506365,
+      "sha256": "3c51741dcea1fb0731d1f86588b12587707e7abea01e725ee16c9441b8b68db7"
+    },
+    {
+      "name": "openstack_abnormal.log",
+      "path": "E:\\Bosch\\logpulse\\data\\raw\\openstack\\openstack_abnormal.log",
+      "size_bytes": 5436122,
+      "sha256": "7ab718fbb2f2b804893955cecf37ad9533cfa0efaf5b03009474d5bb019b6af4"
+    },
+    {
+      "name": "anomaly_labels.txt",
+      "path": "E:\\Bosch\\logpulse\\data\\raw\\openstack\\anomaly_labels.txt",
+      "size_bytes": 243,
+      "sha256": "0882aa484f285e3dda476ff39ed739603c446f27b76bb113e284cda6ebb09d0b"
+    }
+  ],
+  "row_counts": {
+    "structured_logs": 207820,
+    "templates": 74,
+    "labels": 4
+  },
+  "parquet_parts_written": 0
+}

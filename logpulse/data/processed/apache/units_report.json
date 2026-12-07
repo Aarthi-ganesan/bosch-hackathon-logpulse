@@ -1,0 +1,24 @@
+{
+  "dataset_name": "apache",
+  "duration_s": 1.92,
+  "rows_consumed": 56482,
+  "rows_skipped_no_ts": 0,
+  "multi_entity_explosions": 0,
+  "total_units": 3449,
+  "unit_type_counts": {
+    "window": 3449
+  },
+  "split_counts": {
+    "train": 2069,
+    "val": 690,
+    "test": 690
+  },
+  "baseline_units": 2069,
+  "train_template_vocab_size": 27,
+  "units_with_new_templates": 4,
+  "unit_template_counts_rows": 6215,
+  "labels_rows": 0,
+  "labels_breakdown": {},
+  "window_size_used": "1h",
+  "split_strategy": "time_ordered_60_20_20 (entity-level first-seen for HDFS)"
+}

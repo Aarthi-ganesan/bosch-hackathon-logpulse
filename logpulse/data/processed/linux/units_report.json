@@ -1,0 +1,24 @@
+{
+  "dataset_name": "linux",
+  "duration_s": 0.189,
+  "rows_consumed": 25567,
+  "rows_skipped_no_ts": 0,
+  "multi_entity_explosions": 0,
+  "total_units": 1118,
+  "unit_type_counts": {
+    "window": 1118
+  },
+  "split_counts": {
+    "train": 670,
+    "val": 224,
+    "test": 224
+  },
+  "baseline_units": 670,
+  "train_template_vocab_size": 295,
+  "units_with_new_templates": 11,
+  "unit_template_counts_rows": 3935,
+  "labels_rows": 0,
+  "labels_breakdown": {},
+  "window_size_used": "1h",
+  "split_strategy": "time_ordered_60_20_20 (entity-level first-seen for HDFS)"
+}

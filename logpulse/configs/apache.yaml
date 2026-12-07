@@ -1,0 +1,39 @@
+dataset_name: apache
+
+paths:
+  raw_files:
+    - apache/Apache.log
+  sample_2k_files:
+    - apache/Apache.log
+  sample_2k_limit: 2000
+  label_file: null
+
+parsing:
+  line_regex: '^\[(?P<timestamp>[A-Z][a-z]{2} [A-Z][a-z]{2} \d{2} \d{2}:\d{2}:\d{2} \d{4})\] \[(?P<level>[^\]]+)\] (?P<content>.*)$'
+  timestamp_format: "%a %b %d %H:%M:%S %Y"
+  unparsed_policy: inherit_continuation
+  continuation_regex: '^script not found or unable to stat$'
+  drain3:
+    depth: 4
+    sim_th: 0.5
+    max_children: 100
+    extra_delimiters: []
+    masking:
+      - regex_pattern: '\[client [^\]]+\]'
+        mask_with: "CLIENT"
+      - regex_pattern: '\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b'
+        mask_with: "IP"
+      - regex_pattern: '(?<=[\s:=])/(?:[\w.\-~%]+/?)+'
+        mask_with: "PATH"
+      - regex_pattern: '(?<![./\w])\d+(?![./\w])'
+        mask_with: "NUM"
+
+units:
+  primary_unit_type: time_window
+  window_size: "1h"
+  sensitivity_windows: ["15min", "6h"]
+
+labels:
+  present: false
+  granularity: none
+  confidence: none

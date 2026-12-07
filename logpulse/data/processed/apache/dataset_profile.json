@@ -1,0 +1,223 @@
+{
+  "dataset_name": "apache",
+  "profiled_at_utc": "2026-12-07T09:16:32.835752Z",
+  "profiling_duration_s": 1.19,
+  "files": [
+    {
+      "name": "Apache.log",
+      "relative_path": "apache\\Apache.log",
+      "role": "primary_log",
+      "size_bytes": 5135876,
+      "sha256": "23e616a1ed529bab9b20b9bc345d37035061eee971d246102bcc4937e51a039b",
+      "line_count": 56482
+    }
+  ],
+  "line_format_regex": "^\\[(?P<timestamp>[A-Z][a-z]{2} [A-Z][a-z]{2} \\d{2} \\d{2}:\\d{2}:\\d{2} \\d{4})\\] \\[(?P<level>[^\\]]+)\\] (?P<content>.*)$",
+  "lines_total": 56482,
+  "lines_parsed": 52004,
+  "lines_failed": 4478,
+  "parse_success_rate": 0.920718,
+  "timestamp": {
+    "format": "%a %b %d %H:%M:%S %Y",
+    "min": "2005-06-09T06:07:04",
+    "max": "2006-02-28T03:49:01",
+    "span_seconds": 22801317.0,
+    "span_days": 263.9,
+    "resolution": "1s",
+    "tz_known": false,
+    "year_present": true,
+    "file_order_is_time_order": false,
+    "out_of_order_count": 190,
+    "out_of_order_fraction": 0.003654,
+    "max_backward_jump_s": 7.0,
+    "active_hours": 3449,
+    "events_per_active_hour": {
+      "min": 1,
+      "median": 2,
+      "p95": 76,
+      "max": 1359
+    },
+    "active_5m_windows": 6888,
+    "events_per_active_5m": {
+      "min": 1,
+      "median": 1,
+      "p95": 24,
+      "max": 1358
+    }
+  },
+  "levels": {
+    "severity_source": "original",
+    "value_counts": {
+      "error": 38081,
+      "notice": 13755,
+      "warn": 168
+    }
+  },
+  "entities": [
+    {
+      "type": "client_ip",
+      "regex": "^\\[client (?P<ip>[^\\]]+)\\]",
+      "lines_with_entity": 31115,
+      "coverage_fraction": 0.598319,
+      "cardinality": 4695,
+      "multi_entity_lines": 0,
+      "max_entities_per_line": 1
+    },
+    {
+      "type": "worker_child_pid",
+      "regex": "\\bchild (\\d+)\\b",
+      "lines_with_entity": 7306,
+      "coverage_fraction": 0.140489,
+      "cardinality": 6537,
+      "multi_entity_lines": 0,
+      "max_entities_per_line": 1
+    }
+  ],
+  "label_info": {
+    "present": false,
+    "granularity": "none",
+    "label_confidence": "none",
+    "source_file": null,
+    "class_balance": {}
+  },
+  "template_estimate": {
+    "method": "regex_masked_exact",
+    "lines_sampled": 52004,
+    "estimated_unique_templates": 37
+  },
+  "missing_value_summary": {
+    "timestamp_missing": 4478,
+    "level_missing": 4478,
+    "entity_id_missing": 20889,
+    "value_missing": 52004
+  },
+  "malformed_line_examples": [
+    {
+      "file": "Apache.log",
+      "line_no": 2658,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2659,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2660,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2661,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2662,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2663,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2664,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2665,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2666,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2667,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2668,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2669,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2670,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2671,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2672,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2673,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2676,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2677,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2678,
+      "raw_line": "script not found or unable to stat"
+    },
+    {
+      "file": "Apache.log",
+      "line_no": 2679,
+      "raw_line": "script not found or unable to stat"
+    }
+  ],
+  "numeric_fields_found": [],
+  "recommended_unit_and_window": {
+    "primary_unit": "time_window (1h primary; also compare 15m and 6h during Phase 4 due to bursty traffic over multi-month span)",
+    "secondary_unit": "fixed_event_count_window (optional sensitivity check if time density is highly sparse)"
+  },
+  "notes": [
+    "Apache.log is an Apache 2.0 HTTP error log, NOT an access log; there are no HTTP status codes, latencies, or byte sizes.",
+    "Routine [error] entries (e.g., mod_jk child init, Directory index forbidden, File does not exist) are frequent; frequency and template-shift baselines matter far more than raw severity."
+  ],
+  "assumptions": [
+    "Timestamps are timezone-naive local server time.",
+    "Headerless CGI stderr lines ('script not found or unable to stat', 4,478 lines) inherit the timestamp of the nearest preceding parsed line (timestamp_quality='inherited', parse_status='continuation') under the assumption that file order approximates time order within ~7s jitter (190 out-of-order lines)."
+  ],
+  "limitations": [
+    "No ground-truth anomaly labels exist; evaluation must use proxy methods (Precision@K manual review rubric, labelled synthetic injection tests, and temporal stability)."
+  ],
+  "unit_decision": {
+    "primary_unit_type": "time_window",
+    "window_size": "1h",
+    "sensitivity_windows": [
+      "15min",
+      "6h"
+    ],
+    "fallback_unit_type": null,
+    "unparsed_line_policy": "keep with parse_status=failed, timestamp=null, excluded from time windows",
+    "regex_confirmed": true
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "dataset_name": "hdfs",
+  "stage": "parse_logs_full",
+  "git_commit": null,
+  "config_hash": "8c6b0072b1a471e0",
+  "random_seed": 42,
+  "start_time_utc": "2026-12-07T10:00:47.357105+00:00",
+  "end_time_utc": "2026-12-07T10:15:03.443383+00:00",
+  "duration_s": 856.086,
+  "library_versions": {
+    "python": "3.11.9",
+    "pandas": "3.0.5",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "pyarrow": "26.0.1",
+    "drain3": "0.9.11",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0",
+    "plotly": null,
+    "streamlit": null
+  },
+  "input_files": [
+    {
+      "name": "HDFS.log",
+      "path": "E:\\Bosch\\logpulse\\data\\raw\\hdfs\\HDFS_v1\\HDFS.log",
+      "size_bytes": 1577982906,
+      "sha256": "0783096174d7832c618337f9609e06e04abd86ddd7089b3c12b407e63bfebc52"
+    },
+    {
+      "name": "anomaly_label.csv",
+      "path": "E:\\Bosch\\logpulse\\data\\raw\\hdfs\\HDFS_v1\\preprocessed\\anomaly_label.csv",
+      "size_bytes": 18637554,
+      "sha256": "1c711ed6c8848fc3243fb4d092f172f31d128c8a6ec7f26ebba72ab931885ed8"
+    }
+  ],
+  "row_counts": {
+    "structured_logs": 11175629,
+    "templates": 37,
+    "labels": 575061
+  },
+  "parquet_parts_written": 56
+}

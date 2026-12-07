@@ -1,0 +1,21 @@
+081111 100001 143 INFO dfs.DataNode$DataXceiver: Receiving block blk_1111111111111111111 src: /10.250.19.102:54106 dest: /10.250.19.102:50010
+081111 100001 35 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /mnt/hadoop/mapred/system/job_200811111000_0001/job.jar. blk_1111111111111111111
+081111 100002 143 INFO dfs.DataNode$DataXceiver: Receiving block blk_1111111111111111111 src: /10.250.10.6:40524 dest: /10.250.10.6:50010
+081111 100002 145 INFO dfs.DataNode$DataXceiver: Receiving block blk_1111111111111111111 src: /10.250.14.224:42420 dest: /10.250.14.224:50010
+081111 100002 145 INFO dfs.DataNode$PacketResponder: PacketResponder 1 for block blk_1111111111111111111 terminating
+081111 100002 145 INFO dfs.DataNode$PacketResponder: PacketResponder 2 for block blk_1111111111111111111 terminating
+081111 100002 145 INFO dfs.DataNode$PacketResponder: Received block blk_1111111111111111111 of size 91178 from /10.250.10.6
+081111 100002 145 INFO dfs.DataNode$PacketResponder: Received block blk_1111111111111111111 of size 91178 from /10.250.19.102
+081111 100002 147 INFO dfs.DataNode$PacketResponder: PacketResponder 0 for block blk_1111111111111111111 terminating
+081111 100002 147 INFO dfs.DataNode$PacketResponder: Received block blk_1111111111111111111 of size 91178 from /10.250.14.224
+081111 100002 29 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: 10.250.10.6:50010 is added to blk_1111111111111111111 size 91178
+081111 100002 30 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: 10.251.111.209:50010 is added to blk_1111111111111111111 size 91178
+081111 100002 31 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: 10.250.14.224:50010 is added to blk_1111111111111111111 size 91178
+081111 100510 19 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_1111111111111111111 is added to invalidSet of 10.250.10.6:50010
+081111 100510 19 INFO dfs.FSDataset: Deleting block blk_1111111111111111111 file /mnt/hadoop/dfs/data/current/subdir39/blk_1111111111111111111
+081111 101001 145 INFO dfs.DataNode$DataXceiver: Receiving block blk_-9999999999999999999 src: /10.250.19.102:39325 dest: /10.250.19.102:50010
+081111 101002 29 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/part-00001. blk_-9999999999999999999
+081111 101003 145 INFO dfs.DataNode$DataXceiver: writeBlock blk_-9999999999999999999 received exception java.io.IOException: Could not read from stream
+081111 101004 145 INFO dfs.DataNode$PacketResponder: PacketResponder 1 for block blk_-9999999999999999999 Interrupted.
+081111 101009 19 WARN dfs.FSDataset: Unexpected error trying to delete block blk_-9999999999999999999. BlockInfo not found in volumeMap.
+081111 101010 19 WARN dfs.DataNode$DataXceiver: Checksum mismatch abort on blk_-9999999999999999999 during mirror write

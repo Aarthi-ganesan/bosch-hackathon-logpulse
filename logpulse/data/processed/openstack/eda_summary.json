@@ -1,0 +1,64 @@
+{
+  "dataset_name": "openstack",
+  "duration_s": 0.7,
+  "bucket_seconds": 300,
+  "n_buckets": 357,
+  "total_logs": 207820,
+  "level_counts": {
+    "INFO": 204506,
+    "WARN": 3118,
+    "ERROR": 194,
+    "CRITICAL": 2
+  },
+  "service_distribution_top20": {
+    "nova-api:nova.osapi_compute.wsgi.server": 78330,
+    "nova-compute:nova.virt.libvirt.imagecache": 45298,
+    "nova-compute:nova.compute.manager": 24784,
+    "nova-api:nova.metadata.wsgi.server": 20403,
+    "nova-compute:nova.compute.claims": 16520,
+    "nova-compute:nova.virt.libvirt.driver": 10336,
+    "nova-compute:nova.compute.resource_tracker": 6956,
+    "nova-api:nova.api.openstack.compute.server_external_events": 2065,
+    "nova-api:nova.api.openstack.wsgi": 2064,
+    "nova-scheduler:nova.scheduler.host_manager": 866,
+    "nova-compute:oslo_service.periodic_task": 192,
+    "nova-api:keystonemiddleware.auth_token": 6
+  },
+  "service_cardinality": 12,
+  "top5_templates": [
+    {
+      "slot": "top1_count",
+      "template_id": 1,
+      "template": "<IP> \"GET <PATH> HTTP/<NUM>\" status: <NUM> len: <NUM> time: <NUM>"
+    },
+    {
+      "slot": "top2_count",
+      "template_id": 5,
+      "template": "image <UUID> at (<PATH>): checking"
+    },
+    {
+      "slot": "top3_count",
+      "template_id": 6,
+      "template": "image <UUID> at (<PATH>): in use: on this node <NUM> local, <NUM> on other nodes sharing this instance storage"
+    },
+    {
+      "slot": "top4_count",
+      "template_id": 7,
+      "template": "Active base files: <PATH>"
+    },
+    {
+      "slot": "top5_count",
+      "template_id": 9,
+      "template": "<IP> \"POST <PATH> HTTP/<NUM>\" status: <NUM> len: <NUM> time: <NUM>"
+    }
+  ],
+  "volume_stats": {
+    "median": 673.0,
+    "q25": 658.0,
+    "q75": 684.0,
+    "p99": 710.76,
+    "max": 724,
+    "burst_threshold": 751.0
+  },
+  "early_warning_burst_candidates": []
+}

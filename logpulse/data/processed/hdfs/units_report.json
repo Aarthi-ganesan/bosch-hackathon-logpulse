@@ -1,0 +1,27 @@
+{
+  "dataset_name": "hdfs",
+  "duration_s": 171.691,
+  "rows_consumed": 11175629,
+  "rows_skipped_no_ts": 0,
+  "multi_entity_explosions": 0,
+  "total_units": 575061,
+  "unit_type_counts": {
+    "entity": 575061
+  },
+  "split_counts": {
+    "train": 345036,
+    "val": 115012,
+    "test": 115013
+  },
+  "baseline_units": 345036,
+  "train_template_vocab_size": 37,
+  "units_with_new_templates": 91,
+  "unit_template_counts_rows": 4170675,
+  "labels_rows": 575061,
+  "labels_breakdown": {
+    "entity:strong:label=0": 558223,
+    "entity:strong:label=1": 16838
+  },
+  "window_size_used": null,
+  "split_strategy": "time_ordered_60_20_20 (entity-level first-seen for HDFS)"
+}

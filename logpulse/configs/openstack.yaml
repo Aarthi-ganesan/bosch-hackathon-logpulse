@@ -1,0 +1,58 @@
+dataset_name: openstack
+
+paths:
+  raw_files:
+    - openstack/openstack_normal1.log
+    - openstack/openstack_normal2.log
+    - openstack/openstack_abnormal.log
+  sample_2k_files:
+    - openstack/openstack_normal1.log
+    - openstack/openstack_abnormal.log
+  sample_2k_limit_per_file: 1000
+  label_file: openstack/anomaly_labels.txt
+
+parsing:
+  line_regex: '^(?P<logrecord>\S+) (?P<date>\d{4}-\d{2}-\d{2}) (?P<time>\d{2}:\d{2}:\d{2}\.\d{3}) (?P<pid>\d+) (?P<level>[A-Z]+) (?P<component>\S+)(?:\s+(?:\[(?P<req_ctx>[^\]]+)\]\s+)?(?P<content>.*))?$'
+  timestamp_format: "%Y-%m-%d %H:%M:%S.%f"
+  learn_split:
+    mode: file_based
+    learn_files:
+      - openstack/openstack_normal1.log
+      - openstack/openstack_normal2.log
+    holdout_file: openstack/openstack_normal2.log
+    holdout_tail_fraction: 0.20
+    match_only_files:
+      - openstack/openstack_abnormal.log
+  drain3:
+    depth: 4
+    sim_th: 0.91
+    max_children: 100
+    extra_delimiters: []
+    masking:
+      - regex_pattern: '\[instance:\s*[0-9a-f-]{36}\]'
+        mask_with: "INSTANCE"
+      - regex_pattern: '\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b'
+        mask_with: "UUID"
+      - regex_pattern: '\b[0-9a-f]{32,40}\b'
+        mask_with: "HASH"
+      - regex_pattern: '\b\d{1,3}(?:\.\d{1,3}){3}(?:,\d{1,3}(?:\.\d{1,3}){3})*\b'
+        mask_with: "IP"
+      - regex_pattern: '/(?:v2|openstack|latest|var|usr|etc)[^\s",:\)]*|/(?:20\d{2}-\d{2}-\d{2})[^\s",:\)]*'
+        mask_with: "PATH"
+      - regex_pattern: '\b-?\d+(?:\.\d+)?\b'
+        mask_with: "NUM"
+
+units:
+  primary_unit_type: entity
+  entity_type: instance
+  fallback_unit_type: time_window
+  fallback_window_size: "5min"
+
+labels:
+  present: true
+  granularity: entity
+  confidence: strong_for_4_injected_instances_weak_for_non_instance
+  leakage_forbidden_features:
+    - source_file
+    - logrecord
+    - absolute_date

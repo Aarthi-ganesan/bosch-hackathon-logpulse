@@ -1,0 +1,22 @@
+project:
+  name: logpulse
+  version: "0.1.0"
+  random_seed: 42
+
+parsing:
+  chunk_size: 200000
+  miner_name: drain3
+  drain3:
+    depth: 4
+    sim_th: 0.5
+    max_children: 100
+    max_clusters: 4096
+    extra_delimiters: []
+    parametrize_numeric_tokens: true
+    mask_prefix: "<"
+    mask_suffix: ">"
+
+splits:
+  train_fraction: 0.60
+  val_fraction: 0.20
+  test_fraction: 0.20

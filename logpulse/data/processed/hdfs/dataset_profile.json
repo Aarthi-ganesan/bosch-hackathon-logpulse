@@ -1,0 +1,188 @@
+{
+  "dataset_name": "hdfs",
+  "profiled_at_utc": "2026-12-07T09:14:44.840428Z",
+  "profiling_duration_s": 113.67,
+  "files": [
+    {
+      "name": "HDFS.log",
+      "relative_path": "hdfs\\HDFS_v1\\HDFS.log",
+      "role": "primary_log",
+      "size_bytes": 1577982906,
+      "sha256": "0783096174d7832c618337f9609e06e04abd86ddd7089b3c12b407e63bfebc52",
+      "line_count": 11175629
+    },
+    {
+      "name": "anomaly_label.csv",
+      "relative_path": "hdfs\\HDFS_v1\\preprocessed\\anomaly_label.csv",
+      "role": "labels",
+      "size_bytes": 18637554,
+      "sha256": "1c711ed6c8848fc3243fb4d092f172f31d128c8a6ec7f26ebba72ab931885ed8",
+      "line_count": 575062
+    },
+    {
+      "name": "HDFS_2k.log",
+      "relative_path": "hdfs\\HDFS_2k\\HDFS_2k.log",
+      "role": "dev_sample_2k",
+      "size_bytes": 287848,
+      "sha256": "7c967000980c086ed55fa6544ba4f05fe66d44622795e890c68caf8bbb635035",
+      "line_count": 2000
+    }
+  ],
+  "line_format_regex": "^(?P<date>\\d{6}) (?P<time>\\d{6}) (?P<pid>\\d+) (?P<level>[A-Z]+) (?P<component>[^:]+): (?P<content>.*)$",
+  "lines_total": 11175629,
+  "lines_parsed": 11175629,
+  "lines_failed": 0,
+  "parse_success_rate": 1.0,
+  "timestamp": {
+    "format": "%y%m%d %H%M%S",
+    "min": "2008-11-09T20:35:18",
+    "max": "2008-11-11T11:16:28",
+    "span_seconds": 139270.0,
+    "span_hours": 38.69,
+    "resolution": "1s",
+    "tz_known": false,
+    "year_present": true,
+    "year_format": "2-digit (yy -> 20yy)",
+    "file_order_is_time_order": true,
+    "out_of_order_count": 0,
+    "out_of_order_fraction": 0.0,
+    "max_backward_jump_s": 0.0,
+    "active_minutes": 2322,
+    "events_per_active_minute": {
+      "min": 4,
+      "median": 1642,
+      "p95": 8595,
+      "max": 210778
+    }
+  },
+  "levels": {
+    "severity_source": "original",
+    "value_counts": {
+      "INFO": 10812836,
+      "WARN": 362793
+    }
+  },
+  "components": {
+    "cardinality": 9,
+    "top_10": {
+      "dfs.FSNamesystem": 3700245,
+      "dfs.DataNode$PacketResponder": 3413350,
+      "dfs.DataNode$DataXceiver": 2518678,
+      "dfs.FSDataset": 1407597,
+      "dfs.DataBlockScanner": 120046,
+      "dfs.DataNode": 7002,
+      "dfs.DataNode$DataTransfer": 6946,
+      "dfs.DataNode$BlockReceiver": 1718,
+      "dfs.PendingReplicationBlocks$PendingReplicationMonitor": 47
+    }
+  },
+  "entities": [
+    {
+      "type": "block",
+      "regex": "blk_-?\\d+",
+      "lines_with_entity": 11175629,
+      "coverage_fraction": 1.0,
+      "cardinality": 575061,
+      "multi_entity_lines": 1402056,
+      "multi_entity_fraction": 0.125457,
+      "max_entities_per_line": 2,
+      "multi_entity_examples": [
+        {
+          "line_no": 72694,
+          "n_blocks": 2,
+          "raw_line": "081109 204524 19 INFO dfs.FSDataset: Deleting block blk_-8213344449220111733 file /mnt/hadoop/dfs/data/current/subdir39/blk_-8213344449220111733"
+        },
+        {
+          "line_no": 77701,
+          "n_blocks": 2,
+          "raw_line": "081109 204600 19 INFO dfs.FSDataset: Deleting block blk_-6899869435641005946 file /mnt/hadoop/dfs/data/current/subdir12/blk_-6899869435641005946"
+        },
+        {
+          "line_no": 78181,
+          "n_blocks": 2,
+          "raw_line": "081109 204603 19 INFO dfs.FSDataset: Deleting block blk_-8191677345482862686 file /mnt/hadoop/dfs/data/current/subdir43/blk_-8191677345482862686"
+        },
+        {
+          "line_no": 78332,
+          "n_blocks": 2,
+          "raw_line": "081109 204604 19 INFO dfs.FSDataset: Deleting block blk_-919439116365725304 file /mnt/hadoop/dfs/data/current/subdir30/blk_-919439116365725304"
+        },
+        {
+          "line_no": 80929,
+          "n_blocks": 2,
+          "raw_line": "081109 204623 19 INFO dfs.FSDataset: Deleting block blk_3557914126063085372 file /mnt/hadoop/dfs/data/current/subdir8/blk_3557914126063085372"
+        }
+      ]
+    }
+  ],
+  "label_info": {
+    "present": true,
+    "granularity": "entity",
+    "entity_type": "block",
+    "label_confidence": "strong",
+    "source_file": "hdfs\\HDFS_v1\\preprocessed\\anomaly_label.csv",
+    "columns": [
+      "BlockId",
+      "Label"
+    ],
+    "class_balance": {
+      "Normal": 558223,
+      "Anomaly": 16838
+    },
+    "anomaly_rate": 0.02928,
+    "matched_blocks_in_logs": 575061,
+    "blocks_in_logs_missing_from_labels": 0,
+    "blocks_in_labels_missing_from_logs": 0
+  },
+  "template_estimate": {
+    "method": "regex_masked_sample_first50k_plus_stride10_and_official_reference",
+    "lines_sampled": 1162562,
+    "estimated_unique_templates_unmasked_paths": 26182,
+    "official_loghub_template_count": 29
+  },
+  "missing_value_summary": {
+    "timestamp_missing": 0,
+    "level_missing": 0,
+    "entity_id_missing": 0,
+    "value_missing": 7740014
+  },
+  "malformed_line_examples": [],
+  "numeric_fields_found": [
+    {
+      "name": "block_size_bytes",
+      "unit": "bytes",
+      "count": 3435615,
+      "coverage_fraction": 0.30742,
+      "min": 0.0,
+      "mean": 63977228.528284,
+      "max": 67108864.0,
+      "example": "size 91178"
+    }
+  ],
+  "recommended_unit_and_window": {
+    "primary_unit": "entity (block session)",
+    "secondary_unit": "time_window (5m for dashboard overview; observed median 1,642 events/active min, p95 8,595)",
+    "multi_block_explode_rule": "Deduplicate block IDs per line into entity_ids_all (first in entity_id); E21 ('Deleting block <blk> file .../<blk>') repeats the same block ID twice on 1,402,056 lines. Explode into all distinct block IDs if a line ever references >1 unique block."
+  },
+  "notes": [
+    "HDFS_v1 (HDFS.log + preprocessed/anomaly_label.csv) is the primary target dataset; HDFS_2k is retained for fast development and unit tests; HDFS_v2 and HDFS_v3_TraceBench are untouched and out of scope.",
+    "No CPU, memory, or latency metrics exist in HDFS.log; block size in bytes is the only genuine numeric field."
+  ],
+  "assumptions": [
+    "Two-digit year '08' represents 2008 (consistent with LogHub HDFS v1 documentation and job_20081109 IDs in log messages).",
+    "Timestamps have no timezone offset and are treated as UTC-naive local cluster time."
+  ],
+  "limitations": [
+    "Labels are block-level only (Normal/Anomaly) with no incident failure timestamps, so outputs represent block-level anomaly detection / early-warning indicators, not failure prediction.",
+    "File is 1.58 GB (~11.18M lines); downstream parsing must stream in chunks."
+  ],
+  "unit_decision": {
+    "primary_unit_type": "entity",
+    "entity_type": "block",
+    "secondary_unit_type": "time_window",
+    "secondary_window_size": "5min",
+    "fallback_unit_type": null,
+    "multi_block_rule": "deduplicate per line into entity_ids_all; explode if >1 distinct block",
+    "regex_confirmed": true
+  }
+}

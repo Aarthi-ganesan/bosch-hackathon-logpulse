@@ -1,0 +1,23 @@
+# Python & virtual environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.streamlit/
+.DS_Store
+Thumbs.db
+
+# Raw and intermediate datasets (~24.5 GB)
+logpulse/data/raw/
+logpulse/data/interim/
+
+# Large processed Parquet tables (exceeds GitHub limits / regenerable locally)
+logpulse/data/processed/*/structured_logs.parquet
+logpulse/data/processed/*/structured_logs_parts/
+logpulse/data/processed/*/detector_scores.parquet
+logpulse/data/processed/*/event_windows.parquet
+logpulse/data/processed/*/unit_template_counts.parquet
+logpulse/data/processed/*/labels.parquet

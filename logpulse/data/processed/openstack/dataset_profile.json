@@ -1,0 +1,283 @@
+{
+  "dataset_name": "openstack",
+  "profiled_at_utc": "2026-12-07T09:16:37.653549Z",
+  "profiling_duration_s": 4.06,
+  "files": [
+    {
+      "name": "openstack_normal1.log",
+      "relative_path": "openstack\\openstack_normal1.log",
+      "role": "normal_log",
+      "size_bytes": 15499595,
+      "sha256": "4e4d47347bdae198056bb3b0a8a755e1cb0100d6c6a30bbd4058684234769199",
+      "line_count": 52312
+    },
+    {
+      "name": "openstack_normal2.log",
+      "relative_path": "openstack\\openstack_normal2.log",
+      "role": "normal_log",
+      "size_bytes": 40506365,
+      "sha256": "3c51741dcea1fb0731d1f86588b12587707e7abea01e725ee16c9441b8b68db7",
+      "line_count": 137074
+    },
+    {
+      "name": "openstack_abnormal.log",
+      "relative_path": "openstack\\openstack_abnormal.log",
+      "role": "abnormal_log",
+      "size_bytes": 5436122,
+      "sha256": "7ab718fbb2f2b804893955cecf37ad9533cfa0efaf5b03009474d5bb019b6af4",
+      "line_count": 18434
+    },
+    {
+      "name": "anomaly_labels.txt",
+      "relative_path": "openstack\\anomaly_labels.txt",
+      "role": "labels",
+      "size_bytes": 243,
+      "sha256": "0882aa484f285e3dda476ff39ed739603c446f27b76bb113e284cda6ebb09d0b",
+      "line_count": 6
+    }
+  ],
+  "line_format_regex": "^(?P<logrecord>\\S+) (?P<date>\\d{4}-\\d{2}-\\d{2}) (?P<time>\\d{2}:\\d{2}:\\d{2}\\.\\d{3}) (?P<pid>\\d+) (?P<level>[A-Z]+) (?P<component>\\S+)(?:\\s+(?:\\[(?P<req_ctx>[^\\]]+)\\]\\s+)?(?P<content>.*))?$",
+  "lines_total": 207820,
+  "lines_parsed": 207820,
+  "lines_failed": 0,
+  "parse_success_rate": 1.0,
+  "timestamp": {
+    "format": "%Y-%m-%d %H:%M:%S.%f (ms)",
+    "min": "2017-05-14 19:39:01.445",
+    "max": "2017-05-17 12:02:35.320",
+    "resolution": "1ms",
+    "tz_known": false,
+    "year_present": true,
+    "file_order_is_time_order_within_each_file": true,
+    "out_of_order_count_total": 0,
+    "max_backward_jump_s": 0.0,
+    "per_file": {
+      "openstack_normal1.log": {
+        "lines_total": 52312,
+        "lines_parsed": 52312,
+        "lines_failed": 0,
+        "min_ts": "2017-05-16 00:00:00.008",
+        "max_ts": "2017-05-16 06:25:02.870",
+        "file_order_is_time_order": true,
+        "out_of_order_count": 0,
+        "max_backward_jump_s": 0.0,
+        "levels": {
+          "INFO": 51431,
+          "WARNING": 855,
+          "ERROR": 25,
+          "CRITICAL": 1
+        },
+        "unique_instances_any": 557,
+        "labelled_anomalous_instances_present": [],
+        "events_per_active_minute_median": 135
+      },
+      "openstack_normal2.log": {
+        "lines_total": 137074,
+        "lines_parsed": 137074,
+        "lines_failed": 0,
+        "min_ts": "2017-05-16 15:15:54.960",
+        "max_ts": "2017-05-17 12:02:35.320",
+        "file_order_is_time_order": true,
+        "out_of_order_count": 0,
+        "max_backward_jump_s": 0.0,
+        "levels": {
+          "INFO": 134916,
+          "WARNING": 1988,
+          "ERROR": 169,
+          "CRITICAL": 1
+        },
+        "unique_instances_any": 1315,
+        "labelled_anomalous_instances_present": [],
+        "events_per_active_minute_median": 130
+      },
+      "openstack_abnormal.log": {
+        "lines_total": 18434,
+        "lines_parsed": 18434,
+        "lines_failed": 0,
+        "min_ts": "2017-05-14 19:39:01.445",
+        "max_ts": "2017-05-14 21:56:25.531",
+        "file_order_is_time_order": true,
+        "out_of_order_count": 0,
+        "max_backward_jump_s": 0.0,
+        "levels": {
+          "INFO": 18159,
+          "WARNING": 275
+        },
+        "unique_instances_any": 198,
+        "labelled_anomalous_instances_present": [
+          "1643649d-2f42-4303-bfcd-7798baec19f9",
+          "544fd51c-4edc-4780-baae-ba1d80a0acfc",
+          "a445709b-6ad0-40ec-8860-bec60b6ca0c2",
+          "ae651dff-c7ad-43d6-ac96-bbcd820ccca8"
+        ],
+        "events_per_active_minute_median": 134
+      }
+    }
+  },
+  "levels": {
+    "severity_source": "original",
+    "value_counts": {
+      "INFO": 204506,
+      "WARNING": 3118,
+      "ERROR": 194,
+      "CRITICAL": 2
+    }
+  },
+  "services": {
+    "nova-compute": 104086,
+    "nova-api": 102868,
+    "nova-scheduler": 866
+  },
+  "components": {
+    "cardinality": 12,
+    "top_10": {
+      "nova.osapi_compute.wsgi.server": 78330,
+      "nova.virt.libvirt.imagecache": 45298,
+      "nova.compute.manager": 24784,
+      "nova.metadata.wsgi.server": 20403,
+      "nova.compute.claims": 16520,
+      "nova.virt.libvirt.driver": 10336,
+      "nova.compute.resource_tracker": 6956,
+      "nova.api.openstack.compute.server_external_events": 2065,
+      "nova.api.openstack.wsgi": 2064,
+      "nova.scheduler.host_manager": 866
+    }
+  },
+  "entities": [
+    {
+      "type": "instance_bracket_only",
+      "regex": "\\[instance:\\s*([0-9a-f-]{36})\\]",
+      "lines_with_entity": 51553,
+      "coverage_fraction": 0.248066,
+      "cardinality": 2069
+    },
+    {
+      "type": "instance_all_mentions",
+      "regex": "(?:\\[instance:\\s*|for instance |servers/|instance\\s+)([0-9a-f-]{36})",
+      "lines_with_entity": 57748,
+      "coverage_fraction": 0.277875,
+      "cardinality": 2069,
+      "unique_in_normal_files": 1871,
+      "unique_in_abnormal_file": 198,
+      "overlap_normal_and_abnormal": 0
+    },
+    {
+      "type": "request_id",
+      "regex": "\\b(req-[0-9a-f-]{36})\\b",
+      "lines_with_entity": 192174,
+      "coverage_fraction": 0.924714,
+      "cardinality": 90406
+    }
+  ],
+  "label_info": {
+    "present": true,
+    "granularity": "entity (instance UUID) + file-level separation",
+    "label_confidence": "strong_for_4_injected_instances_weak_for_non_instance_lines",
+    "source_file": "openstack\\anomaly_labels.txt",
+    "labelled_anomalous_instances": [
+      "544fd51c-4edc-4780-baae-ba1d80a0acfc",
+      "ae651dff-c7ad-43d6-ac96-bbcd820ccca8",
+      "a445709b-6ad0-40ec-8860-bec60b6ca0c2",
+      "1643649d-2f42-4303-bfcd-7798baec19f9"
+    ],
+    "labelled_instances_found_in_abnormal_log": [
+      "1643649d-2f42-4303-bfcd-7798baec19f9",
+      "544fd51c-4edc-4780-baae-ba1d80a0acfc",
+      "a445709b-6ad0-40ec-8860-bec60b6ca0c2",
+      "ae651dff-c7ad-43d6-ac96-bbcd820ccca8"
+    ],
+    "labelled_instances_found_in_normal_logs": [],
+    "instance_class_balance_all_files": {
+      "Normal": 2065,
+      "Anomaly": 4
+    },
+    "instance_class_balance_abnormal_file_only": {
+      "Normal": 194,
+      "Anomaly": 4
+    }
+  },
+  "template_estimate": {
+    "method": "regex_masked_exact",
+    "lines_sampled": 207820,
+    "estimated_unique_templates": 75
+  },
+  "missing_value_summary": {
+    "timestamp_missing": 0,
+    "level_missing": 0,
+    "instance_id_missing": 150072,
+    "request_id_missing": 15646,
+    "api_response_time_missing": 109087
+  },
+  "malformed_line_examples": [],
+  "numeric_fields_found": [
+    {
+      "name": "api_response_time_s",
+      "unit": "seconds",
+      "count": 98733,
+      "coverage_fraction": 0.475089,
+      "min": 0.000537,
+      "mean": 0.234051,
+      "max": 4.164472,
+      "example": "time: 0.2477829"
+    },
+    {
+      "name": "api_response_len_bytes",
+      "unit": "bytes",
+      "count": 98733,
+      "coverage_fraction": 0.475089,
+      "min": 116.0,
+      "mean": 1439.352648,
+      "max": 24904.0,
+      "example": "len: 1893"
+    },
+    {
+      "name": "operation_duration_s",
+      "unit": "seconds",
+      "count": 8261,
+      "coverage_fraction": 0.039751,
+      "min": 0.42,
+      "mean": 10.498453,
+      "max": 51.59,
+      "example": "Took 19.05 seconds"
+    },
+    {
+      "name": "http_status_code",
+      "unit": "code",
+      "count": 98733,
+      "coverage_fraction": 0.475089,
+      "value_counts": {
+        "200": 90633,
+        "404": 3969,
+        "202": 2065,
+        "204": 2064,
+        "503": 2
+      }
+    }
+  ],
+  "recommended_unit_and_window": {
+    "primary_unit": "entity (instance session for all lines carrying an instance UUID \u2014 enables direct evaluation against the 4 labelled anomalous VM instances)",
+    "secondary_unit": "time_window (5m per service/global for non-instance API/imagecache/resource_tracker lines and latency baselines)"
+  },
+  "notes": [
+    "CONFIRMED: anomaly_labels.txt lists 4 specific VM instance UUIDs with injected anomalies observed in openstack_abnormal.log!",
+    "CRITICAL: Making [req_ctx] and content optional achieves 100% parse success (capturing all 184 oslo_service.periodic_task ERROR traceback lines in normal1/normal2).",
+    "CRITICAL: openstack_abnormal.log has ZERO ERROR/CRITICAL lines (only INFO and WARNING), whereas normal1/normal2 contain ERROR/CRITICAL tracebacks \u2014 proving severity-only detection fails on OpenStack and behavioral/lifecycle/duration detectors are essential.",
+    "CRITICAL LEAKAGE CONFIRMED: openstack_abnormal.log spans 2017-05-14 whereas normal1/normal2 span 2017-05-16..17. Source filename, logrecord date suffix, and absolute date MUST be excluded from all features.",
+    "Genuine numeric telemetry exists: HTTP API response time (time:), payload length (len:), HTTP status code, and compute operation durations (Took X seconds)."
+  ],
+  "assumptions": [
+    "Instances in openstack_normal1.log and openstack_normal2.log, plus unlabelled instances in openstack_abnormal.log, are treated as normal for instance-level evaluation (while noting only 4 positive anomalous instances exist)."
+  ],
+  "limitations": [
+    "Only 4 positive labelled anomalous VM instances exist \u2014 instance-level precision/recall/PR-AUC have very wide statistical uncertainty and must be reported alongside positive count (n=4) and manual top-K inspection.",
+    "Non-instance lines (e.g., periodic GET /servers/detail and resource_tracker) have only file-level weak context."
+  ],
+  "unit_decision": {
+    "primary_unit_type": "entity",
+    "entity_type": "instance",
+    "fallback_unit_type": "time_window",
+    "fallback_window_size": "5min",
+    "notes": "Use instance session where an instance UUID is present; time window (5min) where no instance ID is present.",
+    "regex_confirmed": true
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "dataset_name": "openstack",
+  "mode": "full",
+  "duration_s": 25.207,
+  "output_dir": "E:\\Bosch\\logpulse\\data\\processed\\openstack",
+  "lines_total": 207820,
+  "lines_parsed": 207820,
+  "lines_continuation": 0,
+  "lines_failed": 0,
+  "parse_success_rate": 1.0,
+  "strict_header_parse_rate": 1.0,
+  "failed_examples": [],
+  "timestamp_quality_counts": {
+    "parsed": 207820
+  },
+  "learn_split_mode": "file_based",
+  "lines_learned": 161971,
+  "lines_matched_only": 45849,
+  "unseen_template_lines": 0,
+  "unseen_template_pct": 0.0,
+  "template_count": 74,
+  "reference_template_count": null,
+  "miner_name": "drain3",
+  "miner_version": "0.9.11",
+  "config_hash": "2656d0caeb8ec03a",
+  "level_counts_norm": {
+    "INFO": 204506,
+    "WARN": 3118,
+    "ERROR": 194,
+    "CRITICAL": 2
+  },
+  "entity_coverage_fraction": 0.277875,
+  "numeric_value_coverage_fraction": 0.51484,
+  "labels_loaded": 4,
+  "assumptions": [
+    "File-based learning split used because abnormal file dates (2017-05-14) precede normal files (2017-05-16/17); Drain3 learns on normal files only (holding out tail 20% of normal2 in full mode) and matches abnormal without learning (unseen=-1).",
+    "Source filename, logrecord date suffix, and absolute date are strictly excluded from downstream features to prevent label leakage."
+  ],
+  "top_20_templates": [
+    {
+      "rank": 1,
+      "template_id": 1,
+      "count": 90475,
+      "count_train": 75385,
+      "share": 0.43535,
+      "template": "<IP> \"GET <PATH> HTTP/<NUM>\" status: <NUM> len: <NUM> time: <NUM>"
+    },
+    {
+      "rank": 2,
+      "template_id": 5,
+      "count": 12043,
+      "count_train": 6662,
+      "share": 0.05795,
+      "template": "image <UUID> at (<PATH>): checking"
+    },
+    {
+      "rank": 3,
+      "template_id": 6,
+      "count": 12043,
+      "count_train": 6662,
+      "share": 0.05795,
+      "template": "image <UUID> at (<PATH>): in use: on this node <NUM> local, <NUM> on other nodes sharing this instance storage"
+    },
+    {
+      "rank": 4,
+      "template_id": 7,
+      "count": 12035,
+      "count_train": 6655,
+      "share": 0.05791,
+      "template": "Active base files: <PATH>"
+    },
+    {
+      "rank": 5,
+      "template_id": 9,
+      "count": 6194,
+      "count_train": 5169,
+      "share": 0.0298,
+      "template": "<IP> \"POST <PATH> HTTP/<NUM>\" status: <NUM> len: <NUM> time: <NUM>"
+    },
+    {
+      "rank": 6,
+      "template_id": 10,
+      "count": 4132,
+      "count_train": 3446,
+      "share": 0.01988,
+      "template": "<INSTANCE> VM Resumed (Lifecycle Event)"
+    },
+    {
+      "rank": 7,
+      "template_id": 4,
+      "count": 4049,
+      "count_train": 3377,
+      "share": 0.01948,
+      "template": "<INSTANCE> During sync_power_state the instance has a pending task (spawning). Skip."
+    },
+    {
+      "rank": 8,
+      "template_id": 25,
+      "count": 3059,
+      "count_train": 2580,
+      "share": 0.01472,
+      "template": "Unknown base file: <PATH>"
+    },
+    {
+      "rank": 9,
+      "template_id": 26,
+      "count": 3059,
+      "count_train": 2580,
+      "share": 0.01472,
+      "template": "Removable base files: <PATH>"
+    },
+    {
+      "rank": 10,
+      "template_id": 38,
+      "count": 2067,
+      "count_train": 1724,
+      "share": 0.00995,
+      "template": "<INSTANCE> VM Stopped (Lifecycle Event)"
+    },
+    {
+      "rank": 11,
+      "template_id": 2,
+      "count": 2066,
+      "count_train": 1723,
+      "share": 0.00994,
+      "template": "<INSTANCE> VM Started (Lifecycle Event)"
+    },
+    {
+      "rank": 12,
+      "template_id": 3,
+      "count": 2066,
+      "count_train": 1723,
+      "share": 0.00994,
+      "template": "<INSTANCE> VM Paused (Lifecycle Event)"
+    },
+    {
+      "rank": 13,
+      "template_id": 11,
+      "count": 2066,
+      "count_train": 1723,
+      "share": 0.00994,
+      "template": "<INSTANCE> Instance spawned successfully."
+    },
+    {
+      "rank": 14,
+      "template_id": 12,
+      "count": 2066,
+      "count_train": 1723,
+      "share": 0.00994,
+      "template": "<INSTANCE> Took <NUM> seconds to spawn the instance on the hypervisor."
+    },
+    {
+      "rank": 15,
+      "template_id": 13,
+      "count": 2066,
+      "count_train": 1723,
+      "share": 0.00994,
+      "template": "<INSTANCE> Took <NUM> seconds to build instance."
+    },
+    {
+      "rank": 16,
+      "template_id": 37,
+      "count": 2066,
+      "count_train": 1723,
+      "share": 0.00994,
+      "template": "<INSTANCE> Creating image"
+    },
+    {
+      "rank": 17,
+      "template_id": 8,
+      "count": 2065,
+      "count_train": 1723,
+      "share": 0.00994,
+      "template": "Creating event network-vif-plugged:<UUID> for instance <UUID>"
+    },
+    {
+      "rank": 18,
+      "template_id": 24,
+      "count": 2065,
+      "count_train": 1724,
+      "share": 0.00994,
+      "template": "<INSTANCE> Took <NUM> seconds to deallocate network for instance."
+    },
+    {
+      "rank": 19,
+      "template_id": 29,
+      "count": 2065,
+      "count_train": 1723,
+      "share": 0.00994,
+      "template": "<INSTANCE> Attempting claim: memory <NUM> MB, disk <NUM> GB, vcpus <NUM> CPU"
+    },
+    {
+      "rank": 20,
+      "template_id": 30,
+      "count": 2065,
+      "count_train": 1723,
+      "share": 0.00994,
+      "template": "<INSTANCE> Total memory: <NUM> MB, used: <NUM> MB"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Jun 12 04:02:01 combo su(pam_unix)[3101]: session opened for user cyrus by (uid=0)
+Jun 12 04:02:02 combo su(pam_unix)[3101]: session closed for user cyrus
+Jan 24 10:12:01 combo rpc.statd[1234]: gethostbyname error for ^X\xff\xff\xff%8x%8x%8x%hn\220\220\220
+Jan 24 10:12:02 combo sshd(pam_unix)[9921]: authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4 user=root
+Jan 24 10:12:03 combo sshd(pam_unix)[9922]: check pass; user unknown
+Jan 24 10:12:04 combo kernel: Unexpected fatal hardware bus parity corruption detected

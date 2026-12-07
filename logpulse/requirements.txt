@@ -1,0 +1,11 @@
+# Pinned runtime requirements for LogPulse (Python 3.11.9)
+pandas==3.0.5
+numpy==2.2.6
+scikit-learn==1.9.1
+scipy==1.17.1
+pyarrow==26.0.1
+drain3==0.9.11
+pytest==9.2.0
+PyYAML==6.0.4
+plotly==7.2.0
+streamlit==1.68.0
