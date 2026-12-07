@@ -96,21 +96,29 @@ cd logpulse
 streamlit run app\dashboard.py
 ```
 
-The dashboard includes **7 pages**:
+The dashboard includes **8 pages**:
 1. **Overview** — Total logs, errors, warnings, parse rates, and top templates per dataset.
-2. **Service Distribution** — Component/service breakdown and severity distributions.
-3. **Metric Trends** — Time-series log volume, error rate, and early-warning bursts.
-4. **Anomaly Timeline** — Anomaly score progression and risk-level timeline.
-5. **Anomaly Detail with Evidence** — Drill-down into individual flagged units with supporting log lines and grounded explanations.
-6. **Evaluation & Rules** — Honest per-dataset metrics, ensemble vs single-detector comparisons, documented rules, and caveats.
-7. **Test Live Input** — Paste raw logs or load sample files to score them live with the frozen inference bundles.
+2. **Day 1 Checkpoint & Insights** — Data-quality findings, key operational events (errors, restarts, slow requests, timeouts, resource/security), baseline metrics, affected services, and top evidence snippets.
+3. **Service Distribution** — Component/service breakdown and severity distributions.
+4. **Metric Trends** — Time-series log volume, error rate, and early-warning bursts.
+5. **Anomaly Timeline** — Anomaly score progression and risk-level timeline.
+6. **Anomaly Detail with Evidence** — Drill-down into individual flagged units with supporting log lines and grounded explanations.
+7. **Evaluation & Rules** — Honest per-dataset metrics, ensemble vs single-detector comparisons, documented rules, and caveats.
+8. **Test Live Input** — Paste raw logs or load sample files to score them live with the frozen inference bundles.
 
-### 3. Test Live Log Scoring from the Terminal
-
-Sample log files are included under `logpulse/samples/`:
+### 3. Run the Day 1 LogAnalysisAgent or Live Log Scorer
 
 ```powershell
 cd logpulse
+# Export Day 1 insights JSON & checkpoint markdown report (DAY1_INSIGHTS_REPORT.md)
+python run_agent.py --mode checkpoint
+
+# Query individual datasets via the agent
+python run_agent.py --mode explore --dataset hdfs
+python run_agent.py --mode metrics --dataset openstack
+python run_agent.py --mode anomalies --dataset linux --top-k 5
+
+# Readable formatted live anomaly detection on sample logs
 python score_input.py --dataset hdfs --file samples\hdfs_demo.log
 python score_input.py --dataset openstack --file samples\openstack_demo.log
 python score_input.py --dataset apache --file samples\apache_demo.log
@@ -127,10 +135,10 @@ Get-Content samples\hdfs_demo.log | python score_input.py --dataset hdfs
 
 ```powershell
 cd logpulse
-pytest tests\test_schemas.py
+pytest tests\test_schemas.py tests\test_agent_and_insights.py
 ```
 
-> **Note:** `tests/test_schemas.py` runs out of the box after cloning. `tests/test_units.py` and `tests/test_evidence_and_eval.py` (which verify all 51,044 HDFS evidence `log_id`s against the full structured logs) require regenerating the large local Parquet tables from raw LogHub datasets (all **40/40** tests pass locally on the full data).
+> **Note:** `tests/test_schemas.py` and `tests/test_agent_and_insights.py` run out of the box after cloning. `tests/test_units.py` and `tests/test_evidence_and_eval.py` (which verify all 51,044 HDFS evidence `log_id`s against the full structured logs) require regenerating the large local Parquet tables from raw LogHub datasets (all **42/42** tests pass locally on the full data).
 
 ---
 
@@ -155,15 +163,17 @@ Bosch_Hackathon/
 ├── README.md
 ├── .gitignore
 └── logpulse/
+    ├── DAY1_INSIGHTS_REPORT.md        # Day 1 Checkpoint findings, key events, metrics & signals
     ├── DAY2_HANDOFF.md              # Frozen Day 1 → Day 2 agent interface contract
     ├── requirements.txt             # Pinned Python dependencies
     ├── parse_logs.py                # CLI: profiling + parsing + Drain3 template mining
     ├── build_units.py               # CLI: entity/window unit builder + label separation
     ├── run_detection_pipeline.py    # CLI: EDA, 4 detector families, fusion, eval, evidence, bundles
-    ├── score_input.py               # CLI: live log anomaly scorer
+    ├── run_agent.py                 # CLI: LogAnalysisAgent (explore, metrics, anomalies, checkpoint)
+    ├── score_input.py               # CLI: formatted live log anomaly scorer
     ├── export_spec_view.py          # Helper to export spec-aligned views
     ├── app/
-    │   └── dashboard.py             # 7-page read-only Streamlit dashboard + live tester
+    │   └── dashboard.py             # 8-page read-only Streamlit dashboard + insights + live tester
     ├── configs/
     │   ├── default.yaml             # Shared defaults & seeds
     │   ├── hdfs.yaml                # HDFS adapter, Drain3 (sim_th=0.85), entity config
@@ -177,6 +187,7 @@ Bosch_Hackathon/
     │   └── linux_demo.log           # Demo Linux log
     ├── src/logpulse/
     │   ├── adapters/                # Per-dataset log parsers (hdfs, openstack, apache, linux)
+    │   ├── agent/                   # Day 1 LogAnalysisAgent & checkpoint insights exporter
     │   ├── common/                  # Frozen PyArrow schemas, IO helpers, manifests
     │   ├── parsing/                 # Dataset profiler, Drain3 miner, chunked parser
     │   ├── units/                   # Entity & time-window aggregation
@@ -187,6 +198,7 @@ Bosch_Hackathon/
     │   └── inference/               # Frozen live inference bundle serializer & scorer
     ├── data/processed/
     │   ├── day1_summary.json        # Cross-dataset summary JSON
+    │   ├── day1_insights.json       # Key events, baseline metrics, services & top evidence JSON
     │   └── {hdfs,openstack,apache,linux}/
     │       ├── anomaly_results.parquet
     │       ├── evidence_records.parquet
@@ -196,6 +208,7 @@ Bosch_Hackathon/
     │       ├── inference_bundle.joblib
     │       └── *.json               # Profiles, parse/unit/EDA/eval reports & manifests
     └── tests/
+        ├── test_agent_and_insights.py
         ├── test_schemas.py
         ├── test_units.py
         └── test_evidence_and_eval.py

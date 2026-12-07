@@ -504,12 +504,88 @@ def page_live_tester(ds: str) -> None:
         st.dataframe(p_df, width="stretch", hide_index=True)
 
 
+def page_day1_insights(ds: str) -> None:
+    st.header(f"Day 1 Checkpoint & Insights — {DS_LABELS[ds]}")
+    st.caption(
+        'Day 1 Checkpoint: "Show us how you explored the logs, what key patterns you found, and what early signals indicate risk."'
+    )
+
+    ins_path = PROCESSED_DIR / "day1_insights.json"
+    if not ins_path.exists():
+        st.error("`day1_insights.json` not found. Run `python run_agent.py --mode checkpoint` first.")
+        return
+
+    payload = load_json(str(ins_path))
+    d = payload["datasets"][ds]
+    exp = d["exploration"]
+    bm = d["baseline_metrics"]
+    vol = bm["log_volume_per_bucket"]
+
+    st.subheader("1. Early-Warning Risk Signals Summary")
+    st.info(d["early_warning_signal_summary"])
+
+    st.subheader("2. How We Explored the Logs & Data Quality Findings")
+    for note in exp["data_quality_findings"]:
+        st.write(f"- {note}")
+
+    st.subheader("3. Baseline Metrics (Volume, Error/Warn Rate, Latency / Duration)")
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric(f"Median Volume ({bm['bucket_seconds']}s)", f"{vol['median']:,.1f}")
+    c2.metric("Max Volume Burst", f"{vol['max']:,.0f}")
+    er = bm["error_rate_per_bucket"]
+    wr = bm["warn_rate_per_bucket"]
+    if er["available"]:
+        c3.metric("Error Rate (mean / max)", f"{er['mean']:.3f} / {er['max']:.3f}")
+    elif wr["available"]:
+        c3.metric("Warn Rate (mean / max)", f"{wr['mean']:.3f} / {wr['max']:.3f}")
+    else:
+        c3.metric("Severity Rate", "N/A (no field)")
+
+    num = bm["response_time_or_numeric_metric"]
+    if num.get("available"):
+        c4.metric(f"{num['metric_name']} (median / max)", f"{num['median']:,.1f} / {num['max']:,.1f} {num['unit']}")
+    else:
+        c4.metric("Response Time / Resource", "Not in raw logs")
+
+    st.subheader("4. Key Events Discovered (Errors, Restarts, Slow Requests, Timeouts, Security)")
+    ke = d["key_events"]
+    ev_rows = []
+    for k, v in ke.items():
+        ex = v["top_examples"][0]["template"] if v.get("top_examples") else v.get("note", "-")
+        ev_rows.append(
+            {
+                "Category": v["label"],
+                "Total Events": v["total_events"],
+                "Matching Templates": "-" if v["template_count"] is None else str(v["template_count"]),
+                "Representative Pattern / Note": ex,
+            }
+        )
+    st.dataframe(pd.DataFrame(ev_rows), width="stretch", hide_index=True)
+
+    st.subheader("5. Affected Services & Components (Flagged Anomalies)")
+    svc_rows = d["affected_services"]
+    if svc_rows:
+        st.dataframe(pd.DataFrame(svc_rows), width="stretch", hide_index=True)
+    else:
+        st.info("No flagged anomalies in this dataset.")
+
+    st.subheader("6. Top Anomalies & Supporting Evidence Snippets")
+    for a in d["top_anomalies"][:5]:
+        with st.expander(
+            f"[{a['risk_level'].upper()}] {a['unit_id']} | service={a['service_or_component']} | score={a['anomaly_score']:.4f}"
+        ):
+            st.write(a["explanation"])
+            if a["evidence_snippets"]:
+                st.dataframe(pd.DataFrame(a["evidence_snippets"]), width="stretch", hide_index=True)
+
+
 def main() -> None:
     st.sidebar.title("LogPulse DAHAD")
     page = st.sidebar.radio(
         "Navigation",
         [
             "Overview",
+            "Day 1 Checkpoint & Insights",
             "Service Distribution",
             "Metric Trends",
             "Anomaly Timeline",
@@ -522,6 +598,8 @@ def main() -> None:
 
     if page == "Overview":
         page_overview()
+    elif page == "Day 1 Checkpoint & Insights":
+        page_day1_insights(ds)
     elif page == "Service Distribution":
         page_service_distribution(ds)
     elif page == "Metric Trends":

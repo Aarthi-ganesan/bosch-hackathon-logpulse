@@ -1,0 +1,2283 @@
+{
+  "generated_at_utc": "2026-12-07T12:25:15.006064+00:00",
+  "agent": "LogPulse Day 1 LogAnalysisAgent (DAHAD)",
+  "checkpoint_question": "Show us how you explored the logs, what key patterns you found, and what early signals indicate risk.",
+  "day2_readiness": {
+    "handoff_doc": "logpulse/DAY2_HANDOFF.md",
+    "summary_artifact": "logpulse/data/processed/day1_summary.json",
+    "insights_artifact": "logpulse/data/processed/day1_insights.json",
+    "correlation_guardrail": "Day 2 correlation and prediction agents must operate strictly within one dataset using anomaly_results.parquet and evidence_records.parquet."
+  },
+  "datasets": {
+    "hdfs": {
+      "exploration": {
+        "dataset": "hdfs",
+        "total_logs": 11175629,
+        "parse_success_rate": 1.0,
+        "strict_header_parse_rate": 1.0,
+        "time_range": {
+          "min": "2008-11-09T20:35:18",
+          "max": "2008-11-11T11:16:28"
+        },
+        "template_count": 37,
+        "service_cardinality": 9,
+        "top_services": [
+          [
+            "dfs.FSNamesystem",
+            3700245
+          ],
+          [
+            "dfs.DataNode$PacketResponder",
+            3413350
+          ],
+          [
+            "dfs.DataNode$DataXceiver",
+            2518678
+          ],
+          [
+            "dfs.FSDataset",
+            1407597
+          ],
+          [
+            "dfs.DataBlockScanner",
+            120046
+          ],
+          [
+            "dfs.DataNode",
+            7002
+          ],
+          [
+            "dfs.DataNode$DataTransfer",
+            6946
+          ],
+          [
+            "dfs.DataNode$BlockReceiver",
+            1718
+          ]
+        ],
+        "level_counts": {
+          "INFO": 10812836,
+          "WARN": 362793
+        },
+        "primary_unit": "entity",
+        "data_quality_findings": [
+          "100.0% parse success across 11,175,629 lines using chunked streaming parsing (56 parts).",
+          "Raised Drain3 sim_th to 0.85 (500k learn window) to keep PacketResponder terminating separate from Interrupted. (0.0014% unseen on remaining 10.68M lines).",
+          "HDFS contains 0 ERROR lines (only INFO and WARN), so detection relies on behavioral, template, replica, and exception patterns."
+        ],
+        "top_templates": [
+          {
+            "rank": 1,
+            "template_id": 1,
+            "count": 1723232,
+            "count_train": 108131,
+            "share": 0.1542,
+            "template": "Receiving block <BLK> src: <IP_PORT> dest: <IP_PORT>"
+          },
+          {
+            "rank": 2,
+            "template_id": 5,
+            "count": 1719741,
+            "count_train": 107165,
+            "share": 0.15388,
+            "template": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP_PORT> is added to <BLK> size <NUM>"
+          },
+          {
+            "rank": 3,
+            "template_id": 3,
+            "count": 1706679,
+            "count_train": 106989,
+            "share": 0.15271,
+            "template": "PacketResponder <NUM> for block <BLK> terminating"
+          },
+          {
+            "rank": 4,
+            "template_id": 4,
+            "count": 1706514,
+            "count_train": 106981,
+            "share": 0.1527,
+            "template": "Received block <BLK> of size <NUM> from <IP>"
+          },
+          {
+            "rank": 5,
+            "template_id": 17,
+            "count": 1402047,
+            "count_train": 4117,
+            "share": 0.12546,
+            "template": "Deleting block <BLK> file <PATH>"
+          }
+        ]
+      },
+      "key_events": {
+        "original_severity_errors": {
+          "label": "Original Severity: ERROR / CRITICAL",
+          "total_events": 0,
+          "template_count": null,
+          "note": "HDFS logs contain only INFO/WARN (0 ERROR lines).",
+          "top_examples": []
+        },
+        "original_severity_warnings": {
+          "label": "Original Severity: WARN",
+          "total_events": 362793,
+          "template_count": null,
+          "note": "From native log severity.",
+          "top_examples": []
+        },
+        "errors_and_exceptions": {
+          "label": "Errors & Exceptions",
+          "total_events": 1761565,
+          "template_count": 18,
+          "top_examples": [
+            {
+              "template_id": 34,
+              "count": 1396174,
+              "template": "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP_PORT>"
+            },
+            {
+              "template_id": 37,
+              "count": 356207,
+              "template": "<IP_PORT>:Got exception while serving <BLK> to <IP>:"
+            },
+            {
+              "template_id": 35,
+              "count": 5545,
+              "template": "Unexpected error trying to delete block <BLK>. BlockInfo not found in volumeMap."
+            }
+          ]
+        },
+        "restarts_and_lifecycle": {
+          "label": "Restarts & Lifecycle Events",
+          "total_events": 3108726,
+          "template_count": 2,
+          "top_examples": [
+            {
+              "template_id": 3,
+              "count": 1706679,
+              "template": "PacketResponder <NUM> for block <BLK> terminating"
+            },
+            {
+              "template_id": 17,
+              "count": 1402047,
+              "template": "Deleting block <BLK> file <PATH>"
+            }
+          ]
+        },
+        "slow_requests_and_latency": {
+          "label": "Slow Requests & Latency",
+          "total_events": 0,
+          "template_count": 0,
+          "top_examples": []
+        },
+        "timeouts_and_interruptions": {
+          "label": "Timeouts & Interruptions",
+          "total_events": 305,
+          "template_count": 10,
+          "top_examples": [
+            {
+              "template_id": 19,
+              "count": 75,
+              "template": "Exception in receiveBlock for block <BLK> java.io.IOException: Connection reset by peer"
+            },
+            {
+              "template_id": 20,
+              "count": 75,
+              "template": "writeBlock <BLK> received exception java.io.IOException: Connection reset by peer"
+            },
+            {
+              "template_id": 26,
+              "count": 49,
+              "template": "PacketResponder <NUM> for block <BLK> Interrupted."
+            }
+          ]
+        },
+        "resource_and_memory": {
+          "label": "Resource & Memory Events",
+          "total_events": 5545,
+          "template_count": 1,
+          "top_examples": [
+            {
+              "template_id": 35,
+              "count": 5545,
+              "template": "Unexpected error trying to delete block <BLK>. BlockInfo not found in volumeMap."
+            }
+          ]
+        },
+        "security_and_auth": {
+          "label": "Security & Authentication",
+          "total_events": 0,
+          "template_count": 0,
+          "top_examples": []
+        }
+      },
+      "baseline_metrics": {
+        "bucket_seconds": 300,
+        "n_buckets": 465,
+        "log_volume_per_bucket": {
+          "median": 8335.0,
+          "q25": 2222.0,
+          "q75": 38449.0,
+          "p99": 223306.32,
+          "max": 379335.0,
+          "burst_threshold": 223306.32
+        },
+        "error_rate_per_bucket": {
+          "available": false,
+          "mean": null,
+          "p95": null,
+          "max": null,
+          "note": "HDFS has 0 ERROR lines; track warn_rate instead."
+        },
+        "warn_rate_per_bucket": {
+          "available": true,
+          "mean": 0.1542,
+          "p95": 0.7,
+          "max": 0.7145
+        },
+        "response_time_or_numeric_metric": {
+          "available": true,
+          "metric_name": "HDFS Block Size (value_max)",
+          "unit": "bytes",
+          "count": 568854,
+          "mean": 64002976.0,
+          "median": 67108864.0,
+          "p95": 67108864.0,
+          "p99": 67108864.0,
+          "max": 67108864.0
+        },
+        "unit_duration_seconds": {
+          "available": true,
+          "unit": "seconds",
+          "median": 7229.0,
+          "p95": 50815.0,
+          "max": 54025.0
+        },
+        "early_warning_bursts_count": 5
+      },
+      "affected_services": [
+        {
+          "service_or_component": "dfs.FSNamesystem",
+          "flagged_anomalies": 10182,
+          "share_pct": 56.57,
+          "critical_count": 5790,
+          "high_count": 4392,
+          "max_score": 0.995,
+          "top_category": "repeated_failure"
+        },
+        {
+          "service_or_component": "dfs.DataNode$DataXceiver",
+          "flagged_anomalies": 7466,
+          "share_pct": 41.48,
+          "critical_count": 4501,
+          "high_count": 2965,
+          "max_score": 0.995,
+          "top_category": "repeated_failure"
+        },
+        {
+          "service_or_component": "dfs.DataNode$PacketResponder",
+          "flagged_anomalies": 350,
+          "share_pct": 1.94,
+          "critical_count": 90,
+          "high_count": 260,
+          "max_score": 0.995,
+          "top_category": "abnormal_sequence"
+        }
+      ],
+      "top_anomalies": [
+        {
+          "anomaly_id": "hdfs:hdfs:entity:blk_6433457870339981231:v1_val_tuned",
+          "unit_id": "hdfs:entity:blk_6433457870339981231",
+          "entity_id": "blk_6433457870339981231",
+          "service_or_component": "dfs.FSNamesystem",
+          "split": "test",
+          "timestamp": "2008-11-11 07:42:36",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "repeated_failure",
+          "rule_override": true,
+          "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_6433457870339981231 flagged as repeated_failure (n_logs=20, n_error=0, n_new_templates=0). Lead signal: rule_hdfs_exception_templates observed=1.000 vs training baseline=0.000. Fired detectors (2): pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "hdfs:HDFS.log:9987150",
+              "template_id": 35,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Unexpected error trying to delete block blk_6433457870339981231. BlockInfo not found in volumeMap."
+            },
+            {
+              "log_id": "hdfs:HDFS.log:9016526",
+              "template_id": 4,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Received block blk_6433457870339981231 of size 67108864 from /10.250.15.67"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "hdfs:hdfs:entity:blk_8198176738685442793:v1_val_tuned",
+          "unit_id": "hdfs:entity:blk_8198176738685442793",
+          "entity_id": "blk_8198176738685442793",
+          "service_or_component": "dfs.FSNamesystem",
+          "split": "test",
+          "timestamp": "2008-11-11 07:42:38",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "repeated_failure",
+          "rule_override": true,
+          "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_8198176738685442793 flagged as repeated_failure (n_logs=20, n_error=0, n_new_templates=0). Lead signal: rule_hdfs_exception_templates observed=1.000 vs training baseline=0.000. Fired detectors (2): pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "hdfs:HDFS.log:10020677",
+              "template_id": 35,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Unexpected error trying to delete block blk_8198176738685442793. BlockInfo not found in volumeMap."
+            },
+            {
+              "log_id": "hdfs:HDFS.log:9015674",
+              "template_id": 4,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Received block blk_8198176738685442793 of size 67108864 from /10.251.197.161"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "hdfs:hdfs:entity:blk_6395657248058709375:v1_val_tuned",
+          "unit_id": "hdfs:entity:blk_6395657248058709375",
+          "entity_id": "blk_6395657248058709375",
+          "service_or_component": "dfs.FSNamesystem",
+          "split": "test",
+          "timestamp": "2008-11-11 07:42:47",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "repeated_failure",
+          "rule_override": true,
+          "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_6395657248058709375 flagged as repeated_failure (n_logs=20, n_error=0, n_new_templates=0). Lead signal: rule_hdfs_exception_templates observed=1.000 vs training baseline=0.000. Fired detectors (2): pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "hdfs:HDFS.log:9990317",
+              "template_id": 35,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Unexpected error trying to delete block blk_6395657248058709375. BlockInfo not found in volumeMap."
+            },
+            {
+              "log_id": "hdfs:HDFS.log:9020651",
+              "template_id": 4,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Received block blk_6395657248058709375 of size 67108864 from /10.251.214.112"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "hdfs:hdfs:entity:blk_1304146096147655717:v1_val_tuned",
+          "unit_id": "hdfs:entity:blk_1304146096147655717",
+          "entity_id": "blk_1304146096147655717",
+          "service_or_component": "dfs.DataNode$DataXceiver",
+          "split": "test",
+          "timestamp": "2008-11-11 07:42:48",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "repeated_failure",
+          "rule_override": true,
+          "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_1304146096147655717 flagged as repeated_failure (n_logs=4, n_error=0, n_new_templates=0). Lead signal: stat_template_jsd observed=0.814 vs training baseline=0.255. Fired detectors (6): stat_zscore_unit_length, stat_template_jsd, ml_pca_recon, pattern_rare_transitions, rule_hdfs_exception_templates, rule_hdfs_replica_deviation. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "hdfs:HDFS.log:9014548",
+              "template_id": 16,
+              "detector": "stat_template_jsd",
+              "message": "writeBlock blk_1304146096147655717 received exception java.io.IOException: Could not read from stream"
+            },
+            {
+              "log_id": "hdfs:HDFS.log:9014173",
+              "template_id": 1,
+              "detector": "stat_template_jsd",
+              "message": "Receiving block blk_1304146096147655717 src: /10.250.14.143:58940 dest: /10.250.14.143:50010"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "hdfs:hdfs:entity:blk_6733502670823678822:v1_val_tuned",
+          "unit_id": "hdfs:entity:blk_6733502670823678822",
+          "entity_id": "blk_6733502670823678822",
+          "service_or_component": "dfs.FSNamesystem",
+          "split": "test",
+          "timestamp": "2008-11-11 07:42:52",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "repeated_failure",
+          "rule_override": true,
+          "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_6733502670823678822 flagged as repeated_failure (n_logs=20, n_error=0, n_new_templates=0). Lead signal: rule_hdfs_exception_templates observed=1.000 vs training baseline=0.000. Fired detectors (2): pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "hdfs:HDFS.log:10003943",
+              "template_id": 35,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Unexpected error trying to delete block blk_6733502670823678822. BlockInfo not found in volumeMap."
+            },
+            {
+              "log_id": "hdfs:HDFS.log:9025747",
+              "template_id": 4,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Received block blk_6733502670823678822 of size 67108864 from /10.251.71.146"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "hdfs:hdfs:entity:blk_8777631886892868935:v1_val_tuned",
+          "unit_id": "hdfs:entity:blk_8777631886892868935",
+          "entity_id": "blk_8777631886892868935",
+          "service_or_component": "dfs.FSNamesystem",
+          "split": "test",
+          "timestamp": "2008-11-11 07:42:53",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "repeated_failure",
+          "rule_override": true,
+          "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_8777631886892868935 flagged as repeated_failure (n_logs=20, n_error=0, n_new_templates=0). Lead signal: rule_hdfs_exception_templates observed=1.000 vs training baseline=0.000. Fired detectors (2): pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "hdfs:HDFS.log:10004268",
+              "template_id": 35,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Unexpected error trying to delete block blk_8777631886892868935. BlockInfo not found in volumeMap."
+            },
+            {
+              "log_id": "hdfs:HDFS.log:9018556",
+              "template_id": 4,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Received block blk_8777631886892868935 of size 67108864 from /10.250.9.207"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "hdfs:hdfs:entity:blk_7057985677710269394:v1_val_tuned",
+          "unit_id": "hdfs:entity:blk_7057985677710269394",
+          "entity_id": "blk_7057985677710269394",
+          "service_or_component": "dfs.FSNamesystem",
+          "split": "test",
+          "timestamp": "2008-11-11 07:42:56",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "repeated_failure",
+          "rule_override": true,
+          "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_7057985677710269394 flagged as repeated_failure (n_logs=22, n_error=0, n_new_templates=0). Lead signal: pattern_rare_transitions observed=25.568 vs training baseline=5.154. Fired detectors (3): stat_zscore_value_max, pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "hdfs:HDFS.log:9015505",
+              "template_id": 4,
+              "detector": "pattern_rare_transitions",
+              "message": "Received block blk_7057985677710269394 of size 3538854 from /10.251.26.131"
+            },
+            {
+              "log_id": "hdfs:HDFS.log:9015550",
+              "template_id": 4,
+              "detector": "pattern_rare_transitions",
+              "message": "Received block blk_7057985677710269394 of size 3538854 from /10.251.26.131"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "hdfs:hdfs:entity:blk_9056083130550606306:v1_val_tuned",
+          "unit_id": "hdfs:entity:blk_9056083130550606306",
+          "entity_id": "blk_9056083130550606306",
+          "service_or_component": "dfs.FSNamesystem",
+          "split": "test",
+          "timestamp": "2008-11-11 07:43:01",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "repeated_failure",
+          "rule_override": true,
+          "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_9056083130550606306 flagged as repeated_failure (n_logs=20, n_error=0, n_new_templates=0). Lead signal: rule_hdfs_exception_templates observed=1.000 vs training baseline=0.000. Fired detectors (2): pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "hdfs:HDFS.log:10004014",
+              "template_id": 35,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Unexpected error trying to delete block blk_9056083130550606306. BlockInfo not found in volumeMap."
+            },
+            {
+              "log_id": "hdfs:HDFS.log:9020190",
+              "template_id": 4,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Received block blk_9056083130550606306 of size 67108864 from /10.251.37.240"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "hdfs:hdfs:entity:blk_8473511505719594427:v1_val_tuned",
+          "unit_id": "hdfs:entity:blk_8473511505719594427",
+          "entity_id": "blk_8473511505719594427",
+          "service_or_component": "dfs.FSNamesystem",
+          "split": "test",
+          "timestamp": "2008-11-11 07:43:06",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "repeated_failure",
+          "rule_override": true,
+          "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_8473511505719594427 flagged as repeated_failure (n_logs=20, n_error=0, n_new_templates=0). Lead signal: rule_hdfs_exception_templates observed=1.000 vs training baseline=0.000. Fired detectors (2): pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "hdfs:HDFS.log:9990378",
+              "template_id": 35,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Unexpected error trying to delete block blk_8473511505719594427. BlockInfo not found in volumeMap."
+            },
+            {
+              "log_id": "hdfs:HDFS.log:9020886",
+              "template_id": 4,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Received block blk_8473511505719594427 of size 67108864 from /10.250.15.198"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "hdfs:hdfs:entity:blk_8414424445158157486:v1_val_tuned",
+          "unit_id": "hdfs:entity:blk_8414424445158157486",
+          "entity_id": "blk_8414424445158157486",
+          "service_or_component": "dfs.FSNamesystem",
+          "split": "test",
+          "timestamp": "2008-11-11 07:43:08",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "repeated_failure",
+          "rule_override": true,
+          "explanation": "[HDFS | CRITICAL | score=0.995] Unit hdfs:entity:blk_8414424445158157486 flagged as repeated_failure (n_logs=20, n_error=0, n_new_templates=0). Lead signal: rule_hdfs_exception_templates observed=1.000 vs training baseline=0.000. Fired detectors (2): pattern_rare_transitions, rule_hdfs_exception_templates. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "hdfs:HDFS.log:9997750",
+              "template_id": 35,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Unexpected error trying to delete block blk_8414424445158157486. BlockInfo not found in volumeMap."
+            },
+            {
+              "log_id": "hdfs:HDFS.log:9020376",
+              "template_id": 4,
+              "detector": "rule_hdfs_exception_templates",
+              "message": "Received block blk_8414424445158157486 of size 67108864 from /10.251.35.1"
+            }
+          ]
+        }
+      ],
+      "early_warning_signal_summary": "Replica-count deviations from the 3-replica baseline, WriteBlock IOException / PacketResponder Interrupted templates, abrupt block-length drops (e.g., 6 events vs 21.2 baseline), and unseen templates precede block failure.",
+      "headline_evaluation": {
+        "fusion_mode": "validation_tuned_grid_search",
+        "metric_scope": "HDFS test block-level (strong labels)",
+        "precision": 0.8699,
+        "recall": 0.9518,
+        "f1": 0.909,
+        "pr_auc": 0.9333,
+        "fpr": 0.00211,
+        "n_positive_test": 1679
+      },
+      "caveats": [
+        "Block-level labels provide anomaly detection evaluation, not timestamped failure prediction lead times.",
+        "Unsupervised baselines and Drain3 templates were fitted on early training blocks only (500k lines for Drain3, normal train blocks for ML/pattern)."
+      ]
+    },
+    "openstack": {
+      "exploration": {
+        "dataset": "openstack",
+        "total_logs": 207820,
+        "parse_success_rate": 1.0,
+        "strict_header_parse_rate": 1.0,
+        "time_range": {
+          "min": "2017-05-14 19:39:01.445",
+          "max": "2017-05-17 12:02:35.320"
+        },
+        "template_count": 74,
+        "service_cardinality": 12,
+        "top_services": [
+          [
+            "nova-api:nova.osapi_compute.wsgi.server",
+            78330
+          ],
+          [
+            "nova-compute:nova.virt.libvirt.imagecache",
+            45298
+          ],
+          [
+            "nova-compute:nova.compute.manager",
+            24784
+          ],
+          [
+            "nova-api:nova.metadata.wsgi.server",
+            20403
+          ],
+          [
+            "nova-compute:nova.compute.claims",
+            16520
+          ],
+          [
+            "nova-compute:nova.virt.libvirt.driver",
+            10336
+          ],
+          [
+            "nova-compute:nova.compute.resource_tracker",
+            6956
+          ],
+          [
+            "nova-api:nova.api.openstack.compute.server_external_events",
+            2065
+          ]
+        ],
+        "level_counts": {
+          "INFO": 204506,
+          "WARN": 3118,
+          "ERROR": 194,
+          "CRITICAL": 2
+        },
+        "primary_unit": "entity",
+        "data_quality_findings": [
+          "100.0% parse success across 207,820 lines including multi-line traceback continuations.",
+          "Abnormal file (2017-05-14) is trivially separable from normal files (2017-05-16/17) by date/filename; both are strictly banned as features to prevent leakage.",
+          "Abnormal file has 0 ERROR lines; anomalies are slow-VM latency/lifecycle deviations detected without relying on severity."
+        ],
+        "top_templates": [
+          {
+            "rank": 1,
+            "template_id": 1,
+            "count": 90475,
+            "count_train": 75385,
+            "share": 0.43535,
+            "template": "<IP> \"GET <PATH> HTTP/<NUM>\" status: <NUM> len: <NUM> time: <NUM>"
+          },
+          {
+            "rank": 2,
+            "template_id": 5,
+            "count": 12043,
+            "count_train": 6662,
+            "share": 0.05795,
+            "template": "image <UUID> at (<PATH>): checking"
+          },
+          {
+            "rank": 3,
+            "template_id": 6,
+            "count": 12043,
+            "count_train": 6662,
+            "share": 0.05795,
+            "template": "image <UUID> at (<PATH>): in use: on this node <NUM> local, <NUM> on other nodes sharing this instance storage"
+          },
+          {
+            "rank": 4,
+            "template_id": 7,
+            "count": 12035,
+            "count_train": 6655,
+            "share": 0.05791,
+            "template": "Active base files: <PATH>"
+          },
+          {
+            "rank": 5,
+            "template_id": 9,
+            "count": 6194,
+            "count_train": 5169,
+            "share": 0.0298,
+            "template": "<IP> \"POST <PATH> HTTP/<NUM>\" status: <NUM> len: <NUM> time: <NUM>"
+          }
+        ]
+      },
+      "key_events": {
+        "original_severity_errors": {
+          "label": "Original Severity: ERROR / CRITICAL",
+          "total_events": 196,
+          "template_count": null,
+          "note": "From native log severity.",
+          "top_examples": []
+        },
+        "original_severity_warnings": {
+          "label": "Original Severity: WARN",
+          "total_events": 3118,
+          "template_count": null,
+          "note": "From native log severity.",
+          "top_examples": []
+        },
+        "errors_and_exceptions": {
+          "label": "Errors & Exceptions",
+          "total_events": 2102,
+          "template_count": 6,
+          "top_examples": [
+            {
+              "template_id": 28,
+              "count": 2064,
+              "template": "HTTP exception thrown: No instances found for any event"
+            },
+            {
+              "template_id": 45,
+              "count": 12,
+              "template": "couldn't obtain the vcpu count from domain id: <UUID>, exception: Requested operation is not valid: cpu affinity is not supported"
+            },
+            {
+              "template_id": 47,
+              "count": 8,
+              "template": "Error during ComputeManager._run_image_cache_manager_pass"
+            }
+          ]
+        },
+        "restarts_and_lifecycle": {
+          "label": "Restarts & Lifecycle Events",
+          "total_events": 14459,
+          "template_count": 6,
+          "top_examples": [
+            {
+              "template_id": 10,
+              "count": 4132,
+              "template": "<INSTANCE> VM Resumed (Lifecycle Event)"
+            },
+            {
+              "template_id": 38,
+              "count": 2067,
+              "template": "<INSTANCE> VM Stopped (Lifecycle Event)"
+            },
+            {
+              "template_id": 2,
+              "count": 2066,
+              "template": "<INSTANCE> VM Started (Lifecycle Event)"
+            }
+          ]
+        },
+        "slow_requests_and_latency": {
+          "label": "Slow Requests & Latency",
+          "total_events": 113107,
+          "template_count": 14,
+          "top_examples": [
+            {
+              "template_id": 1,
+              "count": 90475,
+              "template": "<IP> \"GET <PATH> HTTP/<NUM>\" status: <NUM> len: <NUM> time: <NUM>"
+            },
+            {
+              "template_id": 9,
+              "count": 6194,
+              "template": "<IP> \"POST <PATH> HTTP/<NUM>\" status: <NUM> len: <NUM> time: <NUM>"
+            },
+            {
+              "template_id": 12,
+              "count": 2066,
+              "template": "<INSTANCE> Took <NUM> seconds to spawn the instance on the hypervisor."
+            }
+          ]
+        },
+        "timeouts_and_interruptions": {
+          "label": "Timeouts & Interruptions",
+          "total_events": 0,
+          "template_count": 0,
+          "top_examples": []
+        },
+        "resource_and_memory": {
+          "label": "Resource & Memory Events",
+          "total_events": 15900,
+          "template_count": 13,
+          "top_examples": [
+            {
+              "template_id": 29,
+              "count": 2065,
+              "template": "<INSTANCE> Attempting claim: memory <NUM> MB, disk <NUM> GB, vcpus <NUM> CPU"
+            },
+            {
+              "template_id": 30,
+              "count": 2065,
+              "template": "<INSTANCE> Total memory: <NUM> MB, used: <NUM> MB"
+            },
+            {
+              "template_id": 31,
+              "count": 2065,
+              "template": "<INSTANCE> memory limit: <NUM> MB, free: <NUM> MB"
+            }
+          ]
+        },
+        "security_and_auth": {
+          "label": "Security & Authentication",
+          "total_events": 0,
+          "template_count": 0,
+          "top_examples": []
+        }
+      },
+      "baseline_metrics": {
+        "bucket_seconds": 300,
+        "n_buckets": 357,
+        "log_volume_per_bucket": {
+          "median": 673.0,
+          "q25": 658.0,
+          "q75": 684.0,
+          "p99": 710.76,
+          "max": 724.0,
+          "burst_threshold": 751.0
+        },
+        "error_rate_per_bucket": {
+          "available": true,
+          "mean": 0.0013,
+          "p95": 0.0,
+          "max": 0.2,
+          "note": "Fraction of ERROR lines per bucket."
+        },
+        "warn_rate_per_bucket": {
+          "available": true,
+          "mean": 0.0132,
+          "p95": 0.0194,
+          "max": 0.1
+        },
+        "response_time_or_numeric_metric": {
+          "available": true,
+          "metric_name": "VM Spawn / Request Latency (value_max)",
+          "unit": "seconds",
+          "count": 2067,
+          "mean": 20.6225,
+          "median": 20.55,
+          "p95": 21.81,
+          "p99": 22.5334,
+          "max": 51.59
+        },
+        "unit_duration_seconds": {
+          "available": true,
+          "unit": "seconds",
+          "median": 43.687,
+          "p95": 45.2164,
+          "max": 31879.4336
+        },
+        "early_warning_bursts_count": 0
+      },
+      "affected_services": [
+        {
+          "service_or_component": "nova-compute:nova.compute.manager",
+          "flagged_anomalies": 34,
+          "share_pct": 72.34,
+          "critical_count": 0,
+          "high_count": 34,
+          "max_score": 0.8546,
+          "top_category": "abnormal_sequence"
+        },
+        {
+          "service_or_component": "nova-api:nova.osapi_compute.wsgi.server",
+          "flagged_anomalies": 10,
+          "share_pct": 21.28,
+          "critical_count": 9,
+          "high_count": 1,
+          "max_score": 0.995,
+          "top_category": "abnormal_sequence"
+        },
+        {
+          "service_or_component": "nova-compute:nova.compute.claims",
+          "flagged_anomalies": 2,
+          "share_pct": 4.26,
+          "critical_count": 1,
+          "high_count": 1,
+          "max_score": 0.995,
+          "top_category": "abnormal_sequence"
+        },
+        {
+          "service_or_component": "nova-compute:nova.virt.libvirt.imagecache",
+          "flagged_anomalies": 1,
+          "share_pct": 2.13,
+          "critical_count": 1,
+          "high_count": 0,
+          "max_score": 0.995,
+          "top_category": "abnormal_sequence"
+        }
+      ],
+      "top_anomalies": [
+        {
+          "anomaly_id": "openstack:openstack:entity:657e9e59-0d1a-4043-b413-5f8912e6fecb:v1_untuned_rank_avg",
+          "unit_id": "openstack:entity:657e9e59-0d1a-4043-b413-5f8912e6fecb",
+          "entity_id": "657e9e59-0d1a-4043-b413-5f8912e6fecb",
+          "service_or_component": "nova-compute:nova.compute.manager",
+          "split": "test",
+          "timestamp": "2017-05-14 21:17:48.663000",
+          "anomaly_score": 0.8331,
+          "risk_level": "high",
+          "anomaly_category": "abnormal_sequence",
+          "rule_override": false,
+          "explanation": "[OPENSTACK | HIGH | score=0.833] Unit openstack:entity:657e9e59-0d1a-4043-b413-5f8912e6fecb flagged as abnormal_sequence (n_logs=27, n_error=0, n_new_templates=0). Lead signal: ml_iforest_counts observed=0.177 vs training baseline=-0.122. Fired detectors (4): stat_zscore_value_max, ml_iforest_counts, ml_pca_recon, rule_openstack_extreme_latency.",
+          "evidence_snippets": [
+            {
+              "log_id": "openstack:openstack_abnormal.log:13287",
+              "template_id": 13,
+              "detector": "ml_iforest_counts",
+              "message": "[instance: 657e9e59-0d1a-4043-b413-5f8912e6fecb] Took 22.68 seconds to build instance."
+            },
+            {
+              "log_id": "openstack:openstack_abnormal.log:13283",
+              "template_id": 12,
+              "detector": "ml_iforest_counts",
+              "message": "[instance: 657e9e59-0d1a-4043-b413-5f8912e6fecb] Took 21.85 seconds to spawn the instance on the hypervisor."
+            }
+          ]
+        },
+        {
+          "anomaly_id": "openstack:openstack:entity:748f18b4-88e3-4b60-822a-f2b25fac50b2:v1_untuned_rank_avg",
+          "unit_id": "openstack:entity:748f18b4-88e3-4b60-822a-f2b25fac50b2",
+          "entity_id": "748f18b4-88e3-4b60-822a-f2b25fac50b2",
+          "service_or_component": "nova-compute:nova.compute.manager",
+          "split": "test",
+          "timestamp": "2017-05-14 19:41:07.044000",
+          "anomaly_score": 0.82,
+          "risk_level": "high",
+          "anomaly_category": "abnormal_sequence",
+          "rule_override": false,
+          "explanation": "[OPENSTACK | HIGH | score=0.820] Unit openstack:entity:748f18b4-88e3-4b60-822a-f2b25fac50b2 flagged as abnormal_sequence (n_logs=27, n_error=0, n_new_templates=0). Lead signal: ml_iforest_counts observed=0.136 vs training baseline=-0.122. Fired detectors (2): stat_iqr_duration, ml_iforest_counts.",
+          "evidence_snippets": [
+            {
+              "log_id": "openstack:openstack_abnormal.log:320",
+              "template_id": 13,
+              "detector": "ml_iforest_counts",
+              "message": "[instance: 748f18b4-88e3-4b60-822a-f2b25fac50b2] Took 21.99 seconds to build instance."
+            },
+            {
+              "log_id": "openstack:openstack_abnormal.log:318",
+              "template_id": 12,
+              "detector": "ml_iforest_counts",
+              "message": "[instance: 748f18b4-88e3-4b60-822a-f2b25fac50b2] Took 21.08 seconds to spawn the instance on the hypervisor."
+            }
+          ]
+        },
+        {
+          "anomaly_id": "openstack:openstack:entity:9f9aa39d-178d-4d17-9d1a-9632f2f33055:v1_untuned_rank_avg",
+          "unit_id": "openstack:entity:9f9aa39d-178d-4d17-9d1a-9632f2f33055",
+          "entity_id": "9f9aa39d-178d-4d17-9d1a-9632f2f33055",
+          "service_or_component": "nova-compute:nova.compute.manager",
+          "split": "test",
+          "timestamp": "2017-05-14 21:45:24.821000",
+          "anomaly_score": 0.7669,
+          "risk_level": "high",
+          "anomaly_category": "abnormal_sequence",
+          "rule_override": false,
+          "explanation": "[OPENSTACK | HIGH | score=0.767] Unit openstack:entity:9f9aa39d-178d-4d17-9d1a-9632f2f33055 flagged as abnormal_sequence (n_logs=29, n_error=0, n_new_templates=0). Lead signal: pattern_rare_transitions observed=6.552 vs training baseline=1.136.",
+          "evidence_snippets": [
+            {
+              "log_id": "openstack:openstack_abnormal.log:17038",
+              "template_id": 13,
+              "detector": "pattern_rare_transitions",
+              "message": "[instance: 9f9aa39d-178d-4d17-9d1a-9632f2f33055] Took 21.41 seconds to build instance."
+            },
+            {
+              "log_id": "openstack:openstack_abnormal.log:17034",
+              "template_id": 12,
+              "detector": "pattern_rare_transitions",
+              "message": "[instance: 9f9aa39d-178d-4d17-9d1a-9632f2f33055] Took 20.50 seconds to spawn the instance on the hypervisor."
+            }
+          ]
+        },
+        {
+          "anomaly_id": "openstack:openstack:entity:2ba39df0-2723-4431-a4c9-b3335298f0be:v1_untuned_rank_avg",
+          "unit_id": "openstack:entity:2ba39df0-2723-4431-a4c9-b3335298f0be",
+          "entity_id": "2ba39df0-2723-4431-a4c9-b3335298f0be",
+          "service_or_component": "nova-compute:nova.compute.manager",
+          "split": "test",
+          "timestamp": "2017-05-14 20:26:45.362000",
+          "anomaly_score": 0.76,
+          "risk_level": "high",
+          "anomaly_category": "abnormal_sequence",
+          "rule_override": false,
+          "explanation": "[OPENSTACK | HIGH | score=0.760] Unit openstack:entity:2ba39df0-2723-4431-a4c9-b3335298f0be flagged as abnormal_sequence (n_logs=29, n_error=0, n_new_templates=0). Lead signal: pattern_rare_transitions observed=6.552 vs training baseline=1.136.",
+          "evidence_snippets": [
+            {
+              "log_id": "openstack:openstack_abnormal.log:6447",
+              "template_id": 13,
+              "detector": "pattern_rare_transitions",
+              "message": "[instance: 2ba39df0-2723-4431-a4c9-b3335298f0be] Took 21.08 seconds to build instance."
+            },
+            {
+              "log_id": "openstack:openstack_abnormal.log:6443",
+              "template_id": 12,
+              "detector": "pattern_rare_transitions",
+              "message": "[instance: 2ba39df0-2723-4431-a4c9-b3335298f0be] Took 20.17 seconds to spawn the instance on the hypervisor."
+            }
+          ]
+        },
+        {
+          "anomaly_id": "openstack:openstack:window:2017-05-16T03:15:00:v1_untuned_rank_avg",
+          "unit_id": "openstack:window:2017-05-16T03:15:00",
+          "entity_id": null,
+          "service_or_component": "nova-api:nova.osapi_compute.wsgi.server",
+          "split": "train",
+          "timestamp": "2017-05-16 03:15:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "abnormal_sequence",
+          "rule_override": true,
+          "explanation": "[OPENSTACK | CRITICAL | score=0.995] Unit openstack:window:2017-05-16T03:15:00 flagged as abnormal_sequence (n_logs=487, n_error=24, n_new_templates=0). Lead signal: rule_openstack_lifecycle_or_error observed=5.000 vs training baseline=0.000. Fired detectors (2): stat_template_jsd, rule_openstack_lifecycle_or_error. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "openstack:openstack_normal1.log:27179",
+              "template_id": 47,
+              "detector": "rule_openstack_lifecycle_or_error",
+              "message": "Error during ComputeManager._run_image_cache_manager_pass"
+            },
+            {
+              "log_id": "openstack:openstack_normal1.log:27180",
+              "template_id": 48,
+              "detector": "rule_openstack_lifecycle_or_error",
+              "message": "Traceback (most recent call last):"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "openstack:openstack:entity:0f079bdd-4117-4f6a-8b49-f3fb720b483c:v1_untuned_rank_avg",
+          "unit_id": "openstack:entity:0f079bdd-4117-4f6a-8b49-f3fb720b483c",
+          "entity_id": "0f079bdd-4117-4f6a-8b49-f3fb720b483c",
+          "service_or_component": "nova-compute:nova.compute.claims",
+          "split": "train",
+          "timestamp": "2017-05-16 06:24:49.086000",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "abnormal_sequence",
+          "rule_override": true,
+          "explanation": "[OPENSTACK | CRITICAL | score=0.995] Unit openstack:entity:0f079bdd-4117-4f6a-8b49-f3fb720b483c flagged as abnormal_sequence (n_logs=12, n_error=0, n_new_templates=0). Lead signal: stat_iqr_duration observed=31879.434 vs training baseline=43.695. Fired detectors (8): stat_zscore_unit_length, stat_iqr_duration, stat_template_jsd, ml_iforest_counts, ml_pca_recon, pattern_rare_transitions, rule_openstack_extreme_latency, rule_openstack_lifecycle_or_error. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "openstack:openstack_normal2.log:1",
+              "template_id": 24,
+              "detector": "stat_iqr_duration",
+              "message": "[instance: 0f079bdd-4117-4f6a-8b49-f3fb720b483c] Took 0.54 seconds to deallocate network for instance."
+            },
+            {
+              "log_id": "openstack:openstack_normal1.log:52286",
+              "template_id": 1,
+              "detector": "stat_iqr_duration",
+              "message": "10.11.10.1 \"GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/0f079bdd-4117-4f6a-8b49-f3fb720b483c HTTP/1.1\" status: 200 len: 1708 time: 0.1990368"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "openstack:openstack:window:2017-05-16T06:25:00:v1_untuned_rank_avg",
+          "unit_id": "openstack:window:2017-05-16T06:25:00",
+          "entity_id": null,
+          "service_or_component": "nova-api:nova.osapi_compute.wsgi.server",
+          "split": "train",
+          "timestamp": "2017-05-16 06:25:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "abnormal_sequence",
+          "rule_override": true,
+          "explanation": "[OPENSTACK | CRITICAL | score=0.995] Unit openstack:window:2017-05-16T06:25:00 flagged as abnormal_sequence (n_logs=10, n_error=2, n_new_templates=0). Lead signal: stat_zscore_unit_length observed=10.000 vs training baseline=474.425. Fired detectors (5): stat_zscore_unit_length, stat_template_jsd, ml_iforest_counts, pattern_rare_transitions, rule_openstack_lifecycle_or_error. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "openstack:openstack_normal1.log:52309",
+              "template_id": 71,
+              "detector": "stat_zscore_unit_length",
+              "message": "Bad response code while validating token: 503"
+            },
+            {
+              "log_id": "openstack:openstack_normal1.log:52311",
+              "template_id": 73,
+              "detector": "stat_zscore_unit_length",
+              "message": "Unable to validate token: Failed to fetch token data from identity server"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "openstack:openstack:window:2017-05-16T16:30:00:v1_untuned_rank_avg",
+          "unit_id": "openstack:window:2017-05-16T16:30:00",
+          "entity_id": null,
+          "service_or_component": "nova-api:nova.osapi_compute.wsgi.server",
+          "split": "train",
+          "timestamp": "2017-05-16 16:30:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "abnormal_sequence",
+          "rule_override": true,
+          "explanation": "[OPENSTACK | CRITICAL | score=0.995] Unit openstack:window:2017-05-16T16:30:00 flagged as abnormal_sequence (n_logs=492, n_error=24, n_new_templates=0). Lead signal: rule_openstack_lifecycle_or_error observed=5.000 vs training baseline=0.000. Fired detectors (2): stat_template_jsd, rule_openstack_lifecycle_or_error. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "openstack:openstack_normal2.log:10142",
+              "template_id": 47,
+              "detector": "rule_openstack_lifecycle_or_error",
+              "message": "Error during ComputeManager._run_image_cache_manager_pass"
+            },
+            {
+              "log_id": "openstack:openstack_normal2.log:10143",
+              "template_id": 48,
+              "detector": "rule_openstack_lifecycle_or_error",
+              "message": "Traceback (most recent call last):"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "openstack:openstack:window:2017-05-16T17:40:00:v1_untuned_rank_avg",
+          "unit_id": "openstack:window:2017-05-16T17:40:00",
+          "entity_id": null,
+          "service_or_component": "nova-api:nova.osapi_compute.wsgi.server",
+          "split": "train",
+          "timestamp": "2017-05-16 17:40:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "abnormal_sequence",
+          "rule_override": true,
+          "explanation": "[OPENSTACK | CRITICAL | score=0.995] Unit openstack:window:2017-05-16T17:40:00 flagged as abnormal_sequence (n_logs=492, n_error=24, n_new_templates=0). Lead signal: rule_openstack_lifecycle_or_error observed=5.000 vs training baseline=0.000. Fired detectors (3): stat_template_jsd, ml_iforest_counts, rule_openstack_lifecycle_or_error. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "openstack:openstack_normal2.log:19714",
+              "template_id": 47,
+              "detector": "rule_openstack_lifecycle_or_error",
+              "message": "Error during ComputeManager._run_image_cache_manager_pass"
+            },
+            {
+              "log_id": "openstack:openstack_normal2.log:19715",
+              "template_id": 48,
+              "detector": "rule_openstack_lifecycle_or_error",
+              "message": "Traceback (most recent call last):"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "openstack:openstack:window:2017-05-16T19:30:00:v1_untuned_rank_avg",
+          "unit_id": "openstack:window:2017-05-16T19:30:00",
+          "entity_id": null,
+          "service_or_component": "nova-api:nova.osapi_compute.wsgi.server",
+          "split": "train",
+          "timestamp": "2017-05-16 19:30:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "abnormal_sequence",
+          "rule_override": true,
+          "explanation": "[OPENSTACK | CRITICAL | score=0.995] Unit openstack:window:2017-05-16T19:30:00 flagged as abnormal_sequence (n_logs=519, n_error=24, n_new_templates=0). Lead signal: rule_openstack_lifecycle_or_error observed=5.000 vs training baseline=0.000. Fired detectors (4): stat_zscore_unit_length, ml_iforest_counts, ml_pca_recon, rule_openstack_lifecycle_or_error. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "openstack:openstack_normal2.log:34809",
+              "template_id": 47,
+              "detector": "rule_openstack_lifecycle_or_error",
+              "message": "Error during ComputeManager._run_image_cache_manager_pass"
+            },
+            {
+              "log_id": "openstack:openstack_normal2.log:34810",
+              "template_id": 48,
+              "detector": "rule_openstack_lifecycle_or_error",
+              "message": "Traceback (most recent call last):"
+            }
+          ]
+        }
+      ],
+      "early_warning_signal_summary": "VM spawn/build latency spikes above the 20.4s baseline (up to 51.6s), prolonged VM lifecycle durations (>44s median), and incomplete VM start-without-spawn sequences signal degraded hypervisor/compute behavior.",
+      "headline_evaluation": {
+        "fusion_mode": "untuned_rank_average",
+        "metric_scope": "OpenStack test VM instances (n=4 injected positives, weak overall)",
+        "pr_auc": 0.2667,
+        "injected_ranks": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "coarse_file_separation": {
+          "val_normal2_holdout_mean_score": 0.3571,
+          "test_abnormal_file_mean_score": 0.3396,
+          "val_normal2_alert_rate": 0.0128,
+          "test_abnormal_alert_rate": 0.0176
+        }
+      },
+      "caveats": [
+        "Only 4 positive labelled anomalous VM instances exist in anomaly_labels.txt; instance metrics have very wide statistical uncertainty and must be read alongside individual anomaly ranks and manual top-20 review.",
+        "Source filename, logrecord date, and absolute date were excluded from all models to prevent date leakage (abnormal=2017-05-14 vs normal=2017-05-16/17).",
+        "Fusion weights are untuned equal rank-average (no validation tuning on only 4 positives)."
+      ]
+    },
+    "apache": {
+      "exploration": {
+        "dataset": "apache",
+        "total_logs": 56482,
+        "parse_success_rate": 1.0,
+        "strict_header_parse_rate": 0.920718,
+        "time_range": {
+          "min": "2005-06-09T06:07:04",
+          "max": "2006-02-28T03:49:01"
+        },
+        "template_count": 30,
+        "service_cardinality": 1,
+        "top_services": [
+          [
+            "httpd",
+            56482
+          ]
+        ],
+        "level_counts": {
+          "ERROR": 38081,
+          "INFO": 13755,
+          "NONE": 4478,
+          "WARN": 168
+        },
+        "primary_unit": "time_window",
+        "data_quality_findings": [
+          "100.0% coverage across 56,482 lines (92.07% strict header + 4,478 headerless 'script not found or unable to stat' lines preserved via timestamp inheritance).",
+          "No ground-truth labels exist; evaluated with untuned equal rank-average, manual top-20 review, and explicitly labelled synthetic sanity checks."
+        ],
+        "top_templates": [
+          {
+            "rank": 1,
+            "template_id": 15,
+            "count": 20861,
+            "count_train": 20861,
+            "share": 0.36934,
+            "template": "<CLIENT> File does not exist: <*>"
+          },
+          {
+            "rank": 2,
+            "template_id": 14,
+            "count": 6745,
+            "count_train": 6745,
+            "share": 0.11942,
+            "template": "<CLIENT> Directory index forbidden by rule: <PATH>"
+          },
+          {
+            "rank": 3,
+            "template_id": 11,
+            "count": 6335,
+            "count_train": 6335,
+            "share": 0.11216,
+            "template": "jk2_init() Found child <NUM> in scoreboard slot <NUM>"
+          },
+          {
+            "rank": 4,
+            "template_id": 12,
+            "count": 5708,
+            "count_train": 5708,
+            "share": 0.10106,
+            "template": "workerEnv.init() ok <PATH>"
+          },
+          {
+            "rank": 5,
+            "template_id": 24,
+            "count": 4478,
+            "count_train": 4478,
+            "share": 0.07928,
+            "template": "script not found or unable to stat"
+          }
+        ]
+      },
+      "key_events": {
+        "original_severity_errors": {
+          "label": "Original Severity: ERROR / CRITICAL",
+          "total_events": 38081,
+          "template_count": null,
+          "note": "From native log severity.",
+          "top_examples": []
+        },
+        "original_severity_warnings": {
+          "label": "Original Severity: WARN",
+          "total_events": 168,
+          "template_count": null,
+          "note": "From native log severity.",
+          "top_examples": []
+        },
+        "errors_and_exceptions": {
+          "label": "Errors & Exceptions",
+          "total_events": 13566,
+          "template_count": 10,
+          "top_examples": [
+            {
+              "template_id": 24,
+              "count": 4478,
+              "template": "script not found or unable to stat"
+            },
+            {
+              "template_id": 22,
+              "count": 4349,
+              "template": "mod_jk child workerEnv in error state <NUM>"
+            },
+            {
+              "template_id": 18,
+              "count": 3301,
+              "template": "<CLIENT> script not found or unable to stat: <PATH>"
+            }
+          ]
+        },
+        "restarts_and_lifecycle": {
+          "label": "Restarts & Lifecycle Events",
+          "total_events": 14555,
+          "template_count": 6,
+          "top_examples": [
+            {
+              "template_id": 11,
+              "count": 6335,
+              "template": "jk2_init() Found child <NUM> in scoreboard slot <NUM>"
+            },
+            {
+              "template_id": 12,
+              "count": 5708,
+              "template": "workerEnv.init() ok <PATH>"
+            },
+            {
+              "template_id": 19,
+              "count": 1336,
+              "template": "mod_jk2 Shutting down"
+            }
+          ]
+        },
+        "slow_requests_and_latency": {
+          "label": "Slow Requests & Latency",
+          "total_events": 0,
+          "template_count": 0,
+          "top_examples": []
+        },
+        "timeouts_and_interruptions": {
+          "label": "Timeouts & Interruptions",
+          "total_events": 0,
+          "template_count": 0,
+          "top_examples": []
+        },
+        "resource_and_memory": {
+          "label": "Resource & Memory Events",
+          "total_events": 0,
+          "template_count": 0,
+          "top_examples": []
+        },
+        "security_and_auth": {
+          "label": "Security & Authentication",
+          "total_events": 6746,
+          "template_count": 2,
+          "top_examples": [
+            {
+              "template_id": 14,
+              "count": 6745,
+              "template": "<CLIENT> Directory index forbidden by rule: <PATH>"
+            },
+            {
+              "template_id": 28,
+              "count": 1,
+              "template": "<CLIENT> mod_security: Access denied with code 403. Error reading POST data, error_code=<NUM> [hostname \"<IP>\"] [uri \"/xmlrpc.php\"]"
+            }
+          ]
+        }
+      },
+      "baseline_metrics": {
+        "bucket_seconds": 3600,
+        "n_buckets": 3449,
+        "log_volume_per_bucket": {
+          "median": 2.0,
+          "q25": 1.0,
+          "q75": 4.0,
+          "p99": 290.52,
+          "max": 1359.0,
+          "burst_threshold": 290.52
+        },
+        "error_rate_per_bucket": {
+          "available": true,
+          "mean": 0.9247,
+          "p95": 1.0,
+          "max": 1.0,
+          "note": "Fraction of ERROR lines per bucket."
+        },
+        "warn_rate_per_bucket": {
+          "available": true,
+          "mean": 0.0005,
+          "p95": 0.0,
+          "max": 0.5217
+        },
+        "response_time_or_numeric_metric": {
+          "available": false,
+          "metric_name": null,
+          "unit": null,
+          "note": "Raw APACHE logs do not contain numeric response-time or CPU/memory telemetry columns."
+        },
+        "unit_duration_seconds": {
+          "available": true,
+          "unit": "seconds",
+          "median": 3600.0,
+          "p95": 3600.0,
+          "max": 3600.0,
+          "note": "Fixed 1-hour aggregation window."
+        },
+        "early_warning_bursts_count": 10
+      },
+      "affected_services": [
+        {
+          "service_or_component": "httpd",
+          "flagged_anomalies": 241,
+          "share_pct": 100.0,
+          "critical_count": 191,
+          "high_count": 50,
+          "max_score": 0.995,
+          "top_category": "repeated_failure"
+        }
+      ],
+      "top_anomalies": [
+        {
+          "anomaly_id": "apache:apache:window:2006-01-26T12:00:00:v1_untuned_rank_avg",
+          "unit_id": "apache:window:2006-01-26T12:00:00",
+          "entity_id": null,
+          "service_or_component": "httpd",
+          "split": "test",
+          "timestamp": "2006-01-26 12:00:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "repeated_failure",
+          "rule_override": true,
+          "explanation": "[APACHE | CRITICAL | score=0.995] Unit apache:window:2006-01-26T12:00:00 flagged as repeated_failure (n_logs=115, n_error=9, n_new_templates=0). Lead signal: ml_iforest_counts observed=0.301 vs training baseline=-0.197. Fired detectors (5): stat_iqr_volume, stat_template_jsd, ml_iforest_counts, pattern_rare_template_burst, rule_apache_worker_fault. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "apache:Apache.log:43662",
+              "template_id": 6,
+              "detector": "ml_iforest_counts",
+              "message": "env.createBean2(): Factory error creating channel.jni:jni ( channel.jni, jni)"
+            },
+            {
+              "log_id": "apache:Apache.log:43663",
+              "template_id": 7,
+              "detector": "ml_iforest_counts",
+              "message": "config.update(): Can't create channel.jni:jni"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "apache:apache:window:2006-02-20T04:00:00:v1_untuned_rank_avg",
+          "unit_id": "apache:window:2006-02-20T04:00:00",
+          "entity_id": null,
+          "service_or_component": "httpd",
+          "split": "test",
+          "timestamp": "2006-02-20 04:00:00",
+          "anomaly_score": 0.8672,
+          "risk_level": "high",
+          "anomaly_category": "frequency_spike",
+          "rule_override": false,
+          "explanation": "[APACHE | HIGH | score=0.867] Unit apache:window:2006-02-20T04:00:00 flagged as frequency_spike (n_logs=214, n_error=130, n_new_templates=0). Lead signal: stat_iqr_volume observed=214.000 vs training baseline=1.000. Fired detectors (5): stat_iqr_volume, stat_zscore_error_count, ml_iforest_counts, pattern_rare_template_burst, rule_apache_error_burst.",
+          "evidence_snippets": [
+            {
+              "log_id": "apache:Apache.log:52804",
+              "template_id": 15,
+              "detector": "stat_iqr_volume",
+              "message": "[client 222.66.5.9] File does not exist: /var/www/html/awstats/awstats.pl"
+            },
+            {
+              "log_id": "apache:Apache.log:52805",
+              "template_id": 15,
+              "detector": "stat_iqr_volume",
+              "message": "[client 222.66.5.9] File does not exist: /var/www/html/awstats/awstats.pl"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "apache:apache:window:2006-01-24T20:00:00:v1_untuned_rank_avg",
+          "unit_id": "apache:window:2006-01-24T20:00:00",
+          "entity_id": null,
+          "service_or_component": "httpd",
+          "split": "test",
+          "timestamp": "2006-01-24 20:00:00",
+          "anomaly_score": 0.8666,
+          "risk_level": "high",
+          "anomaly_category": "frequency_spike",
+          "rule_override": false,
+          "explanation": "[APACHE | HIGH | score=0.867] Unit apache:window:2006-01-24T20:00:00 flagged as frequency_spike (n_logs=203, n_error=84, n_new_templates=0). Lead signal: stat_iqr_volume observed=203.000 vs training baseline=1.000. Fired detectors (6): stat_iqr_volume, stat_zscore_error_count, stat_template_jsd, ml_iforest_counts, pattern_rare_template_burst, rule_apache_error_burst.",
+          "evidence_snippets": [
+            {
+              "log_id": "apache:Apache.log:42513",
+              "template_id": 16,
+              "detector": "stat_iqr_volume",
+              "message": "jk2_init() Can't find child 452 in scoreboard"
+            },
+            {
+              "log_id": "apache:Apache.log:42515",
+              "template_id": 13,
+              "detector": "stat_iqr_volume",
+              "message": "mod_jk child init 1 -2"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "apache:apache:window:2006-02-20T05:00:00:v1_untuned_rank_avg",
+          "unit_id": "apache:window:2006-02-20T05:00:00",
+          "entity_id": null,
+          "service_or_component": "httpd",
+          "split": "test",
+          "timestamp": "2006-02-20 05:00:00",
+          "anomaly_score": 0.8654,
+          "risk_level": "high",
+          "anomaly_category": "frequency_spike",
+          "rule_override": false,
+          "explanation": "[APACHE | HIGH | score=0.865] Unit apache:window:2006-02-20T05:00:00 flagged as frequency_spike (n_logs=187, n_error=41, n_new_templates=0). Lead signal: pattern_rare_template_burst observed=26.590 vs training baseline=0.096. Fired detectors (5): stat_iqr_volume, stat_zscore_error_count, stat_template_jsd, ml_iforest_counts, pattern_rare_template_burst.",
+          "evidence_snippets": [
+            {
+              "log_id": "apache:Apache.log:53018",
+              "template_id": 16,
+              "detector": "pattern_rare_template_burst",
+              "message": "jk2_init() Can't find child 5533 in scoreboard"
+            },
+            {
+              "log_id": "apache:Apache.log:53019",
+              "template_id": 16,
+              "detector": "pattern_rare_template_burst",
+              "message": "jk2_init() Can't find child 5534 in scoreboard"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "apache:apache:window:2006-02-10T07:00:00:v1_untuned_rank_avg",
+          "unit_id": "apache:window:2006-02-10T07:00:00",
+          "entity_id": null,
+          "service_or_component": "httpd",
+          "split": "test",
+          "timestamp": "2006-02-10 07:00:00",
+          "anomaly_score": 0.861,
+          "risk_level": "high",
+          "anomaly_category": "frequency_spike",
+          "rule_override": false,
+          "explanation": "[APACHE | HIGH | score=0.861] Unit apache:window:2006-02-10T07:00:00 flagged as frequency_spike (n_logs=210, n_error=150, n_new_templates=0). Lead signal: pattern_rare_template_burst observed=29.423 vs training baseline=0.096. Fired detectors (5): stat_rolling_zscore_volume, stat_iqr_volume, stat_zscore_error_count, pattern_rare_template_burst, rule_apache_error_burst.",
+          "evidence_snippets": [
+            {
+              "log_id": "apache:Apache.log:47231",
+              "template_id": 15,
+              "detector": "pattern_rare_template_burst",
+              "message": "[client 66.132.131.11] File does not exist: /var/www/html/mambo"
+            },
+            {
+              "log_id": "apache:Apache.log:47232",
+              "template_id": 15,
+              "detector": "pattern_rare_template_burst",
+              "message": "[client 66.132.131.11] File does not exist: /var/www/html/mambo"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "apache:apache:window:2006-02-26T21:00:00:v1_untuned_rank_avg",
+          "unit_id": "apache:window:2006-02-26T21:00:00",
+          "entity_id": null,
+          "service_or_component": "httpd",
+          "split": "test",
+          "timestamp": "2006-02-26 21:00:00",
+          "anomaly_score": 0.8595,
+          "risk_level": "high",
+          "anomaly_category": "frequency_spike",
+          "rule_override": false,
+          "explanation": "[APACHE | HIGH | score=0.860] Unit apache:window:2006-02-26T21:00:00 flagged as frequency_spike (n_logs=200, n_error=168, n_new_templates=0). Lead signal: stat_rolling_zscore_volume observed=200.000 vs training baseline=6.248. Fired detectors (5): stat_rolling_zscore_volume, stat_iqr_volume, stat_zscore_error_count, pattern_rare_template_burst, rule_apache_error_burst.",
+          "evidence_snippets": [
+            {
+              "log_id": "apache:Apache.log:55951",
+              "template_id": 15,
+              "detector": "stat_rolling_zscore_volume",
+              "message": "[client 194.90.30.83] File does not exist: /var/www/html/mambo"
+            },
+            {
+              "log_id": "apache:Apache.log:55952",
+              "template_id": 15,
+              "detector": "stat_rolling_zscore_volume",
+              "message": "[client 194.90.30.83] File does not exist: /var/www/html/mambo"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "apache:apache:window:2006-02-19T13:00:00:v1_untuned_rank_avg",
+          "unit_id": "apache:window:2006-02-19T13:00:00",
+          "entity_id": null,
+          "service_or_component": "httpd",
+          "split": "test",
+          "timestamp": "2006-02-19 13:00:00",
+          "anomaly_score": 0.8593,
+          "risk_level": "high",
+          "anomaly_category": "frequency_spike",
+          "rule_override": false,
+          "explanation": "[APACHE | HIGH | score=0.859] Unit apache:window:2006-02-19T13:00:00 flagged as frequency_spike (n_logs=179, n_error=144, n_new_templates=0). Lead signal: stat_rolling_zscore_volume observed=179.000 vs training baseline=6.248. Fired detectors (5): stat_rolling_zscore_volume, stat_iqr_volume, stat_zscore_error_count, pattern_rare_template_burst, rule_apache_error_burst.",
+          "evidence_snippets": [
+            {
+              "log_id": "apache:Apache.log:52283",
+              "template_id": 15,
+              "detector": "stat_rolling_zscore_volume",
+              "message": "[client 62.94.206.86] File does not exist: /var/www/html/mambo"
+            },
+            {
+              "log_id": "apache:Apache.log:52284",
+              "template_id": 15,
+              "detector": "stat_rolling_zscore_volume",
+              "message": "[client 62.94.206.86] File does not exist: /var/www/html/mambo"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "apache:apache:window:2006-02-27T05:00:00:v1_untuned_rank_avg",
+          "unit_id": "apache:window:2006-02-27T05:00:00",
+          "entity_id": null,
+          "service_or_component": "httpd",
+          "split": "test",
+          "timestamp": "2006-02-27 05:00:00",
+          "anomaly_score": 0.859,
+          "risk_level": "high",
+          "anomaly_category": "frequency_spike",
+          "rule_override": false,
+          "explanation": "[APACHE | HIGH | score=0.859] Unit apache:window:2006-02-27T05:00:00 flagged as frequency_spike (n_logs=217, n_error=169, n_new_templates=0). Lead signal: pattern_rare_template_burst observed=27.855 vs training baseline=0.096. Fired detectors (5): stat_rolling_zscore_volume, stat_iqr_volume, stat_zscore_error_count, pattern_rare_template_burst, rule_apache_error_burst.",
+          "evidence_snippets": [
+            {
+              "log_id": "apache:Apache.log:56246",
+              "template_id": 15,
+              "detector": "pattern_rare_template_burst",
+              "message": "[client 212.34.140.103] File does not exist: /var/www/html/mambo"
+            },
+            {
+              "log_id": "apache:Apache.log:56247",
+              "template_id": 15,
+              "detector": "pattern_rare_template_burst",
+              "message": "[client 212.34.140.103] File does not exist: /var/www/html/mambo"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "apache:apache:window:2006-02-12T04:00:00:v1_untuned_rank_avg",
+          "unit_id": "apache:window:2006-02-12T04:00:00",
+          "entity_id": null,
+          "service_or_component": "httpd",
+          "split": "test",
+          "timestamp": "2006-02-12 04:00:00",
+          "anomaly_score": 0.8559,
+          "risk_level": "high",
+          "anomaly_category": "frequency_spike",
+          "rule_override": false,
+          "explanation": "[APACHE | HIGH | score=0.856] Unit apache:window:2006-02-12T04:00:00 flagged as frequency_spike (n_logs=123, n_error=78, n_new_templates=0). Lead signal: pattern_rare_template_burst observed=27.403 vs training baseline=0.096. Fired detectors (4): stat_iqr_volume, stat_zscore_error_count, pattern_rare_template_burst, rule_apache_error_burst.",
+          "evidence_snippets": [
+            {
+              "log_id": "apache:Apache.log:48948",
+              "template_id": 15,
+              "detector": "pattern_rare_template_burst",
+              "message": "[client 81.245.141.174] File does not exist: /var/www/html/mambo"
+            },
+            {
+              "log_id": "apache:Apache.log:48949",
+              "template_id": 15,
+              "detector": "pattern_rare_template_burst",
+              "message": "[client 81.245.141.174] File does not exist: /var/www/html/mambo"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "apache:apache:window:2006-01-22T04:00:00:v1_untuned_rank_avg",
+          "unit_id": "apache:window:2006-01-22T04:00:00",
+          "entity_id": null,
+          "service_or_component": "httpd",
+          "split": "test",
+          "timestamp": "2006-01-22 04:00:00",
+          "anomaly_score": 0.8552,
+          "risk_level": "high",
+          "anomaly_category": "frequency_spike",
+          "rule_override": false,
+          "explanation": "[APACHE | HIGH | score=0.855] Unit apache:window:2006-01-22T04:00:00 flagged as frequency_spike (n_logs=60, n_error=23, n_new_templates=0). Lead signal: rule_apache_worker_fault observed=5.000 vs training baseline=5.000. Fired detectors (4): stat_iqr_volume, stat_template_jsd, ml_iforest_counts, pattern_rare_template_burst.",
+          "evidence_snippets": [
+            {
+              "log_id": "apache:Apache.log:40544",
+              "template_id": 6,
+              "detector": "rule_apache_worker_fault",
+              "message": "env.createBean2(): Factory error creating channel.jni:jni ( channel.jni, jni)"
+            },
+            {
+              "log_id": "apache:Apache.log:40545",
+              "template_id": 7,
+              "detector": "rule_apache_worker_fault",
+              "message": "config.update(): Can't create channel.jni:jni"
+            }
+          ]
+        }
+      ],
+      "early_warning_signal_summary": "Bursts of mod_jk child workerEnv error states, worker SIGTERM restart waves, and sudden 300x-680x hourly volume spikes above the median (e.g., Nov 2005 mod_jk storms and Jul 2005 404 floods) indicate service degradation.",
+      "headline_evaluation": {
+        "fusion_mode": "untuned_rank_average",
+        "metric_scope": "Unlabelled proxy evaluation (no accuracy claims)",
+        "synthetic_injection": {
+          "label": "SYNTHETIC_SANITY_CHECK_NOT_REAL_GROUND_TRUTH",
+          "n_injected_units": 20,
+          "operating_threshold": 0.85,
+          "volume_burst_5x_p99_recovery_rate": 1.0,
+          "unseen_template_injection_recovery_rate": 1.0,
+          "caveat": "Synthetic injections verify detector sensitivity to planted bursts/unseen templates only; they do not measure real incident precision/recall."
+        }
+      },
+      "caveats": [
+        "No ground-truth anomaly labels exist; cannot claim precision/recall or accuracy.",
+        "Fusion weights are untuned equal rank-average across available detector families.",
+        "Synthetic injection tests validate detector responsiveness to planted bursts/unseen templates only, not real incident accuracy."
+      ]
+    },
+    "linux": {
+      "exploration": {
+        "dataset": "linux",
+        "total_logs": 25567,
+        "parse_success_rate": 1.0,
+        "strict_header_parse_rate": 1.0,
+        "time_range": {
+          "min": "2005-06-09T06:06:17",
+          "max": "2006-02-28T04:48:54"
+        },
+        "template_count": 324,
+        "service_cardinality": 73,
+        "top_services": [
+          [
+            "kernel",
+            13670
+          ],
+          [
+            "sshd(pam_unix)",
+            4996
+          ],
+          [
+            "ftpd",
+            3453
+          ],
+          [
+            "su(pam_unix)",
+            944
+          ],
+          [
+            "udev",
+            484
+          ],
+          [
+            "named",
+            320
+          ],
+          [
+            "logrotate",
+            231
+          ],
+          [
+            "telnetd",
+            179
+          ]
+        ],
+        "level_counts": {
+          "NONE": 25567
+        },
+        "primary_unit": "time_window",
+        "data_quality_findings": [
+          "100.0% parse success across 25,567 lines after handling optional component headers.",
+          "Corrected chrooted named[PID] UTC offset (-4h EDT / -5h EST), eliminating 84 artificial backward timestamp jumps (>60s) down to 0.",
+          "Syslog carries no native severity field (severity_source=none); error rates are intentionally omitted rather than invented."
+        ],
+        "top_templates": [
+          {
+            "rank": 1,
+            "template_id": 287,
+            "count": 10404,
+            "count_train": 10404,
+            "share": 0.40693,
+            "template": "Out of Memory: Killed process <NUM> <*>"
+          },
+          {
+            "rank": 2,
+            "template_id": 211,
+            "count": 3357,
+            "count_train": 3357,
+            "share": 0.1313,
+            "template": "connection from <IP> <*> at <*> <*> <NUM> <NUM>:<NUM>:<NUM> <NUM>"
+          },
+          {
+            "rank": 3,
+            "template_id": 212,
+            "count": 2879,
+            "count_train": 2879,
+            "share": 0.11261,
+            "template": "authentication failure; <*> <UID> <UID> <*> ruser= <*> <USER>"
+          },
+          {
+            "rank": 4,
+            "template_id": 291,
+            "count": 1094,
+            "count_train": 1094,
+            "share": 0.04279,
+            "template": "[<<HEX>>] <*>"
+          },
+          {
+            "rank": 5,
+            "template_id": 209,
+            "count": 1043,
+            "count_train": 1043,
+            "share": 0.04079,
+            "template": "check pass; user unknown"
+          }
+        ]
+      },
+      "key_events": {
+        "original_severity_errors": {
+          "label": "Original Severity: ERROR / CRITICAL",
+          "total_events": 0,
+          "template_count": null,
+          "note": "Linux syslog has no native severity column.",
+          "top_examples": []
+        },
+        "original_severity_warnings": {
+          "label": "Original Severity: WARN",
+          "total_events": 0,
+          "template_count": null,
+          "note": "Linux syslog has no native severity column.",
+          "top_examples": []
+        },
+        "errors_and_exceptions": {
+          "label": "Errors & Exceptions",
+          "total_events": 4534,
+          "template_count": 26,
+          "top_examples": [
+            {
+              "template_id": 212,
+              "count": 2879,
+              "template": "authentication failure; <*> <UID> <UID> <*> ruser= <*> <USER>"
+            },
+            {
+              "template_id": 210,
+              "count": 1043,
+              "template": "authentication failure; <*> <UID> <UID> <TTY> ruser= <*>"
+            },
+            {
+              "template_id": 206,
+              "count": 231,
+              "template": "ALERT exited abnormally with [<NUM>]"
+            }
+          ]
+        },
+        "restarts_and_lifecycle": {
+          "label": "Restarts & Lifecycle Events",
+          "total_events": 145,
+          "template_count": 16,
+          "top_examples": [
+            {
+              "template_id": 1,
+              "count": 42,
+              "template": "restart."
+            },
+            {
+              "template_id": 239,
+              "count": 15,
+              "template": "<SVC> shutdown failed"
+            },
+            {
+              "template_id": 3,
+              "count": 9,
+              "template": "klogd 1.4.1, log source = <PATH> started."
+            }
+          ]
+        },
+        "slow_requests_and_latency": {
+          "label": "Slow Requests & Latency",
+          "total_events": 8,
+          "template_count": 1,
+          "top_examples": [
+            {
+              "template_id": 27,
+              "count": 8,
+              "template": "Calibrating delay loop... <NUM> BogoMIPS"
+            }
+          ]
+        },
+        "timeouts_and_interruptions": {
+          "label": "Timeouts & Interruptions",
+          "total_events": 141,
+          "template_count": 8,
+          "top_examples": [
+            {
+              "template_id": 300,
+              "count": 57,
+              "template": "ttloop: read: Connection timed out"
+            },
+            {
+              "template_id": 216,
+              "count": 36,
+              "template": "User unknown timed out after <NUM> seconds at <*> <*> <NUM> <NUM>:<NUM>:<NUM> <NUM>"
+            },
+            {
+              "template_id": 225,
+              "count": 18,
+              "template": "warning: can't get client address: Connection reset by peer"
+            }
+          ]
+        },
+        "resource_and_memory": {
+          "label": "Resource & Memory Events",
+          "total_events": 10484,
+          "template_count": 11,
+          "top_examples": [
+            {
+              "template_id": 287,
+              "count": 10404,
+              "template": "Out of Memory: Killed process <NUM> <*>"
+            },
+            {
+              "template_id": 26,
+              "count": 8,
+              "template": "Memory: 125312k/129720k available (1540k kernel code, 3860k reserved, 599k data, 144k init, 0k highmem)"
+            },
+            {
+              "template_id": 66,
+              "count": 8,
+              "template": "Total HugeTLB memory allocated, <NUM>"
+            }
+          ]
+        },
+        "security_and_auth": {
+          "label": "Security & Authentication",
+          "total_events": 5194,
+          "template_count": 16,
+          "top_examples": [
+            {
+              "template_id": 212,
+              "count": 2879,
+              "template": "authentication failure; <*> <UID> <UID> <*> ruser= <*> <USER>"
+            },
+            {
+              "template_id": 209,
+              "count": 1043,
+              "template": "check pass; user unknown"
+            },
+            {
+              "template_id": 210,
+              "count": 1043,
+              "template": "authentication failure; <*> <UID> <UID> <TTY> ruser= <*>"
+            }
+          ]
+        }
+      },
+      "baseline_metrics": {
+        "bucket_seconds": 3600,
+        "n_buckets": 1118,
+        "log_volume_per_bucket": {
+          "median": 10.0,
+          "q25": 5.0,
+          "q75": 23.0,
+          "p99": 238.13,
+          "max": 744.0,
+          "burst_threshold": 238.13
+        },
+        "error_rate_per_bucket": {
+          "available": false,
+          "mean": null,
+          "p95": null,
+          "max": null,
+          "note": "Linux syslog has no native severity column."
+        },
+        "warn_rate_per_bucket": {
+          "available": false,
+          "mean": null,
+          "p95": null,
+          "max": null
+        },
+        "response_time_or_numeric_metric": {
+          "available": false,
+          "metric_name": null,
+          "unit": null,
+          "note": "Raw LINUX logs do not contain numeric response-time or CPU/memory telemetry columns."
+        },
+        "unit_duration_seconds": {
+          "available": true,
+          "unit": "seconds",
+          "median": 3600.0,
+          "p95": 3600.0,
+          "max": 3600.0,
+          "note": "Fixed 1-hour aggregation window."
+        },
+        "early_warning_bursts_count": 10
+      },
+      "affected_services": [
+        {
+          "service_or_component": "sshd(pam_unix)",
+          "flagged_anomalies": 9,
+          "share_pct": 50.0,
+          "critical_count": 9,
+          "high_count": 0,
+          "max_score": 0.995,
+          "top_category": "security_pattern"
+        },
+        {
+          "service_or_component": "rpc.statd",
+          "flagged_anomalies": 5,
+          "share_pct": 27.78,
+          "critical_count": 5,
+          "high_count": 0,
+          "max_score": 0.995,
+          "top_category": "security_pattern"
+        },
+        {
+          "service_or_component": "kernel",
+          "flagged_anomalies": 3,
+          "share_pct": 16.67,
+          "critical_count": 1,
+          "high_count": 2,
+          "max_score": 0.995,
+          "top_category": "unseen_pattern"
+        },
+        {
+          "service_or_component": "ftpd",
+          "flagged_anomalies": 1,
+          "share_pct": 5.56,
+          "critical_count": 1,
+          "high_count": 0,
+          "max_score": 0.995,
+          "top_category": "security_pattern"
+        }
+      ],
+      "top_anomalies": [
+        {
+          "anomaly_id": "linux:linux:window:2006-01-13T17:00:00:v1_untuned_rank_avg",
+          "unit_id": "linux:window:2006-01-13T17:00:00",
+          "entity_id": null,
+          "service_or_component": "sshd(pam_unix)",
+          "split": "test",
+          "timestamp": "2006-01-13 17:00:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "security_pattern",
+          "rule_override": true,
+          "explanation": "[LINUX | CRITICAL | score=0.995] Unit linux:window:2006-01-13T17:00:00 flagged as security_pattern (n_logs=44, n_error=0, n_new_templates=0). Lead signal: rule_linux_auth_security observed=44.000 vs training baseline=43.860. Fired detectors (1): rule_linux_auth_security. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "linux:Linux.log:22353",
+              "template_id": 210,
+              "detector": "rule_linux_auth_security",
+              "message": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=219.72.254.36 "
+            },
+            {
+              "log_id": "linux:Linux.log:22355",
+              "template_id": 210,
+              "detector": "rule_linux_auth_security",
+              "message": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=219.72.254.36 "
+            }
+          ]
+        },
+        {
+          "anomaly_id": "linux:linux:window:2006-01-16T04:00:00:v1_untuned_rank_avg",
+          "unit_id": "linux:window:2006-01-16T04:00:00",
+          "entity_id": null,
+          "service_or_component": "sshd(pam_unix)",
+          "split": "test",
+          "timestamp": "2006-01-16 04:00:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "security_pattern",
+          "rule_override": true,
+          "explanation": "[LINUX | CRITICAL | score=0.995] Unit linux:window:2006-01-16T04:00:00 flagged as security_pattern (n_logs=85, n_error=0, n_new_templates=0). Lead signal: rule_linux_auth_security observed=80.000 vs training baseline=43.860. Fired detectors (2): stat_rolling_zscore_volume, rule_linux_auth_security. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "linux:Linux.log:22606",
+              "template_id": 210,
+              "detector": "rule_linux_auth_security",
+              "message": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=212-41-230-229.hebragasse.xdsl-line.inode.at "
+            },
+            {
+              "log_id": "linux:Linux.log:22608",
+              "template_id": 210,
+              "detector": "rule_linux_auth_security",
+              "message": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=212-41-230-229.hebragasse.xdsl-line.inode.at "
+            }
+          ]
+        },
+        {
+          "anomaly_id": "linux:linux:window:2006-01-19T08:00:00:v1_untuned_rank_avg",
+          "unit_id": "linux:window:2006-01-19T08:00:00",
+          "entity_id": null,
+          "service_or_component": "rpc.statd",
+          "split": "test",
+          "timestamp": "2006-01-19 08:00:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "security_pattern",
+          "rule_override": true,
+          "explanation": "[LINUX | CRITICAL | score=0.995] Unit linux:window:2006-01-19T08:00:00 flagged as security_pattern (n_logs=3, n_error=0, n_new_templates=0). Lead signal: rule_linux_auth_security observed=3.000 vs training baseline=43.860. Fired detectors (2): stat_template_jsd, rule_linux_auth_security. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "linux:Linux.log:22911",
+              "template_id": 215,
+              "detector": "rule_linux_auth_security",
+              "message": "gethostbyname error for ^X\ufffd\ufffd\ufffd^X\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd%8x%8x%8x%8x%8x%8x%8x%8x%8x%62716x%hn%51859x%hn\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\"
+            },
+            {
+              "log_id": "linux:Linux.log:22912",
+              "template_id": 215,
+              "detector": "rule_linux_auth_security",
+              "message": "gethostbyname error for ^X\ufffd\ufffd\ufffd^X\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd%8x%8x%8x%8x%8x%8x%8x%8x%8x%62716x%hn%51859x%hn\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "linux:linux:window:2006-01-24T10:00:00:v1_untuned_rank_avg",
+          "unit_id": "linux:window:2006-01-24T10:00:00",
+          "entity_id": null,
+          "service_or_component": "rpc.statd",
+          "split": "test",
+          "timestamp": "2006-01-24 10:00:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "security_pattern",
+          "rule_override": true,
+          "explanation": "[LINUX | CRITICAL | score=0.995] Unit linux:window:2006-01-24T10:00:00 flagged as security_pattern (n_logs=5, n_error=0, n_new_templates=0). Lead signal: rule_linux_auth_security observed=5.000 vs training baseline=43.860. Fired detectors (2): stat_template_jsd, rule_linux_auth_security. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "linux:Linux.log:23316",
+              "template_id": 215,
+              "detector": "rule_linux_auth_security",
+              "message": "gethostbyname error for ^X\ufffd\ufffd\ufffd^X\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd%8x%8x%8x%8x%8x%8x%8x%8x%8x%62716x%hn%51859x%hn\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\"
+            },
+            {
+              "log_id": "linux:Linux.log:23317",
+              "template_id": 215,
+              "detector": "rule_linux_auth_security",
+              "message": "gethostbyname error for ^X\ufffd\ufffd\ufffd^X\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd%8x%8x%8x%8x%8x%8x%8x%8x%8x%62716x%hn%51859x%hn\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "linux:linux:window:2005-06-13T11:00:00:v1_untuned_rank_avg",
+          "unit_id": "linux:window:2005-06-13T11:00:00",
+          "entity_id": null,
+          "service_or_component": "rpc.statd",
+          "split": "train",
+          "timestamp": "2005-06-13 11:00:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "security_pattern",
+          "rule_override": true,
+          "explanation": "[LINUX | CRITICAL | score=0.995] Unit linux:window:2005-06-13T11:00:00 flagged as security_pattern (n_logs=6, n_error=0, n_new_templates=0). Lead signal: rule_linux_auth_security observed=6.000 vs training baseline=43.860. Fired detectors (2): stat_template_jsd, rule_linux_auth_security. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "linux:Linux.log:868",
+              "template_id": 215,
+              "detector": "rule_linux_auth_security",
+              "message": "gethostbyname error for ^X\ufffd\ufffd\ufffd^X\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd%8x%8x%8x%8x%8x%8x%8x%8x%8x%62716x%hn%51859x%hn\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\"
+            },
+            {
+              "log_id": "linux:Linux.log:869",
+              "template_id": 215,
+              "detector": "rule_linux_auth_security",
+              "message": "gethostbyname error for ^X\ufffd\ufffd\ufffd^X\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd%8x%8x%8x%8x%8x%8x%8x%8x%8x%62716x%hn%51859x%hn\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "linux:linux:window:2005-06-25T09:00:00:v1_untuned_rank_avg",
+          "unit_id": "linux:window:2005-06-25T09:00:00",
+          "entity_id": null,
+          "service_or_component": "ftpd",
+          "split": "train",
+          "timestamp": "2005-06-25 09:00:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "security_pattern",
+          "rule_override": true,
+          "explanation": "[LINUX | CRITICAL | score=0.995] Unit linux:window:2005-06-25T09:00:00 flagged as security_pattern (n_logs=19, n_error=0, n_new_templates=0). Lead signal: rule_linux_auth_security observed=1.000 vs training baseline=43.860. Fired detectors (1): rule_linux_auth_security. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "linux:Linux.log:1339",
+              "template_id": 215,
+              "detector": "rule_linux_auth_security",
+              "message": "gethostbyname error for ^X\ufffd\ufffd\ufffd^X\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd%8x%8x%8x%8x%8x%8x%8x%8x%8x%62716x%hn%51859x%hn\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\"
+            },
+            {
+              "log_id": "linux:Linux.log:1340",
+              "template_id": 211,
+              "detector": "rule_linux_auth_security",
+              "message": "connection from 210.118.170.95 () at Sat Jun 25 09:20:24 2005 "
+            }
+          ]
+        },
+        {
+          "anomaly_id": "linux:linux:window:2005-07-10T16:00:00:v1_untuned_rank_avg",
+          "unit_id": "linux:window:2005-07-10T16:00:00",
+          "entity_id": null,
+          "service_or_component": "sshd(pam_unix)",
+          "split": "train",
+          "timestamp": "2005-07-10 16:00:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "security_pattern",
+          "rule_override": true,
+          "explanation": "[LINUX | CRITICAL | score=0.995] Unit linux:window:2005-07-10T16:00:00 flagged as security_pattern (n_logs=90, n_error=0, n_new_templates=0). Lead signal: rule_linux_auth_security observed=90.000 vs training baseline=43.860. Fired detectors (2): stat_rolling_zscore_volume, rule_linux_auth_security. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "linux:Linux.log:2137",
+              "template_id": 212,
+              "detector": "rule_linux_auth_security",
+              "message": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root"
+            },
+            {
+              "log_id": "linux:Linux.log:2138",
+              "template_id": 212,
+              "detector": "rule_linux_auth_security",
+              "message": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=150.183.249.110  user=root"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "linux:linux:window:2005-07-20T13:00:00:v1_untuned_rank_avg",
+          "unit_id": "linux:window:2005-07-20T13:00:00",
+          "entity_id": null,
+          "service_or_component": "rpc.statd",
+          "split": "train",
+          "timestamp": "2005-07-20 13:00:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "security_pattern",
+          "rule_override": true,
+          "explanation": "[LINUX | CRITICAL | score=0.995] Unit linux:window:2005-07-20T13:00:00 flagged as security_pattern (n_logs=2, n_error=0, n_new_templates=0). Lead signal: rule_linux_auth_security observed=2.000 vs training baseline=43.860. Fired detectors (2): stat_template_jsd, rule_linux_auth_security. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "linux:Linux.log:2615",
+              "template_id": 215,
+              "detector": "rule_linux_auth_security",
+              "message": "gethostbyname error for ^X\ufffd\ufffd\ufffd^X\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd%8x%8x%8x%8x%8x%8x%8x%8x%8x%62716x%hn%51859x%hn\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\"
+            },
+            {
+              "log_id": "linux:Linux.log:2616",
+              "template_id": 215,
+              "detector": "rule_linux_auth_security",
+              "message": "gethostbyname error for ^X\ufffd\ufffd\ufffd^X\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd^Z\ufffd\ufffd\ufffd%8x%8x%8x%8x%8x%8x%8x%8x%8x%62716x%hn%51859x%hn\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\220\\"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "linux:linux:window:2005-08-29T07:00:00:v1_untuned_rank_avg",
+          "unit_id": "linux:window:2005-08-29T07:00:00",
+          "entity_id": null,
+          "service_or_component": "sshd(pam_unix)",
+          "split": "train",
+          "timestamp": "2005-08-29 07:00:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "security_pattern",
+          "rule_override": true,
+          "explanation": "[LINUX | CRITICAL | score=0.995] Unit linux:window:2005-08-29T07:00:00 flagged as security_pattern (n_logs=80, n_error=0, n_new_templates=0). Lead signal: rule_linux_auth_security observed=80.000 vs training baseline=43.860. Fired detectors (2): stat_rolling_zscore_volume, rule_linux_auth_security. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "linux:Linux.log:4309",
+              "template_id": 212,
+              "detector": "rule_linux_auth_security",
+              "message": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.82.197.48  user=root"
+            },
+            {
+              "log_id": "linux:Linux.log:4310",
+              "template_id": 212,
+              "detector": "rule_linux_auth_security",
+              "message": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=220.82.197.48  user=root"
+            }
+          ]
+        },
+        {
+          "anomaly_id": "linux:linux:window:2005-09-25T14:00:00:v1_untuned_rank_avg",
+          "unit_id": "linux:window:2005-09-25T14:00:00",
+          "entity_id": null,
+          "service_or_component": "sshd(pam_unix)",
+          "split": "train",
+          "timestamp": "2005-09-25 14:00:00",
+          "anomaly_score": 0.995,
+          "risk_level": "critical",
+          "anomaly_category": "security_pattern",
+          "rule_override": true,
+          "explanation": "[LINUX | CRITICAL | score=0.995] Unit linux:window:2005-09-25T14:00:00 flagged as security_pattern (n_logs=85, n_error=0, n_new_templates=0). Lead signal: rule_linux_auth_security observed=85.000 vs training baseline=43.860. Fired detectors (1): rule_linux_auth_security. Critical domain rule override applied.",
+          "evidence_snippets": [
+            {
+              "log_id": "linux:Linux.log:5666",
+              "template_id": 212,
+              "detector": "rule_linux_auth_security",
+              "message": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=219.150.28.34  user=root"
+            },
+            {
+              "log_id": "linux:Linux.log:5667",
+              "template_id": 212,
+              "detector": "rule_linux_auth_security",
+              "message": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=219.150.28.34  user=root"
+            }
+          ]
+        }
+      ],
+      "early_warning_signal_summary": "rpc.statd format-string exploit signatures (gethostbyname), SSH/PAM authentication brute-force bursts, and kernel Out-of-Memory (OOM) process kills (10,404 lines overall) are the primary risk indicators.",
+      "headline_evaluation": {
+        "fusion_mode": "untuned_rank_average",
+        "metric_scope": "Unlabelled proxy evaluation (no accuracy claims)",
+        "synthetic_injection": {
+          "label": "SYNTHETIC_SANITY_CHECK_NOT_REAL_GROUND_TRUTH",
+          "n_injected_units": 20,
+          "operating_threshold": 0.85,
+          "volume_burst_5x_p99_recovery_rate": 1.0,
+          "unseen_template_injection_recovery_rate": 1.0,
+          "caveat": "Synthetic injections verify detector sensitivity to planted bursts/unseen templates only; they do not measure real incident precision/recall."
+        }
+      },
+      "caveats": [
+        "No ground-truth anomaly labels exist; cannot claim precision/recall or accuracy.",
+        "Fusion weights are untuned equal rank-average across available detector families.",
+        "Synthetic injection tests validate detector responsiveness to planted bursts/unseen templates only, not real incident accuracy."
+      ]
+    }
+  }
+}
