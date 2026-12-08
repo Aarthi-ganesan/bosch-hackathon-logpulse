@@ -26,7 +26,9 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from logpulse.inference.bundle import score_raw_lines
-from logpulse.rca import RCAEngine, render_rca_html, render_rca_json, render_rca_markdown
+from logpulse.assistant import build_assistant_context, grounding_warning, stream_answer, suggested_questions
+from logpulse.rca import OllamaClient, RCAEngine, render_rca_html, render_rca_json, render_rca_markdown
+from logpulse.rca.llm_investigator import load_operating_threshold
 
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 DATASETS = ["hdfs", "openstack", "apache", "linux"]
@@ -850,6 +852,110 @@ def page_rca(ds: str) -> None:
         _render_prevention_table(sel["prevention_measures"])
 
 
+@st.cache_data(ttl=30)
+def _ollama_models() -> tuple[bool, str, list[str]]:
+    client = OllamaClient()
+    try:
+        return True, "ok", client.list_models()
+    except Exception as exc:  # noqa: BLE001 - any connection problem means "offline"
+        return False, f"Ollama is not reachable at {client.host} ({exc}).", []
+
+
+def page_ai_assistant(ds: str) -> None:
+    st.header(f"🤖 AI Assistant (Local LLM) — {DS_LABELS[ds]}")
+    st.caption(
+        "Ask questions about this dataset's anomalies, root causes and fixes. Answers come from a "
+        "local Ollama model and are grounded only in LogPulse's RCA findings. No data leaves this machine."
+    )
+
+    ok, msg, models = _ollama_models()
+    if not ok or not models:
+        st.error("The local LLM is offline. " + (msg if not ok else "No Ollama models are installed."))
+        st.markdown(
+            "To enable the assistant: install Ollama from https://ollama.com, run "
+            "`ollama pull qwen3:8b`, then refresh this page."
+        )
+        return
+
+    default_model = OllamaClient().model
+    model = st.selectbox(
+        "Local model",
+        models,
+        index=models.index(default_model) if default_model in models else 0,
+        key="ai_model",
+    )
+
+    # Grounding context: the dataset's RCA findings, plus optional user-supplied logs.
+    report = run_cached_dataset_rca(ds, "test", 60, "")
+    logs_key = f"ai_userlogs_{ds}"
+    with st.expander("Add your own log lines to the conversation (optional)"):
+        raw = st.text_area("Paste raw log lines", key=f"ai_logs_text_{ds}", height=150)
+        b1, b2 = st.columns(2)
+        if b1.button("Analyze and add to context", key=f"ai_logs_add_{ds}"):
+            lines = [ln for ln in raw.splitlines() if ln.strip()]
+            if lines:
+                with st.spinner("Running anomaly detection and RCA on your logs..."):
+                    st.session_state[logs_key] = RCAEngine(processed_root=PROCESSED_DIR).analyze_raw_lines(
+                        lines, dataset_name=ds
+                    ).to_dict()
+            else:
+                st.warning("Paste at least one log line first.")
+        if st.session_state.get(logs_key) is not None:
+            st.success(f"Your logs are included: {st.session_state[logs_key]['total_incidents']} incident(s) found.")
+            if b2.button("Remove my logs", key=f"ai_logs_rm_{ds}"):
+                st.session_state.pop(logs_key, None)
+                st.rerun()
+
+    context = build_assistant_context(
+        report,
+        detection_threshold=load_operating_threshold(ds, PROCESSED_DIR),
+        user_logs_report=st.session_state.get(logs_key),
+    )
+    with st.expander("What the assistant can see (grounding context)"):
+        st.json(context)
+
+    hist_key = f"ai_chat_{ds}"
+    history: list[dict] = st.session_state.setdefault(hist_key, [])
+
+    st.write("**Suggested questions:**")
+    cols = st.columns(2)
+    picked = None
+    for i, q in enumerate(suggested_questions(ds)):
+        if cols[i % 2].button(q, key=f"ai_q_{ds}_{i}", width="stretch"):
+            picked = q
+    typed = st.chat_input("Ask anything about these logs and incidents...")
+    question = typed or picked
+
+    for m in history:
+        with st.chat_message(m["role"]):
+            st.markdown(m["content"])
+            if m.get("warning"):
+                st.warning(m["warning"])
+
+    if question:
+        with st.chat_message("user"):
+            st.markdown(question)
+        with st.chat_message("assistant"):
+            st.caption(f"Answering with {model} on this machine. On a CPU-only laptop the first answer can take a few minutes.")
+            answer = None
+            try:
+                answer = st.write_stream(stream_answer(context, history, question, client=OllamaClient(model=model)))
+            except Exception as exc:  # noqa: BLE001 - show any LLM failure to the user
+                st.error(f"The local LLM request failed: {exc}")
+            if isinstance(answer, list):
+                answer = "".join(str(a) for a in answer)
+            if answer:
+                warn = grounding_warning(answer, context)
+                if warn:
+                    st.warning(warn)
+                history.append({"role": "user", "content": question})
+                history.append({"role": "assistant", "content": answer, "warning": warn})
+
+    if history and st.button("Clear chat", key=f"ai_clear_{ds}"):
+        st.session_state[hist_key] = []
+        st.rerun()
+
+
 def main() -> None:
     st.sidebar.title("LogPulse DAHAD")
     page = st.sidebar.radio(
@@ -864,6 +970,7 @@ def main() -> None:
             "Root Cause Analysis (RCA)",
             "Evaluation & Rules",
             "Test Live Input",
+            "AI Assistant (Local LLM)",
         ],
     )
     ds = st.sidebar.selectbox("Dataset", DATASETS, format_func=lambda x: DS_LABELS[x])
@@ -886,6 +993,8 @@ def main() -> None:
         page_evaluation(ds)
     elif page == "Test Live Input":
         page_live_tester(ds)
+    elif page == "AI Assistant (Local LLM)":
+        page_ai_assistant(ds)
 
 
 if __name__ == "__main__":

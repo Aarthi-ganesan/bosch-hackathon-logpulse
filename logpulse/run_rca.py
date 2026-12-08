@@ -19,7 +19,7 @@ SRC_DIR = Path(__file__).resolve().parent / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from logpulse.rca import RCAEngine, export_rca_report
+from logpulse.rca import OllamaClient, RCAEngine, export_rca_report, investigate_report_with_llm
 
 
 def render_rca_text(report_dict: dict[str, Any], top_k: int = 10) -> None:
@@ -119,6 +119,10 @@ def main() -> None:
     ap.add_argument("--output", type=Path, help="Optional file path to export report (.md, .html, .json).")
     ap.add_argument("--format", choices=["md", "html", "json"], help="Override export format when --output is set.")
     ap.add_argument("--json", action="store_true", help="Emit full RCA JSON output.")
+    ap.add_argument("--llm", action="store_true", help="Write AI investigation reports with a local Ollama model (falls back to rule-based text if Ollama is unavailable).")
+    ap.add_argument("--llm-model", default=None, help="Ollama model name (default: $LOGPULSE_OLLAMA_MODEL or qwen3:8b).")
+    ap.add_argument("--llm-top-k", type=int, default=3, help="Number of incidents to send to the LLM (default: 3).")
+    ap.add_argument("--llm-output", type=Path, help="Optional Markdown file to save the AI investigation reports.")
     args = ap.parse_args()
 
     engine = RCAEngine()
@@ -147,8 +151,33 @@ def main() -> None:
         print(f"Saved RCA & Prevention report -> {saved}")
     if args.json:
         print(json.dumps(out, indent=2, default=str))
-    elif not args.output:
+    elif not args.output and not args.llm:
         render_rca_text(out, top_k=args.top_k)
+
+    if args.llm:
+        run_llm_investigation(out, args)
+
+
+def run_llm_investigation(report_dict: dict[str, Any], args: argparse.Namespace) -> None:
+    client = OllamaClient(model=args.llm_model)
+    n = min(args.llm_top_k, len(report_dict.get("incidents", [])))
+    if n == 0:
+        print("\nNo incidents to investigate with the LLM.")
+        return
+    print(f"\nGenerating {n} AI investigation report(s) with Ollama model '{client.model}' (this can take a minute)...")
+    results = investigate_report_with_llm(report_dict, client=client, top_k=n)
+    parts: list[str] = [f"# LogPulse AI Incident Investigations ({report_dict['dataset_name'].upper()})\n"]
+    for r in results:
+        parts.append(f"## {r.incident_id}  _(source: {r.source})_\n")
+        if r.fallback_reason:
+            parts.append(f"> LLM unavailable, rule-based report shown. Reason: {r.fallback_reason}\n")
+        parts.append(r.report_markdown + "\n")
+    text = "\n".join(parts)
+    if args.llm_output:
+        args.llm_output.write_text(text, encoding="utf-8")
+        print(f"Saved AI investigation report(s) -> {args.llm_output}")
+    else:
+        print(text)
 
 
 if __name__ == "__main__":
