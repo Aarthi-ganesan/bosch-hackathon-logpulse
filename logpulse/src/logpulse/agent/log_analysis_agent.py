@@ -22,6 +22,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from logpulse.inference.bundle import score_raw_lines
+from logpulse.rca import RCAEngine, export_rca_report
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
@@ -399,6 +400,45 @@ class LogAnalysisAgent:
     def detect_live(self, dataset: str, raw_lines: list[str]) -> dict[str, Any]:
         """Run frozen read-only inference on new raw log lines."""
         return score_raw_lines(dataset, raw_lines)
+
+    def investigate_rca(
+        self,
+        dataset: str = "hdfs",
+        split: str | None = "test",
+        block_ids: list[str] | None = None,
+        limit: int | None = 50,
+    ) -> dict[str, Any]:
+        """Run Root Cause Analysis over processed artifacts for any supported dataset."""
+        engine = RCAEngine(processed_root=self.processed_dir)
+        return engine.analyze_processed(
+            dataset_name=dataset,
+            split=split,
+            block_ids=block_ids,
+            limit=limit,
+        ).to_dict()
+
+    def investigate_live_rca(
+        self,
+        dataset: str,
+        raw_lines: list[str],
+        target_block_ids: list[str] | None = None,
+    ) -> dict[str, Any]:
+        """Run anomaly detection + Root Cause Analysis on live raw log lines."""
+        engine = RCAEngine(processed_root=self.processed_dir)
+        return engine.analyze_raw_lines(
+            raw_lines=raw_lines,
+            dataset_name=dataset,
+            target_block_ids=target_block_ids,
+        ).to_dict()
+
+    def export_rca_report(
+        self,
+        report: dict[str, Any],
+        output_path: Path,
+        fmt: str | None = None,
+    ) -> Path:
+        """Export an RCA + Prevention Measures report to Markdown, HTML, or JSON."""
+        return export_rca_report(report, output_path=output_path, fmt=fmt)
 
     def build_insights_payload(self, top_k: int = 10) -> dict[str, Any]:
         """Aggregate Day 1 Checkpoint insights across all four isolated datasets."""

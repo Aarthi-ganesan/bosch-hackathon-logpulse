@@ -22,6 +22,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from logpulse.inference.bundle import _floor_timestamp, score_raw_lines
+from logpulse.rca import RCAEngine
 
 DETECTOR_LABELS: dict[str, str] = {
     "stat_rolling_zscore_volume": "Log volume spike above normal baseline (Z-score)",
@@ -341,7 +342,49 @@ def render_report(
                 )
             )
 
-    # 3. Optional Full Parsed Lines View
+    # 3. Optional RCA Incidents Section (all datasets)
+    rca_data = res.get("rca")
+    if rca_data and rca_data.get("incidents"):
+        print()
+        print(c.cyan("=" * w))
+        print(
+            c.bold(
+                f"  ROOT CAUSE ANALYSIS ({rca_data['dataset_name'].upper()})  |  "
+                f"{rca_data['total_incidents']} Incident(s) across {rca_data['total_anomalous_blocks']} Anomalous Unit(s)"
+            )
+        )
+        print(c.cyan("=" * w))
+        for inc_res in rca_data["incidents"]:
+            inc = inc_res["incident"]
+            conf_lbl = inc_res["confidence_level"].upper()
+            conf_badge = c.red(conf_lbl) if conf_lbl == "HIGH" else (c.yellow(conf_lbl) if conf_lbl == "MEDIUM" else c.cyan(conf_lbl))
+            print()
+            print(
+                f"  {c.bold(inc_res['incident_id'])} | Primary Cause: {c.bold(inc_res['primary_root_cause'])} "
+                f"(Confidence: {conf_badge}, {inc_res['confidence_score']:.2f})"
+            )
+            print(f"    Units      : {', '.join(inc['block_ids'])}")
+            print(f"    Components : {', '.join(inc['components']) or 'N/A'}")
+            print(f"    Sequence   : {inc['sequence_summary']}")
+            if inc_res["rule_matches"]:
+                rnames = ", ".join(r["rule_name"] for r in inc_res["rule_matches"])
+                print(f"    Rules      : {rnames}")
+            print("    Ranked Candidates:")
+            for cand in inc_res["candidates"][:4]:
+                print(
+                    f"      #{cand['rank']} [{cand['confidence_level'].upper():<12} {cand['evidence_score']:.2f}] {cand['title']}"
+                )
+            if inc["surrounding_events"]:
+                print(f"    Surrounding Context ({len(inc['surrounding_events'])} nearby log event(s)):")
+                for se in inc["surrounding_events"][:3]:
+                    off = f"{se['offset_seconds']:+.1f}s" if se["offset_seconds"] is not None else "nearby"
+                    print(f"      - ({se['relation']}, {off}) {se['raw_line'][:95]}")
+            if inc_res.get("prevention_measures"):
+                print("    Prevention Measures:")
+                for pm in inc_res["prevention_measures"][:3]:
+                    print(f"      * [{pm['priority'].upper()}] {pm['title']}")
+
+    # 4. Optional Full Parsed Lines View
     if show_all_lines:
         print()
         print(c.cyan("=" * w))
@@ -369,6 +412,7 @@ def main() -> None:
     inp.add_argument("--text", type=str, help="Raw log text (use \\n for multiple lines).")
     ap.add_argument("--show-lines", action="store_true", help="Also print every parsed log line at the bottom.")
     ap.add_argument("--no-color", action="store_true", help="Disable ANSI terminal colors.")
+    ap.add_argument("--no-rca", action="store_true", help="Skip Root Cause Analysis.")
     ap.add_argument("--json", action="store_true", help="Output full JSON result.")
     args = ap.parse_args()
 
@@ -386,6 +430,9 @@ def main() -> None:
         return
 
     res = score_raw_lines(args.dataset, lines)
+    if not args.no_rca:
+        rca_report = RCAEngine().analyze_raw_lines(lines, dataset_name=args.dataset, score_result=res)
+        res["rca"] = rca_report.to_dict()
     if args.json:
         print(json.dumps(res, indent=2, default=str))
         return

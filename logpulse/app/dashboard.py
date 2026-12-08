@@ -26,6 +26,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from logpulse.inference.bundle import score_raw_lines
+from logpulse.rca import RCAEngine, render_rca_html, render_rca_json, render_rca_markdown
 
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 DATASETS = ["hdfs", "openstack", "apache", "linux"]
@@ -503,6 +504,100 @@ def page_live_tester(ds: str) -> None:
         ])
         st.dataframe(p_df, width="stretch", hide_index=True)
 
+        rca_rep = RCAEngine(processed_root=PROCESSED_DIR).analyze_raw_lines(
+            lines, dataset_name=ds, score_result=res
+        ).to_dict()
+        st.subheader(
+            f"Root Cause Analysis ({ds.upper()}) — {rca_rep['total_incidents']} Incident(s) / "
+            f"{rca_rep['total_anomalous_blocks']} Anomalous Unit(s)"
+        )
+        if not rca_rep["incidents"]:
+            st.info(f"No anomalous {ds.upper()} units require root cause investigation.")
+        else:
+            for inc_res in rca_rep["incidents"]:
+                inc = inc_res["incident"]
+                hdr = (
+                    f"{inc_res['incident_id']} — {inc_res['primary_root_cause']} "
+                    f"| Confidence: {inc_res['confidence_level'].upper()} ({inc_res['confidence_score']:.2f}) "
+                    f"| Units: {', '.join(inc['block_ids'])}"
+                )
+                with st.expander(hdr, expanded=True):
+                    st.write(inc_res["investigation_summary"])
+                    st.write(f"**Event Sequence:** `{inc['sequence_summary']}`")
+                    st.write(f"**Components:** {', '.join(inc['components']) or 'N/A'}")
+                    if inc_res["rule_matches"]:
+                        st.write("**Matched Investigation Rules:**")
+                        st.dataframe(
+                            pd.DataFrame([
+                                {
+                                    "Rule ID": r["rule_id"],
+                                    "Rule": r["rule_name"],
+                                    "Matches": len(r["matched_log_ids"]),
+                                    "Rationale": r["rationale"],
+                                }
+                                for r in inc_res["rule_matches"]
+                            ]),
+                            width="stretch",
+                            hide_index=True,
+                        )
+                    st.write("**Ranked Root Cause Candidates:**")
+                    st.dataframe(
+                        pd.DataFrame([
+                            {
+                                "Rank": c["rank"],
+                                "Root Cause Candidate": c["title"],
+                                "Confidence": c["confidence_level"].upper(),
+                                "Score": c["evidence_score"],
+                                "Explanation": c["explanation"],
+                            }
+                            for c in inc_res["candidates"]
+                        ]),
+                        width="stretch",
+                        hide_index=True,
+                    )
+                    st.write("**Preserved Original Log Evidence:**")
+                    st.dataframe(
+                        pd.DataFrame([
+                            {
+                                "log_id": e["log_id"],
+                                "timestamp": e["timestamp"],
+                                "severity": e["severity"],
+                                "component": e["component"],
+                                "unit_entity": e["block_id"],
+                                "template_id": e["template_id"],
+                                "original_message": e["raw_line"],
+                            }
+                            for e in inc["evidence_items"]
+                        ]),
+                        width="stretch",
+                        hide_index=True,
+                    )
+                    if inc["surrounding_events"]:
+                        st.write("**Surrounding Log Context:**")
+                        st.dataframe(
+                            pd.DataFrame([
+                                {
+                                    "relation": s["relation"],
+                                    "offset_s": s["offset_seconds"],
+                                    "log_id": s["log_id"],
+                                    "unit_entity": s["block_id"],
+                                    "original_message": s["raw_line"],
+                                }
+                                for s in inc["surrounding_events"]
+                            ]),
+                            width="stretch",
+                            hide_index=True,
+                        )
+                    if inc_res.get("prevention_measures"):
+                        st.write("**Recommended Prevention Measures (Grounded in RCA Findings):**")
+                        _render_prevention_table(inc_res["prevention_measures"])
+
+            if rca_rep.get("prevention_summary"):
+                st.subheader("Consolidated Prevention & Mitigation Plan")
+                _render_prevention_table(rca_rep["prevention_summary"])
+
+            _render_rca_download_buttons(rca_rep, key_prefix=f"live_rca_{ds}")
+
 
 def page_day1_insights(ds: str) -> None:
     st.header(f"Day 1 Checkpoint & Insights — {DS_LABELS[ds]}")
@@ -579,6 +674,182 @@ def page_day1_insights(ds: str) -> None:
                 st.dataframe(pd.DataFrame(a["evidence_snippets"]), width="stretch", hide_index=True)
 
 
+def _render_prevention_table(measures: list[dict]) -> None:
+    if not measures:
+        st.info("No prevention measures triggered.")
+        return
+    st.dataframe(
+        pd.DataFrame([
+            {
+                "Priority": m["priority"].upper(),
+                "Prevention Measure": m["title"],
+                "Target Component": m["target_component"],
+                "Incidents": m["affected_incidents_count"],
+                "Blocks": m["affected_blocks_count"],
+                "Action": m["action"],
+                "Verification": m["verification"],
+            }
+            for m in measures
+        ]),
+        width="stretch",
+        hide_index=True,
+    )
+
+
+def _render_rca_download_buttons(report_dict: dict, key_prefix: str) -> None:
+    st.subheader("Download RCA & Prevention Report")
+    d1, d2, d3 = st.columns(3)
+    ds_name = report_dict.get("dataset_name", "hdfs")
+    d1.download_button(
+        label="Download Markdown (.md)",
+        data=render_rca_markdown(report_dict),
+        file_name=f"logpulse_{ds_name}_rca_report.md",
+        mime="text/markdown",
+        key=f"{key_prefix}_dl_md",
+    )
+    d2.download_button(
+        label="Download HTML Report (.html)",
+        data=render_rca_html(report_dict),
+        file_name=f"logpulse_{ds_name}_rca_report.html",
+        mime="text/html",
+        key=f"{key_prefix}_dl_html",
+    )
+    d3.download_button(
+        label="Download JSON (.json)",
+        data=render_rca_json(report_dict),
+        file_name=f"logpulse_{ds_name}_rca_report.json",
+        mime="application/json",
+        key=f"{key_prefix}_dl_json",
+    )
+
+
+@st.cache_data
+def run_cached_dataset_rca(dataset_name: str, split: str, limit: int, unit_filter: str) -> dict:
+    units = [b.strip() for b in unit_filter.split(",") if b.strip()] or None
+    return RCAEngine(processed_root=PROCESSED_DIR).analyze_processed(
+        dataset_name=dataset_name,
+        split=split,
+        block_ids=units,
+        limit=limit,
+    ).to_dict()
+
+
+def page_rca(ds: str) -> None:
+    st.header(f"Root Cause Analysis (RCA) — {DS_LABELS[ds]}")
+
+    c1, c2, c3 = st.columns(3)
+    split = c1.selectbox("Split", ["test", "val", "train", "all"], index=0)
+    limit = c2.slider("Max Anomalous Units to Correlate", min_value=10, max_value=300, value=60, step=10)
+    unit_filter = c3.text_input("Optional Unit / Entity ID(s) (comma-separated)", value="")
+
+    report = run_cached_dataset_rca(ds, split, limit, unit_filter)
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Anomalous Units Analyzed", report["total_anomalous_blocks"])
+    m2.metric("Correlated Incidents", report["total_incidents"])
+    m3.metric("Unknown / Insufficient", report["unknown_or_insufficient_count"])
+    m4.metric("Evidence Source", report["source_mode"])
+
+    incidents = report.get("incidents", [])
+    if not incidents:
+        st.warning("No incidents found for the selected filter.")
+        return
+
+    _render_rca_download_buttons(report, key_prefix=f"page_rca_{ds}")
+
+    if report.get("prevention_summary"):
+        st.subheader("Consolidated Prevention & Mitigation Plan (Based on RCA Findings)")
+        _render_prevention_table(report["prevention_summary"])
+
+    st.subheader("Correlated Incidents")
+
+    rows = [
+        {
+            "Incident": r["incident_id"],
+            "Units": len(r["incident"]["block_ids"]),
+            "Unit / Entity IDs": ", ".join(r["incident"]["block_ids"][:3]) + ("..." if len(r["incident"]["block_ids"]) > 3 else ""),
+            "Risk": r["incident"]["risk_level"].upper(),
+            "Confidence": r["confidence_level"].upper(),
+            "Score": r["confidence_score"],
+            "Primary Root Cause": r["primary_root_cause"],
+            "Matched Rules": len(r["rule_matches"]),
+        }
+        for r in incidents
+    ]
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+
+    chosen_id = st.selectbox("Inspect Incident", [r["incident_id"] for r in incidents])
+    sel = next(r for r in incidents if r["incident_id"] == chosen_id)
+    inc = sel["incident"]
+
+    st.subheader(f"{sel['incident_id']} — {sel['primary_root_cause']}")
+    st.info(sel["investigation_summary"])
+    st.write(f"**Correlation Reasons:** {'; '.join(inc['correlation_reasons'])}")
+    st.write(f"**Components:** {', '.join(inc['components']) or 'N/A'} | **Endpoints / IPs:** {', '.join(inc['shared_datanodes']) or 'N/A'}")
+    st.write(f"**Ordered Event Sequence:** `{inc['sequence_summary']}`")
+
+    if sel["rule_matches"]:
+        st.subheader("Matched Investigation Rules")
+        st.dataframe(pd.DataFrame(sel["rule_matches"]), width="stretch", hide_index=True)
+
+    st.subheader("Ranked Root Cause Candidates")
+    st.dataframe(
+        pd.DataFrame([
+            {
+                "Rank": c["rank"],
+                "Candidate": c["title"],
+                "Confidence": c["confidence_level"].upper(),
+                "Evidence Score": c["evidence_score"],
+                "Matched Rules": ", ".join(c["matched_rules"]) or "-",
+                "Explanation": c["explanation"],
+            }
+            for c in sel["candidates"]
+        ]),
+        width="stretch",
+        hide_index=True,
+    )
+
+    st.subheader("Preserved Evidence & Event Timeline")
+    st.dataframe(
+        pd.DataFrame([
+            {
+                "log_id": e["log_id"],
+                "timestamp": e["timestamp"],
+                "severity": e["severity"],
+                "component": e["component"],
+                "block_id": e["block_id"],
+                "stage": e["event_stage"],
+                "template_id": e["template_id"],
+                "original_message": e["raw_line"],
+            }
+            for e in inc["evidence_items"]
+        ]),
+        width="stretch",
+        hide_index=True,
+    )
+
+    if inc["surrounding_events"]:
+        st.subheader("Surrounding Log Events")
+        st.dataframe(
+            pd.DataFrame([
+                {
+                    "relation": s["relation"],
+                    "offset_s": s["offset_seconds"],
+                    "log_id": s["log_id"],
+                    "block_id": s["block_id"],
+                    "component": s["component"],
+                    "original_message": s["raw_line"],
+                }
+                for s in inc["surrounding_events"]
+            ]),
+            width="stretch",
+            hide_index=True,
+        )
+
+    if sel.get("prevention_measures"):
+        st.subheader("Recommended Prevention Measures (Incident-Specific)")
+        _render_prevention_table(sel["prevention_measures"])
+
+
 def main() -> None:
     st.sidebar.title("LogPulse DAHAD")
     page = st.sidebar.radio(
@@ -590,6 +861,7 @@ def main() -> None:
             "Metric Trends",
             "Anomaly Timeline",
             "Anomaly Detail with Evidence",
+            "Root Cause Analysis (RCA)",
             "Evaluation & Rules",
             "Test Live Input",
         ],
@@ -608,6 +880,8 @@ def main() -> None:
         page_anomaly_timeline(ds)
     elif page == "Anomaly Detail with Evidence":
         page_anomaly_detail(ds)
+    elif page == "Root Cause Analysis (RCA)":
+        page_rca(ds)
     elif page == "Evaluation & Rules":
         page_evaluation(ds)
     elif page == "Test Live Input":
